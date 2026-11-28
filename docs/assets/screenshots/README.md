@@ -41,9 +41,18 @@ both home pages (`<img loading="lazy">` with explicit width/height).
 | `advisor-iphone-{en,it}.webp` | Advisor report: risk score out of 100 and overview | Holdings **Demo** build on the iPhone Simulator, `-screenshotRoute advisor -advisorScenario homeAndMortgage` (reference sample), language `-AppleLanguages "(en)"` / `"(it)" -AppleLocale it_IT` |
 | `advisor-allocation-iphone-{en,it}.webp` | Advisor report scrolled to allocation by asset class and currency | same launch, scrolled to the allocation card |
 
+Both are composed into the App Store screenshot tool's iPhone frame
+(`macos-holdings/marketing/app-store-screenshots/assets/iphone-frame.png`, 1050x2127, screen window
+x=58 y=51 935x2025, corner radius 140): the capture is resized to 935x2025, masked with rounded corners,
+placed under the frame on a transparent canvas, then scaled to 520 px wide (webp with alpha, 520x1053).
+
 ```bash
-magick advisor-report-<lang>.png -resize 520x -quality 82 advisor-iphone-<lang>.webp
-magick advisor-allocation-<lang>.png -resize 520x -quality 82 advisor-allocation-iphone-<lang>.webp
+F=.../marketing/app-store-screenshots/assets/iphone-frame.png
+magick -size 935x2025 xc:none -fill white -draw "roundrectangle 0,0 934,2024 140,140" mask.png
+magick advisor-report-<lang>.png -resize 935x2025! mask.png -alpha off -compose CopyOpacity -composite \
+  -background none -extent 1050x2127-58-51 "$F" -compose over -composite \
+  -resize 520x -quality 85 -define webp:alpha-quality=100 advisor-iphone-<lang>.webp
+# same for advisor-allocation-<lang>.png -> advisor-allocation-iphone-<lang>.webp
 ```
 
 ## Social card (separate folder)
