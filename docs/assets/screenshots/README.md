@@ -31,6 +31,21 @@ magick $SRC/mac/<name>.png -resize 1292x792 -background none -gravity center \
 
 Keep new files under ~300 KB each.
 
+## AI analysis section (separate from the device rotators)
+
+Static iPhone captures of the Advisor report, shown in the `#ai-analysis` section of
+both home pages (`<img loading="lazy">` with explicit width/height).
+
+| Files | Shows | Source |
+|-------|-------|--------|
+| `advisor-iphone-{en,it}.webp` | Advisor report: risk score out of 100 and overview | Holdings **Demo** build on the iPhone Simulator, `-screenshotRoute advisor -advisorScenario homeAndMortgage` (reference sample), language `-AppleLanguages "(en)"` / `"(it)" -AppleLocale it_IT` |
+| `advisor-allocation-iphone-{en,it}.webp` | Advisor report scrolled to allocation by asset class and currency | same launch, scrolled to the allocation card |
+
+```bash
+magick advisor-report-<lang>.png -resize 520x -quality 82 advisor-iphone-<lang>.webp
+magick advisor-allocation-<lang>.png -resize 520x -quality 82 advisor-allocation-iphone-<lang>.webp
+```
+
 ## Social card (separate folder)
 
 `../social/og-card-2.png` — **1200×630** Open Graph / Twitter card for link previews (the 1.2 design: dark glow background, iPhone Duo + iPhone). Give a new design a new file name, since social networks cache previews by URL.

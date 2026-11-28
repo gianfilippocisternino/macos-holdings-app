@@ -4,7 +4,7 @@
 
 ## What is Holdings?
 
-Holdings is a personal net-worth tracker built natively for Apple platforms. It pulls live prices from Yahoo Finance for tradable assets (stocks, ETFs, bonds, crypto), converts everything into your chosen display currency with current FX rates, and adds real-estate valuations for properties in Italy (via the official OMI dataset) and HPI-based estimates for the US, Germany, and Spain. Mortgages are linked to the properties they finance so net worth reflects real leverage.
+Holdings is a personal net-worth tracker built natively for Apple platforms. It pulls live prices from Yahoo Finance for tradable assets (stocks, ETFs, bonds, crypto), converts everything into your chosen display currency with current FX rates, and adds real-estate valuations for properties in Italy (via the official OMI dataset) and house-price-index (HPI) estimates for the US, UK, France, Germany and Spain. Mortgages are linked to the properties they finance so net worth reflects real leverage.
 
 Your data lives only on your device and in your private iCloud account — there's no user account and no signup, and no Holdings database of your portfolio. The one exception is the optional AI analysis: only when you start it, an anonymous summary (no names, tickers, institutions, notes or addresses) goes to a server that does not keep it readable and deletes the encrypted result within 24 hours; see the AI analysis privacy policy (https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html#ai-analysis).
 
@@ -13,18 +13,18 @@ Your data lives only on your device and in your private iCloud account — there
 - **A spreadsheet alternative**. Holdings is built for people who track net worth in Excel or Google Sheets and want to stop maintaining formulas, fixing stale prices, and copy-pasting from broker apps every month.
 - **No bank login required**. Unlike Mint, Empower or Monarch, Holdings never asks for bank credentials and uses no aggregation service such as Plaid. Nothing is linked to your bank accounts; prices come only from public market data.
 - **Live prices, not snapshots**. Every tradable asset is priced from Yahoo Finance automatically. No manual entry, no stale spreadsheets.
-- **Real-estate valuations from official datasets**. Italian properties priced from OMI by city and zone (Agenzia delle Entrate). US/DE/ES homes projected from official house-price indexes.
+- **Real-estate valuations from official datasets**. Italian properties priced from OMI by city and zone (Agenzia delle Entrate). Homes in the US, UK, France, Germany and Spain projected from official house-price indexes (S&P/Case-Shiller, UK HPI, Eurostat).
 - **Mortgages linked to homes**. Properties and their debts are shown together — your true net real-estate position, not floating debits and credits.
 
 ## Key Features
 
-- **13 asset categories**: cash, equities, ETFs, bonds, crypto, commodities, mutual funds, pension, real estate, equity stakes, physical assets, vehicles, receivables, debts.
+- **13 asset categories**: cash, stocks and ETFs, bonds, commodities, crypto, funds, pension, real estate, equity stakes, physical assets, vehicles, receivables, debts.
 - **Live market data**: Yahoo Finance for prices and FX, automatic ticker classification (EQUITY, BOND, ETF, CRYPTOCURRENCY) plus Morningstar fund-category suggestions.
 - **Growth dashboard**: trailing 12-month annualized return, historical CAGR, 1- and 5-year projections.
-- **Multi-currency**: every asset keeps its native currency; totals reconcile in your chosen display currency across 12+ supported currencies.
-- **Real estate**: OMI valuations for Italian properties (by comune, zone, and property type), HPI-based estimates for US/DE/ES, optional purchase-price tracking, mortgage linking.
+- **Multi-currency**: every asset keeps its native currency; totals reconcile in your chosen display currency across 41 supported display currencies; Yahoo Finance FX rates, with European Central Bank reference rates as a fallback.
+- **Real estate**: OMI valuations for Italian properties (by comune, zone, and property type), HPI-based estimates for the US, UK, France, Germany and Spain, optional purchase-price tracking, mortgage linking.
 - **Monthly history**: each asset records a value per month; net-worth chart, category breakdowns, geography and sector composition.
-- **AI analysis (optional, new in Holdings 1.4)**: your first analysis is free (one per device). a report on the whole portfolio — risk score out of 100, concentrations, what is going well, diversification, ideas — based on an anonymous summary built on the device (names, tickers, institutions, notes and addresses are never sent). The server keeps no readable portfolio data (the encrypted result is deleted 5 minutes after the first download, 24 hours at most; anonymous technical records such as the purchase balance and abuse limits are kept as the privacy policy states: https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html#ai-analysis); requests are verified with Apple App Attest; reports are saved on the device only. Paid separately from Pro (a subscription or packs of analyses through the App Store); informational, not financial advice.
+- **AI analysis (optional, new in Holdings 1.4)**: tap "Analyze your data" and get a report on the whole portfolio, written for the age band, horizon, risk tolerance and goal you set in a short profile: a **risk score out of 100** (low 0–25, moderate, high, very high 76–100) with its drivers and whether it fits your profile; **allocation** by asset class and currency; **alerts** on concentrations; **trends** from your monthly history; **strengths** (what is going well); and **questions** worth asking. Your first analysis is free (one per iCloud account), and Holdings Pro includes one more. It works on an anonymous summary built on the device (names, tickers, institutions, notes and addresses are never sent; each holding goes out under an anonymous code). The server keeps no readable portfolio data (the encrypted result is deleted 5 minutes after the first download, 24 hours at most; anonymous technical records such as the purchase balance and abuse limits are kept as the privacy policy states: https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html#ai-analysis); the AI runs on Anthropic, which by default does not retain the data; requests are verified with Apple App Attest; reports are saved on the device only and can be exported as PDF. Paid separately from Pro (packs or a subscription through the App Store); informational, not financial advice. More: https://gianfilippocisternino.github.io/macos-holdings-app/#ai-analysis
 - **iCloud CloudKit sync**: data lives in your private iCloud container, syncs across all your Apple devices.
 - **Biometric lock**: optional Face ID / Touch ID gate.
 - **iPhone Duo**: when unfolded, the dashboard shows net worth, allocation and insights side by side; the layout stays steady as you fold and rotate the device.
@@ -39,8 +39,8 @@ Your data lives only on your device and in your private iCloud account — there
 ## Pricing
 
 - **Free**: Track unlimited assets across all categories. Live prices, FX conversion, growth dashboard, monthly history. No account, no credit card.
-- **AI analysis** (new in Holdings 1.4): optional, separate from Pro, paid per use through the App Store. Your first analysis is free (one per device). Packs (credits never expire): 1 analysis €2.99, 3 for €7.99, 5 for €11.99, 10 for €19.99. Subscription: €4.99/month or €49.99/year, 5 analyses per month. Prices in Italy, they may vary by country; the final price is shown in the app and on the App Store.
-- **Holdings Pro**: $19.99 one-time purchase. Unlocks geography and company/sector breakdowns, real-estate valuations, PDF reports and CSV import/export. Family Sharing supported.
+- **AI analysis** (new in Holdings 1.4): optional, separate from Pro, paid per use through the App Store. Your first analysis is free (one per iCloud account, shared by your devices), and buying Holdings Pro includes one more free analysis (one per purchase, not for Family Sharing members). Packs (credits never expire): 1 analysis €2.99, 3 for €7.99, 5 for €11.99, 10 for €19.99. Subscription: €4.99/month or €49.99/year, 5 analyses per month. Prices in Italy, they may vary by country; the final price is shown in the app and on the App Store.
+- **Holdings Pro**: $19.99 one-time purchase. Unlocks geography and company/sector breakdowns, real-estate valuations, PDF reports and CSV import/export, plus one free AI analysis. No subscription. Family Sharing supported. Details: https://gianfilippocisternino.github.io/macos-holdings-app/#pricing
 
 ## Privacy
 
@@ -51,6 +51,7 @@ Your data lives only on your device and in your private iCloud account — there
 
 ## Requirements
 
+- Current version: Holdings 1.4.
 - macOS 15.6 or later, iPadOS 18.6 or later, or iOS 18.6 or later.
 - iCloud sign-in (optional, recommended for cross-device sync).
 
@@ -58,10 +59,15 @@ Your data lives only on your device and in your private iCloud account — there
 
 - **What's the best way to track net worth without a spreadsheet?** Use a dedicated app that fetches prices and FX automatically and values real estate from official data, instead of maintaining formulas in Excel. Holdings does this and keeps data in your private iCloud.
 - **Do I have to connect my bank?** No. Holdings uses no bank login and no aggregator; it only reads public market data for prices.
+- **How much does the AI analysis cost?** The first analysis is free (one per iCloud account) and Holdings Pro includes one more; then €2.99 for 1, €7.99 for 3, €11.99 for 5, €19.99 for 10, or €4.99/month or €49.99/year with 5 analyses a month (prices in Italy).
+- **Is the AI analysis financial advice?** No, it is informational only.
 - **Is it private?** Yes — no account, no data brokers. Data stays on your device and in your Apple ID's encrypted iCloud; only the optional AI analysis, if you use it, sends an anonymous summary the server doesn't keep readable.
 
 ## Links
 
+- AI analysis: https://gianfilippocisternino.github.io/macos-holdings-app/#ai-analysis
+- Pricing: https://gianfilippocisternino.github.io/macos-holdings-app/#pricing
+- FAQ: https://gianfilippocisternino.github.io/macos-holdings-app/#faq
 - Homepage (English): https://gianfilippocisternino.github.io/macos-holdings-app/
 - Homepage (Italian): https://gianfilippocisternino.github.io/macos-holdings-app/it/
 - Guide — Track net worth without a spreadsheet: https://gianfilippocisternino.github.io/macos-holdings-app/how-to-track-net-worth-without-a-spreadsheet.html
