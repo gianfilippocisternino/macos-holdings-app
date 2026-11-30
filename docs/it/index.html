@@ -534,6 +534,39 @@
         .disclaimer { font-size: 13px; color: #6e6e73; max-width: 720px; margin: 0 auto 12px; }
         .updated { font-size: 13px; color: #6e6e73; }
 
+        /* Wide screens (MacBook and up): use the full width, keep text measures readable */
+        @media (min-width: 1100px) {
+            section, section.wide, .advisor { max-width: 1280px; padding-left: 48px; padding-right: 48px; }
+            .topnav .inner { max-width: 1280px; padding-left: 48px; padding-right: 48px; }
+            .hero h1 { font-size: 60px; max-width: 960px; }
+            .hero .subtitle { font-size: 23px; max-width: 780px; }
+            .facts { max-width: 1000px; }
+            section h2 { font-size: 38px; }
+            section .section-lead { font-size: 19px; max-width: 760px; }
+            .differentiators { gap: 28px; }
+            .differentiator { padding: 36px 32px; }
+            .differentiator h3 { font-size: 21px; }
+            .differentiator p { font-size: 16px; }
+            .stage { padding: 80px 64px 96px; }
+            .macbook { max-width: 860px; }
+            .device-row { margin-top: -56px; }
+            .device-ipad { width: 400px; max-width: 400px; }
+            .device-iphone { width: 250px; max-width: 250px; margin-left: -64px; }
+            .advisor-grid { gap: 72px; }
+            .advisor-text .lead, .advisor-list li { font-size: 16px; }
+            .advisor-shots { flex-basis: 560px; gap: 24px; }
+            .features { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+            #faq .features { grid-template-columns: 1fr 1fr !important; }
+            .privacy-block { max-width: none; padding: 72px 64px; }
+            .privacy-block h2 { font-size: 44px; max-width: 900px; }
+            .pricing .plans { gap: 32px; }
+            .plan { max-width: 400px; padding: 40px; }
+            .steps, .built { max-width: none; padding: 56px 64px; }
+            .steps ol { columns: 2; column-gap: 56px; }
+            .steps li { break-inside: avoid; }
+            .built p { max-width: 820px; }
+            .disclaimer { max-width: 900px; }
+        }
     </style>
 </head>
 <body>
