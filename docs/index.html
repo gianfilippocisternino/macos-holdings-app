@@ -81,7 +81,7 @@
           "description": "Holdings is a native app for Mac, iPad and iPhone that tracks your whole net worth (investments, cash, real estate, vehicles, pensions and debts) across 13 asset categories and 41 currencies, with live prices from Yahoo Finance, real-estate valuations from OMI (Italy) and official house-price indexes (US, UK, France, Germany, Spain), and mortgages linked to the properties they finance. There is no account and no bank login: data stays on the device and in the user's private iCloud. The optional AI analysis (new in Holdings 1.4) sends an anonymous summary built on the device and returns a risk score out of 100, allocation, alerts, trends and strengths; the first analysis is free.",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "macOS 15.6+, iPadOS 18.6+, iOS 18.6+",
-          "softwareVersion": "1.4",
+          "softwareVersion": "1.5",
           "softwareRequirements": "macOS 15.6, iPadOS 18.6 or iOS 18.6 or later",
           "inLanguage": ["en", "it"],
           "url": "https://gianfilippocisternino.github.io/macos-holdings-app/",
@@ -93,7 +93,7 @@
           "isAccessibleForFree": true,
           "offers": [
             { "@type": "Offer", "name": "Holdings (free)", "price": "0", "priceCurrency": "USD", "description": "Track unlimited assets across all 13 categories, with live prices, FX conversion, growth dashboard and monthly history." },
-            { "@type": "Offer", "name": "Holdings Pro", "price": "19.99", "priceCurrency": "USD", "description": "One-time purchase, Family Sharing supported: geography and company/sector breakdowns, real-estate valuations, PDF reports, CSV import/export, plus one free AI analysis for the buyer (not for Family Sharing members)." },
+            { "@type": "Offer", "name": "Holdings Pro", "price": "19.99", "priceCurrency": "USD", "description": "One-time purchase, Family Sharing supported: geography and company/sector breakdowns, real-estate valuations, PDF reports, CSV import/export, goals (financial independence, target allocation, milestones), plus one free AI analysis for the buyer (not for Family Sharing members)." },
             { "@type": "Offer", "name": "AI analysis, 1 analysis (Italy price)", "price": "2.99", "priceCurrency": "EUR", "description": "Packs: 1 for €2.99, 3 for €7.99, 5 for €11.99, 10 for €19.99; credits do not expire. The first analysis is free, one per iCloud account. Prices in Italy, may vary by country." },
             { "@type": "Offer", "name": "AI analysis subscription, monthly (Italy price)", "price": "4.99", "priceCurrency": "EUR", "description": "5 analyses per month; also €49.99 per year. Separate from Pro. Prices in Italy, may vary by country." }
           ],
@@ -114,6 +114,8 @@
             "Mortgages linked to the property they finance",
             "Monthly history, growth dashboard with trailing 12-month return and historical CAGR",
             "Geography and company/sector breakdown (Pro)",
+            "Goals (Holdings Pro, new in 1.5): financial independence (FIRE) with years of expenses covered and an estimated date, target allocation with contribution split, milestones, emergency fund and debt payoff",
+            "Redesigned History (1.5): net-worth chart, peak, best and worst months, investment performance and a recap of each year",
             "Optional AI analysis (Holdings 1.4): risk score out of 100, allocation, alerts, trends and strengths, from an anonymous summary built on the device; first analysis free",
             "Private iCloud sync across Mac, iPad and iPhone, optional Face ID / Touch ID lock"
           ]
@@ -576,6 +578,7 @@
             <a class="brand" href="#top"><img src="assets/logo/logo.png" alt="" width="28" height="28">Holdings</a>
             <ul>
                 <li><a href="#features">Features</a></li>
+                <li><a href="#goals">Goals</a></li>
                 <li><a href="#ai-analysis">AI analysis</a></li>
                 <li><a href="#privacy">Privacy</a></li>
                 <li><a href="#pricing">Pricing</a></li>
@@ -636,11 +639,11 @@
                 <div class="lid">
                     <div class="screen">
                         <span class="cam"></span>
-                        <img class="shot is-active" src="assets/screenshots/mac-1.webp" alt="Holdings net-worth dashboard on Mac showing total net worth and asset allocation" width="1300" height="800" fetchpriority="high">
+                        <img class="shot is-active" src="assets/screenshots/mac-1.webp" alt="Holdings History on Mac: net-worth chart over time with change, peak and month list" width="1300" height="800" fetchpriority="high">
                         <img class="shot" src="assets/screenshots/mac-2.webp" alt="Holdings monthly view on Mac" width="1300" height="800" loading="lazy">
-                        <img class="shot" src="assets/screenshots/mac-3.webp" alt="Holdings asset composition on Mac" width="1300" height="800" loading="lazy">
-                        <img class="shot" src="assets/screenshots/mac-4.webp" alt="Holdings dashboard on Mac" width="1300" height="800" loading="lazy">
-                        <img class="shot" src="assets/screenshots/mac-5.webp" alt="Holdings assets list on Mac" width="1300" height="800" loading="lazy">
+                        <img class="shot" src="assets/screenshots/mac-3.webp" alt="Holdings asset detail with live price and value history on Mac" width="1300" height="800" loading="lazy">
+                        <img class="shot" src="assets/screenshots/mac-4.webp" alt="Holdings net-worth dashboard on Mac showing total net worth and asset allocation" width="1300" height="800" loading="lazy">
+                        <img class="shot" src="assets/screenshots/mac-5.webp" alt="Holdings Goals on Mac: financial independence progress, years of expenses covered and estimated date" width="1300" height="800" loading="lazy">
                     </div>
                 </div>
                 <div class="deck"></div>
@@ -650,10 +653,10 @@
                     <div class="ipad-body">
                         <span class="cam"></span>
                         <div class="screen">
-                            <img class="shot is-active" src="assets/screenshots/ipad-1.webp" alt="Holdings on iPad showing every asset type in one monthly overview" loading="lazy">
+                            <img class="shot is-active" src="assets/screenshots/ipad-1.webp" alt="Holdings on iPad with every asset type in one monthly overview" loading="lazy">
                             <img class="shot" src="assets/screenshots/ipad-2.webp" alt="Holdings dashboard on iPad" loading="lazy">
-                            <img class="shot" src="assets/screenshots/ipad-3.webp" alt="Holdings assets list on iPad" loading="lazy">
-                            <img class="shot" src="assets/screenshots/ipad-4.webp" alt="Holdings asset composition on iPad" loading="lazy">
+                            <img class="shot" src="assets/screenshots/ipad-3.webp" alt="Holdings History on iPad: net-worth chart, peak, best months and month list" loading="lazy">
+                            <img class="shot" src="assets/screenshots/ipad-4.webp" alt="Holdings Goals on iPad: financial independence progress and projection" loading="lazy">
                         </div>
                     </div>
                 </figure>
@@ -661,13 +664,13 @@
                     <div class="iphone-body">
                         <span class="island"></span>
                         <div class="screen">
-                            <img class="shot is-active" src="assets/screenshots/iphone-1.webp" alt="Holdings net-worth tracker on iPhone showing portfolio total" loading="lazy">
+                            <img class="shot is-active" src="assets/screenshots/iphone-1.webp" alt="Holdings History on iPhone: net-worth chart with change and peak" loading="lazy">
                             <img class="shot" src="assets/screenshots/iphone-2.webp" alt="Holdings allocation breakdown on iPhone" loading="lazy">
-                            <img class="shot" src="assets/screenshots/iphone-3.webp" alt="Holdings geographic distribution on iPhone" loading="lazy">
-                            <img class="shot" src="assets/screenshots/iphone-4.webp" alt="Holdings top companies and sectors on iPhone" loading="lazy">
+                            <img class="shot" src="assets/screenshots/iphone-3.webp" alt="Holdings financial independence goal on iPhone" loading="lazy">
+                            <img class="shot" src="assets/screenshots/iphone-4.webp" alt="Holdings geographic distribution on iPhone" loading="lazy">
                             <img class="shot" src="assets/screenshots/iphone-5.webp" alt="Holdings monthly view on iPhone" loading="lazy">
                             <img class="shot" src="assets/screenshots/iphone-6.webp" alt="Holdings assets list on iPhone" loading="lazy">
-                            <img class="shot" src="assets/screenshots/iphone-7.webp" alt="Holdings asset composition on iPhone" loading="lazy">
+                            <img class="shot" src="assets/screenshots/iphone-7.webp" alt="Holdings asset detail with live price on iPhone" loading="lazy">
                         </div>
                     </div>
                 </figure>
@@ -677,7 +680,7 @@
     </section>
 
     <section class="advisor" id="ai-analysis">
-        <p class="eyebrow">AI analysis <span class="new-pill">New in Holdings 1.4</span></p>
+        <p class="eyebrow">AI analysis <span class="new-pill">Since Holdings 1.4</span></p>
         <h2>A second opinion on your whole portfolio.</h2>
         <div class="advisor-grid">
             <div class="advisor-text">
@@ -698,6 +701,33 @@
                 <figure>
                     <img src="assets/screenshots/advisor-allocation-iphone-en.webp" alt="Holdings AI analysis on iPhone: allocation by asset class (real estate 80.7%, equities 11.4%, fixed income 4.4%) and by currency (euro 100%, in range) on a sample portfolio with invented data" width="520" height="1053" loading="lazy">
                     <figcaption>Allocation by asset class and currency</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="advisor" id="goals">
+        <p class="eyebrow">Goals · Holdings Pro <span class="new-pill">New in Holdings 1.5</span></p>
+        <h2>Know when you'll get there.</h2>
+        <div class="advisor-grid">
+            <div class="advisor-text">
+                <p class="lead">Pick a goal from a gallery filled with your own numbers, and Holdings follows it month after month on the Dashboard, with the date your current pace gets you there.</p>
+                <ul class="advisor-list">
+                    <li><strong>Financial independence (FIRE).</strong> Your target from your monthly expenses and withdrawal rate, the years of expenses already covered, the sustainable monthly withdrawal and an estimated date.</li>
+                    <li><strong>Target allocation.</strong> Set how your wealth should be split across categories, see how far each one is from its target, and how to split a new contribution to get closer without selling.</li>
+                    <li><strong>Milestones and safety nets.</strong> The next round figure, +10% in a year, an emergency fund of 3 to 12 months of expenses, paying off your debts, growing your investments, or a goal of your own.</li>
+                    <li><strong>Private like the rest.</strong> Goals sync through your iCloud, with no account and no server of ours.</li>
+                </ul>
+                <p class="advisor-note">Goals are part of Holdings Pro. Estimates are arithmetic on your own history and targets, not a forecast and not financial advice.</p>
+            </div>
+            <div class="advisor-shots">
+                <figure>
+                    <img src="assets/screenshots/goal-fire-iphone-en.webp" alt="Holdings Goals on iPhone: financial independence 73% of a $900,000 target, 18.3 years of expenses covered, estimated date March 2030, on a sample portfolio with invented data" width="520" height="1053" loading="lazy">
+                    <figcaption>Financial independence</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/screenshots/goals-gallery-iphone-en.webp" alt="Holdings new-goal gallery on iPhone: target allocation, next net-worth milestone and net worth +10% in a year, each filled from a sample portfolio with invented data" width="520" height="1053" loading="lazy">
+                    <figcaption>Goals filled from your data</figcaption>
                 </figure>
             </div>
         </div>
@@ -732,7 +762,7 @@
             </div>
             <div class="feature">
                 <h3>Growth &amp; history</h3>
-                <p>One value per asset per month, net-worth charts, category breakdowns and a growth dashboard with trailing 12-month return and historical CAGR.</p>
+                <p>One value per asset per month, a net-worth chart with peak, best and worst months and investment performance, a recap of each year, and a growth dashboard with trailing 12-month return and historical CAGR.</p>
             </div>
             <div class="feature">
                 <h3>Reports &amp; CSV (Pro)</h3>
@@ -778,7 +808,7 @@
             <div class="plan pro">
                 <h3>Pro</h3>
                 <p class="price">$19.99 · one-time purchase<br>Family Sharing supported</p>
-                <p>Geography and company/sector breakdowns, real-estate valuations, PDF reports and CSV import/export, plus one free AI analysis. No subscription, ever.</p>
+                <p>Goals (financial independence, target allocation, milestones), geography and company/sector breakdowns, real-estate valuations, PDF reports and CSV import/export, plus one free AI analysis. No subscription, ever.</p>
             </div>
             <div class="plan free">
                 <h3>AI analysis</h3>

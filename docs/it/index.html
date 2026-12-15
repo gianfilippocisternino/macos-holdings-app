@@ -81,7 +81,7 @@
           "description": "Holdings è un'app nativa per Mac, iPad e iPhone che tiene traccia di tutto il patrimonio netto (investimenti, liquidità, immobili, veicoli, previdenza e debiti) in 13 categorie di asset e 41 valute, con prezzi in tempo reale da Yahoo Finance, valutazioni immobiliari dalle quotazioni OMI (Italia) e dagli indici ufficiali dei prezzi delle abitazioni (USA, Regno Unito, Francia, Germania, Spagna) e mutui collegati agli immobili che finanziano. Nessun account e nessun accesso alla banca: i dati restano sul dispositivo e nell'iCloud privato dell'utente. L'analisi AI facoltativa (novità di Holdings 1.4) invia un riepilogo anonimo preparato sul dispositivo e restituisce un punteggio di rischio su 100, allocazione, avvisi, andamento e punti di forza; la prima analisi è gratuita.",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "macOS 15.6+, iPadOS 18.6+, iOS 18.6+",
-          "softwareVersion": "1.4",
+          "softwareVersion": "1.5",
           "softwareRequirements": "macOS 15.6, iPadOS 18.6 o iOS 18.6 o successivi",
           "inLanguage": ["it", "en"],
           "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/",
@@ -93,7 +93,7 @@
           "isAccessibleForFree": true,
           "offers": [
             { "@type": "Offer", "name": "Holdings (gratis)", "price": "0", "priceCurrency": "EUR", "description": "Asset illimitati in tutte le 13 categorie, con prezzi live, conversione valutaria, dashboard di crescita e storico mensile." },
-            { "@type": "Offer", "name": "Holdings Pro", "price": "19.99", "priceCurrency": "EUR", "description": "Acquisto singolo, in condivisione con la famiglia: ripartizione geografica e per società e settori, valutazioni immobiliari, report PDF, importazione/esportazione CSV e un'analisi AI gratuita per chi acquista (non per i membri In famiglia)." },
+            { "@type": "Offer", "name": "Holdings Pro", "price": "19.99", "priceCurrency": "EUR", "description": "Acquisto singolo, in condivisione con la famiglia: ripartizione geografica e per società e settori, valutazioni immobiliari, report PDF, importazione/esportazione CSV, obiettivi (indipendenza finanziaria, allocazione target, traguardi) e un'analisi AI gratuita per chi acquista (non per i membri In famiglia)." },
             { "@type": "Offer", "name": "Analisi AI, 1 analisi", "price": "2.99", "priceCurrency": "EUR", "description": "Pacchetti: 1 a 2,99 €, 3 a 7,99 €, 5 a 11,99 €, 10 a 19,99 €; i crediti non scadono. La prima analisi è gratuita, una per account iCloud. Prezzi in Italia, possono variare per paese." },
             { "@type": "Offer", "name": "Abbonamento analisi AI, mensile", "price": "4.99", "priceCurrency": "EUR", "description": "5 analisi al mese; anche 49,99 € all'anno. Separato da Pro. Prezzi in Italia, possono variare per paese." }
           ],
@@ -114,6 +114,8 @@
             "Mutui collegati all'immobile che finanziano",
             "Storico mensile, dashboard di crescita con rendimento a 12 mesi e CAGR storico",
             "Ripartizione geografica e per società e settori (Pro)",
+            "Obiettivi (Holdings Pro, novità 1.5): indipendenza finanziaria (FIRE) con anni di spese coperti e data stimata, allocazione target con ripartizione dei versamenti, traguardi, fondo di emergenza ed estinzione dei debiti",
+            "Storico ridisegnato (1.5): grafico del patrimonio, picco, mesi migliori e peggiori, rendimento degli investimenti e riepilogo di ogni anno",
             "Analisi AI facoltativa (Holdings 1.4): punteggio di rischio su 100, allocazione, avvisi, andamento e punti di forza, da un riepilogo anonimo preparato sul dispositivo; prima analisi gratuita",
             "Sincronizzazione iCloud privata tra Mac, iPad e iPhone, blocco facoltativo con Face ID / Touch ID"
           ]
@@ -576,6 +578,7 @@
             <a class="brand" href="#top"><img src="../assets/logo/logo.png" alt="" width="28" height="28">Holdings</a>
             <ul>
                 <li><a href="#features">Funzioni</a></li>
+                <li><a href="#goals">Obiettivi</a></li>
                 <li><a href="#ai-analysis">Analisi AI</a></li>
                 <li><a href="#privacy">Privacy</a></li>
                 <li><a href="#pricing">Prezzi</a></li>
@@ -636,11 +639,11 @@
                 <div class="lid">
                     <div class="screen">
                         <span class="cam"></span>
-                        <img class="shot is-active" src="../assets/screenshots/mac-1.webp" alt="Dashboard del patrimonio netto di Holdings su Mac con totale e allocazione" width="1300" height="800" fetchpriority="high">
+                        <img class="shot is-active" src="../assets/screenshots/mac-1.webp" alt="Storico di Holdings su Mac: grafico del patrimonio nel tempo con variazione, massimo ed elenco dei mesi" width="1300" height="800" fetchpriority="high">
                         <img class="shot" src="../assets/screenshots/mac-2.webp" alt="Vista mensile di Holdings su Mac" width="1300" height="800" loading="lazy">
-                        <img class="shot" src="../assets/screenshots/mac-3.webp" alt="Composizione di un asset in Holdings su Mac" width="1300" height="800" loading="lazy">
-                        <img class="shot" src="../assets/screenshots/mac-4.webp" alt="Dashboard di Holdings su Mac" width="1300" height="800" loading="lazy">
-                        <img class="shot" src="../assets/screenshots/mac-5.webp" alt="Elenco degli asset di Holdings su Mac" width="1300" height="800" loading="lazy">
+                        <img class="shot" src="../assets/screenshots/mac-3.webp" alt="Dettaglio di un asset con prezzo in tempo reale e storico del valore in Holdings su Mac" width="1300" height="800" loading="lazy">
+                        <img class="shot" src="../assets/screenshots/mac-4.webp" alt="Dashboard del patrimonio netto di Holdings su Mac con totale e allocazione" width="1300" height="800" loading="lazy">
+                        <img class="shot" src="../assets/screenshots/mac-5.webp" alt="Obiettivi di Holdings su Mac: avanzamento verso l'indipendenza finanziaria, anni di spese coperti e data stimata" width="1300" height="800" loading="lazy">
                     </div>
                 </div>
                 <div class="deck"></div>
@@ -652,8 +655,8 @@
                         <div class="screen">
                             <img class="shot is-active" src="../assets/screenshots/ipad-1.webp" alt="Holdings su iPad con ogni tipo di asset in un'unica panoramica mensile" loading="lazy">
                             <img class="shot" src="../assets/screenshots/ipad-2.webp" alt="Dashboard di Holdings su iPad" loading="lazy">
-                            <img class="shot" src="../assets/screenshots/ipad-3.webp" alt="Elenco degli asset di Holdings su iPad" loading="lazy">
-                            <img class="shot" src="../assets/screenshots/ipad-4.webp" alt="Composizione di un asset in Holdings su iPad" loading="lazy">
+                            <img class="shot" src="../assets/screenshots/ipad-3.webp" alt="Storico di Holdings su iPad: grafico del patrimonio, massimo, mesi migliori ed elenco dei mesi" loading="lazy">
+                            <img class="shot" src="../assets/screenshots/ipad-4.webp" alt="Obiettivi di Holdings su iPad: avanzamento verso l'indipendenza finanziaria e proiezione" loading="lazy">
                         </div>
                     </div>
                 </figure>
@@ -661,13 +664,13 @@
                     <div class="iphone-body">
                         <span class="island"></span>
                         <div class="screen">
-                            <img class="shot is-active" src="../assets/screenshots/iphone-1.webp" alt="Holdings su iPhone con il totale del portafoglio" loading="lazy">
+                            <img class="shot is-active" src="../assets/screenshots/iphone-1.webp" alt="Storico di Holdings su iPhone: grafico del patrimonio con variazione e massimo" loading="lazy">
                             <img class="shot" src="../assets/screenshots/iphone-2.webp" alt="Ripartizione dell'allocazione in Holdings su iPhone" loading="lazy">
-                            <img class="shot" src="../assets/screenshots/iphone-3.webp" alt="Distribuzione geografica in Holdings su iPhone" loading="lazy">
-                            <img class="shot" src="../assets/screenshots/iphone-4.webp" alt="Principali società e settori in Holdings su iPhone" loading="lazy">
+                            <img class="shot" src="../assets/screenshots/iphone-3.webp" alt="Obiettivo di indipendenza finanziaria in Holdings su iPhone" loading="lazy">
+                            <img class="shot" src="../assets/screenshots/iphone-4.webp" alt="Distribuzione geografica in Holdings su iPhone" loading="lazy">
                             <img class="shot" src="../assets/screenshots/iphone-5.webp" alt="Vista mensile di Holdings su iPhone" loading="lazy">
                             <img class="shot" src="../assets/screenshots/iphone-6.webp" alt="Elenco degli asset di Holdings su iPhone" loading="lazy">
-                            <img class="shot" src="../assets/screenshots/iphone-7.webp" alt="Composizione di un asset in Holdings su iPhone" loading="lazy">
+                            <img class="shot" src="../assets/screenshots/iphone-7.webp" alt="Dettaglio di un asset con prezzo in tempo reale in Holdings su iPhone" loading="lazy">
                         </div>
                     </div>
                 </figure>
@@ -677,7 +680,7 @@
     </section>
 
     <section class="advisor" id="ai-analysis">
-        <p class="eyebrow">Analisi AI <span class="new-pill">Novità in Holdings 1.4</span></p>
+        <p class="eyebrow">Analisi AI <span class="new-pill">Da Holdings 1.4</span></p>
         <h2>Un secondo parere su tutto il tuo portafoglio.</h2>
         <div class="advisor-grid">
             <div class="advisor-text">
@@ -698,6 +701,33 @@
                 <figure>
                     <img src="../assets/screenshots/advisor-allocation-iphone-it.webp" alt="Analisi AI di Holdings su iPhone: allocazione per classe (immobili 80,7%, azioni 11,4%, obbligazioni 4,4%) e per valuta (euro 100%, in linea) su un portafoglio di esempio con dati inventati" width="520" height="1053" loading="lazy">
                     <figcaption>Allocazione per classe e per valuta</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="advisor" id="goals">
+        <p class="eyebrow">Obiettivi · Holdings Pro <span class="new-pill">Novità in Holdings 1.5</span></p>
+        <h2>Sai quando ci arrivi.</h2>
+        <div class="advisor-grid">
+            <div class="advisor-text">
+                <p class="lead">Scegli un obiettivo da una galleria già compilata con i tuoi numeri: Holdings lo segue mese dopo mese nella Dashboard, con la data in cui ci arrivi al ritmo attuale.</p>
+                <ul class="advisor-list">
+                    <li><strong>Indipendenza finanziaria (FIRE).</strong> Il traguardo calcolato da spese mensili e tasso di prelievo, gli anni di spese già coperti, il prelievo mensile sostenibile e una data stimata.</li>
+                    <li><strong>Allocazione target.</strong> Decidi come dividere il patrimonio tra le categorie, vedi quanto ciascuna è lontana dal target e come ripartire un nuovo versamento per avvicinarti senza vendere.</li>
+                    <li><strong>Traguardi e riserve.</strong> La prossima cifra tonda, +10% in un anno, un fondo di emergenza da 3 a 12 mesi di spese, l'estinzione dei debiti, la crescita degli investimenti o un obiettivo tutto tuo.</li>
+                    <li><strong>Riservati come il resto.</strong> Gli obiettivi si sincronizzano con il tuo iCloud, senza account e senza un nostro server.</li>
+                </ul>
+                <p class="advisor-note">Gli obiettivi fanno parte di Holdings Pro. Le stime sono calcoli sul tuo storico e sui tuoi target, non previsioni né consulenza finanziaria.</p>
+            </div>
+            <div class="advisor-shots">
+                <figure>
+                    <img src="../assets/screenshots/goal-fire-iphone-it.webp" alt="Obiettivi di Holdings su iPhone: indipendenza finanziaria al 73% di un traguardo di 900.000 $, 18,3 anni di spese coperti, data stimata marzo 2030, su un portafoglio di esempio con dati inventati" width="520" height="1053" loading="lazy">
+                    <figcaption>Indipendenza finanziaria</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/screenshots/goals-gallery-iphone-it.webp" alt="Galleria dei nuovi obiettivi di Holdings su iPhone: allocazione target, prossimo traguardo del patrimonio e patrimonio +10% in un anno, compilati da un portafoglio di esempio con dati inventati" width="520" height="1053" loading="lazy">
+                    <figcaption>Obiettivi compilati dai tuoi dati</figcaption>
                 </figure>
             </div>
         </div>
@@ -732,7 +762,7 @@
             </div>
             <div class="feature">
                 <h3>Crescita e storico</h3>
-                <p>Un valore al mese per ogni asset, grafici del patrimonio, ripartizioni per categoria e una dashboard di crescita con rendimento a 12 mesi e CAGR storico.</p>
+                <p>Un valore al mese per ogni asset, un grafico del patrimonio con picco, mesi migliori e peggiori e rendimento degli investimenti, il riepilogo di ogni anno e una dashboard di crescita con rendimento a 12 mesi e CAGR storico.</p>
             </div>
             <div class="feature">
                 <h3>Report e CSV (Pro)</h3>
@@ -778,7 +808,7 @@
             <div class="plan pro">
                 <h3>Pro</h3>
                 <p class="price">19,99 € · acquisto singolo<br>In condivisione con la famiglia</p>
-                <p>Ripartizione geografica e per società e settori, valutazioni immobiliari, report PDF e importazione/esportazione CSV, più un'analisi AI gratuita. Nessun abbonamento, mai.</p>
+                <p>Obiettivi (indipendenza finanziaria, allocazione target, traguardi), ripartizione geografica e per società e settori, valutazioni immobiliari, report PDF e importazione/esportazione CSV, più un'analisi AI gratuita. Nessun abbonamento, mai.</p>
             </div>
             <div class="plan free">
                 <h3>Analisi AI</h3>

@@ -15,16 +15,16 @@ to add/remove a slide, add/remove the matching `<img class="shot">` in both
 | iPhone  | `iphone-1..7.webp`| Full-screen iPhone captures (opaque), 9:19.5 portrait, `object-fit: cover`. |
 
 Source captures are the raw App Store captures in the app repo
-(`macos-holdings/marketing/app-store-screenshots/screenshots/{mac,ipad,iphone}/`,
+(`macos-holdings/marketing/app-store-screenshots/screenshots/en/{mac,ipad,iphone}/`,
 taken from the Holdings Demo build), converted with ImageMagick:
 
 ```bash
 SRC=../macos-holdings/marketing/app-store-screenshots/screenshots
-# iPhone 1..7: trend overview geography sectors monthly assets live-prices
+# iPhone 1..7: history overview goal-fire geography monthly assets live-prices (1.5, T-869; SRC/en/<platform>)
 magick $SRC/iphone/<name>.png -resize 520x -quality 82 iphone-N.webp
-# iPad 1..4: monthly overview assets live-prices
+# iPad 1..4: monthly overview history goal-fire
 magick $SRC/ipad/<name>.png -resize 750x -quality 82 ipad-N.webp
-# Mac 1..5: trend monthly live-prices overview assets
+# Mac 1..5: history monthly live-prices overview goal-fire
 magick $SRC/mac/<name>.png -resize 1292x792 -background none -gravity center \
   -extent 1300x800 -quality 85 -define webp:alpha-quality=100 mac-N.webp
 ```
@@ -54,6 +54,13 @@ magick advisor-report-<lang>.png -resize 935x2025! mask.png -alpha off -compose 
   -resize 520x -quality 85 -define webp:alpha-quality=100 advisor-iphone-<lang>.webp
 # same for advisor-allocation-<lang>.png -> advisor-allocation-iphone-<lang>.webp
 ```
+
+## Goals section (1.5)
+
+`goal-fire-iphone-{en,it}.webp` (financial-independence goal, route `goalFire`) and
+`goals-gallery-iphone-{en,it}.webp` (new-goal preset gallery, route `goalsGallery`), shown in
+`#goals`: the raw App Store captures `screenshots/<lang>/iphone/<name>.png` composed into the
+iPhone frame with the same recipe as the AI analysis shots.
 
 ## Social card (separate folder)
 
