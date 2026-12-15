@@ -64,4 +64,4 @@ iPhone frame with the same recipe as the AI analysis shots.
 
 ## Social card (separate folder)
 
-`../social/og-card-2.png` — **1200×630** Open Graph / Twitter card for link previews (the 1.2 design: dark glow background, iPhone Duo + iPhone). Give a new design a new file name, since social networks cache previews by URL.
+`../social/og-card-3.png` — **1200×630** Open Graph / Twitter card for link previews (the 1.2 design: dark glow background, iPhone Duo + iPhone). Give a new design a new file name, since social networks cache previews by URL.
