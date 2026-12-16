@@ -127,8 +127,8 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
-    <link rel="stylesheet" href="assets/site.css?v=20261216d">
-    <link rel="stylesheet" href="assets/landing.css?v=20261216d">
+    <link rel="stylesheet" href="assets/site.css?v=20261216e">
+    <link rel="stylesheet" href="assets/landing.css?v=20261216e">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -184,10 +184,8 @@
             <p class="privacy-line"><strong>No accounts. No bank login. No data brokers.</strong> Your data stays on your device and in your iCloud. Only the optional AI analysis, when you start it, sends an anonymous summary.</p>
         </div>
         <div class="hero-stage">
-            <figure class="device-iphone">
-                <div class="iphone-body">
-                    <span class="island"></span>
-                    <div class="screen">
+            <div class="hero-tilt"><figure class="device device-iphone">
+                <div class="screen" data-rotate="hero">
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-1-dark.webp"><img fetchpriority="high" data-chip="Net worth over time" class="shot is-active" src="assets/screenshots/iphone-1.webp" width="520" height="1131" alt="Holdings History on iPhone: net-worth chart with change and peak"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-2-dark.webp"><img loading="lazy" data-chip="Allocation at a glance" class="shot" src="assets/screenshots/iphone-2.webp" width="520" height="1131" alt="Holdings allocation breakdown on iPhone"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-3-dark.webp"><img loading="lazy" data-chip="Your road to financial independence" class="shot" src="assets/screenshots/iphone-3.webp" width="520" height="1131" alt="Holdings financial independence goal on iPhone"></picture>
@@ -196,8 +194,9 @@
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-6-dark.webp"><img loading="lazy" data-chip="Everything you own, in one list" class="shot" src="assets/screenshots/iphone-6.webp" width="520" height="1131" alt="Holdings assets list on iPhone"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-7-dark.webp"><img loading="lazy" data-chip="Live prices, automatically" class="shot" src="assets/screenshots/iphone-7.webp" width="520" height="1131" alt="Holdings asset detail with live price on iPhone"></picture>
                     </div>
-                </div>
-            </figure>
+                <img class="frame" src="assets/frames/iphone.webp" alt="" width="700" height="1418" aria-hidden="true">
+            </figure></div>
+            <div class="shot-dots" data-for="hero"></div>
             <p class="hero-chip" aria-hidden="true"><i></i><span>Net worth over time</span></p>
         </div>
     </header>
@@ -234,35 +233,28 @@
         <h2>See it on Mac, iPad and iPhone.</h2>
         <p class="section-lead">One private view of everything you own, synced across your Apple devices.</p>
         <div class="stage" data-reveal>
-            <div class="macbook">
-                <div class="lid">
-                    <div class="screen">
-                        <span class="cam"></span>
+            <figure class="device device-mac">
+                <div class="screen" data-rotate="mac">
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-1-dark.webp"><img class="shot is-active" src="assets/screenshots/mac-1.webp" alt="Holdings History on Mac: net-worth chart over time with change, peak and month list" width="1300" height="800" loading="lazy"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-2-dark.webp"><img class="shot" src="assets/screenshots/mac-2.webp" alt="Holdings monthly view on Mac" width="1300" height="800" loading="lazy"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-3-dark.webp"><img class="shot" src="assets/screenshots/mac-3.webp" alt="Holdings asset detail with live price and value history on Mac" width="1300" height="800" loading="lazy"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-4-dark.webp"><img class="shot" src="assets/screenshots/mac-4.webp" alt="Holdings net-worth dashboard on Mac showing total net worth and asset allocation" width="1300" height="800" loading="lazy"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-5-dark.webp"><img class="shot" src="assets/screenshots/mac-5.webp" alt="Holdings Goals on Mac: financial independence progress, years of expenses covered and estimated date" width="1300" height="800" loading="lazy"></picture>
                     </div>
-                </div>
-                <div class="deck"></div>
-            </div>
+            </figure>
+            <div class="shot-dots" data-for="mac"></div>
             <div class="device-row">
-                <figure class="device-ipad">
-                    <div class="ipad-body">
-                        <span class="cam"></span>
-                        <div class="screen">
+                <figure class="device device-ipad" data-parallax="14">
+                    <div class="screen" data-rotate="ipad">
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/ipad-1-dark.webp"><img class="shot is-active" src="assets/screenshots/ipad-1.webp" alt="Holdings on iPad with every asset type in one monthly overview" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/ipad-2-dark.webp"><img class="shot" src="assets/screenshots/ipad-2.webp" alt="Holdings dashboard on iPad" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/ipad-3-dark.webp"><img class="shot" src="assets/screenshots/ipad-3.webp" alt="Holdings History on iPad: net-worth chart, peak, best months and month list" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/ipad-4-dark.webp"><img class="shot" src="assets/screenshots/ipad-4.webp" alt="Holdings Goals on iPad: financial independence progress and projection" loading="lazy"></picture>
                         </div>
-                    </div>
+                    <img class="frame" src="assets/frames/ipad.webp" alt="" width="900" height="1171" aria-hidden="true">
                 </figure>
-                <figure class="device-iphone">
-                    <div class="iphone-body">
-                        <span class="island"></span>
-                        <div class="screen">
+                <figure class="device device-iphone" data-parallax="34">
+                    <div class="screen" data-rotate="phone">
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-1-dark.webp"><img class="shot" src="assets/screenshots/iphone-1.webp" alt="Holdings History on iPhone: net-worth chart with change and peak" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-2-dark.webp"><img class="shot" src="assets/screenshots/iphone-2.webp" alt="Holdings allocation breakdown on iPhone" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-3-dark.webp"><img class="shot" src="assets/screenshots/iphone-3.webp" alt="Holdings financial independence goal on iPhone" loading="lazy"></picture>
@@ -271,7 +263,7 @@
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-6-dark.webp"><img class="shot" src="assets/screenshots/iphone-6.webp" alt="Holdings assets list on iPhone" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-7-dark.webp"><img class="shot" src="assets/screenshots/iphone-7.webp" alt="Holdings asset detail with live price on iPhone" loading="lazy"></picture>
                         </div>
-                    </div>
+                    <img class="frame" src="assets/frames/iphone.webp" alt="" width="700" height="1418" aria-hidden="true">
                 </figure>
             </div>
         </div>
@@ -658,49 +650,8 @@
             <p class="legal"><span>&copy; 2026 Gianfilippo Cisternino</span> <span class="updated">Updated 16 December 2026</span></p>
         </div>
     </footer>
-    <script>
-    (function () {
-        var root = document.documentElement;
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var hero = document.querySelector('.hero');
-        requestAnimationFrame(function () { hero.classList.add('is-in'); });
-
-        // scroll reveals
-        var items = document.querySelectorAll('[data-reveal]');
-        if (reduce || !('IntersectionObserver' in window)) {
-            items.forEach(function (el) { el.classList.add('is-visible'); });
-        } else {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-                });
-            }, { rootMargin: '0px 0px -8% 0px' });
-            items.forEach(function (el) { io.observe(el); });
-        }
-        root.classList.add('ready');
-        if (reduce) return;
-
-        // rotating screens; the hero chip follows the hero phone
-        var chip = document.querySelector('.hero-chip span');
-        document.querySelectorAll('.screen').forEach(function (screen, gi) {
-            var shots = screen.querySelectorAll('.shot');
-            if (shots.length < 2) return;
-            var idx = 0;
-            shots.forEach(function (s, i) { if (s.classList.contains('is-active')) idx = i; });
-            var isHero = !!screen.closest('.hero');
-            setInterval(function () {
-                shots[idx].classList.remove('is-active');
-                idx = (idx + 1) % shots.length;
-                shots[idx].classList.add('is-active');
-                if (isHero && chip) {
-                    chip.classList.add('is-out');
-                    setTimeout(function () { chip.textContent = shots[idx].getAttribute('data-chip'); chip.classList.remove('is-out'); }, 250);
-                }
-            }, 4000 + gi * 700);
-        });
-    })();
-    </script>
-    <script src="assets/site.js?v=20261216d"></script>
+    <script src="assets/landing.js?v=20261216e" defer></script>
+    <script src="assets/site.js?v=20261216e"></script>
     <script src="assets/analytics.js" defer></script>
 </body>
 </html>

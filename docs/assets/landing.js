@@ -1,0 +1,163 @@
+/* Holdings product page — motion (T-889). Vanilla, no dependencies, loaded with `defer`.
+   - scroll reveals ([data-reveal] → .is-visible) with IntersectionObserver
+   - rotating screenshots in each device (.screen[data-rotate]) with crossfade, dots, pause off-screen
+   - count-up figures ([data-count]); the final value is already in the HTML (no JS / reduced motion)
+   - light tilt of the hero iPhone (fine pointers only) and scroll parallax of the iPad/iPhone stage
+   prefers-reduced-motion: no auto-rotation, no count-up, no tilt/parallax; content is never hidden. */
+(function () {
+    var root = document.documentElement;
+    var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var reduce = !!(mq && mq.matches);
+    var hasIO = 'IntersectionObserver' in window;
+    var lang = (root.lang || 'en').slice(0, 2);
+
+    var hero = document.querySelector('.hero');
+    if (hero) requestAnimationFrame(function () { hero.classList.add('is-in'); });
+
+    // ---- count-up ------------------------------------------------------------
+    function countUp(el) {
+        var target = parseFloat(el.getAttribute('data-count'));
+        if (isNaN(target)) return;
+        var decimals = (el.getAttribute('data-count').split('.')[1] || '').length;
+        var fmt = function (v) { return v.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); };
+        var final = el.textContent;
+        el.style.minWidth = el.getBoundingClientRect().width + 'px';
+        var t0 = null, dur = 1100;
+        function step(t) {
+            if (t0 === null) t0 = t;
+            var p = Math.min(1, (t - t0) / dur);
+            var e = 1 - Math.pow(1 - p, 3);
+            el.textContent = p < 1 ? fmt(target * e) : final;
+            if (p < 1) requestAnimationFrame(step);
+        }
+        el.textContent = fmt(0);
+        requestAnimationFrame(step);
+    }
+
+    // ---- scroll reveals (+ count-up when its block shows) ----------------------
+    var items = document.querySelectorAll('[data-reveal]');
+    function show(el) {
+        el.classList.add('is-visible');
+        if (!reduce) el.querySelectorAll('[data-count]').forEach(countUp);
+    }
+    if (reduce || !hasIO) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+    } else {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+            });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        items.forEach(function (el) { io.observe(el); });
+    }
+    root.classList.add('ready');
+
+    // ---- rotating screenshots -------------------------------------------------
+    var chip = document.querySelector('.hero-chip span');
+    var dotLabel = lang === 'it' ? 'Mostra schermata ' : 'Show screen ';
+    document.querySelectorAll('.screen[data-rotate]').forEach(function (screen, gi) {
+        var shots = Array.prototype.slice.call(screen.querySelectorAll('.shot'));
+        if (shots.length < 2) return;
+        var idx = 0;
+        shots.forEach(function (s, i) { if (s.classList.contains('is-active')) idx = i; });
+        var isHero = !!screen.closest('.hero');
+        var dots = [];
+        var holder = screen.closest('.device').parentNode.querySelector('.shot-dots[data-for="' + screen.getAttribute('data-rotate') + '"]');
+
+        function sync() {
+            shots.forEach(function (s, i) {
+                var on = i === idx;
+                s.classList.toggle('is-active', on);
+                s.parentNode.setAttribute('aria-hidden', on ? 'false' : 'true');
+            });
+            dots.forEach(function (d, i) { d.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
+            if (isHero && chip) {
+                var text = shots[idx].getAttribute('data-chip');
+                if (reduce) { chip.textContent = text; return; }
+                chip.classList.add('is-out');
+                setTimeout(function () { chip.textContent = text; chip.classList.remove('is-out'); }, 250);
+            }
+        }
+        function go(i) {
+            idx = (i + shots.length) % shots.length;
+            // a not-yet-loaded lazy shot would flash empty: load it before it fades in
+            var img = shots[idx];
+            if (img.loading === 'lazy') img.loading = 'eager';
+            sync();
+        }
+        if (holder) {
+            shots.forEach(function (s, i) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', dotLabel + (i + 1) + ': ' + (s.getAttribute('data-chip') || s.alt));
+                b.addEventListener('click', function () { userTook = true; go(i); });
+                holder.appendChild(b);
+                dots.push(b);
+            });
+        }
+        shots.forEach(function (s, i) { s.parentNode.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); });
+        dots.forEach(function (d, i) { d.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
+        if (reduce) return;
+
+        // auto-advance only while visible, the tab is shown, not hovered/focused, and until a dot is used
+        var visible = !hasIO, hovered = false, userTook = false, timer = null;
+        var device = screen.closest('.device');
+        var area = holder ? [device, holder] : [device];
+        area.forEach(function (n) {
+            n.addEventListener('mouseenter', function () { hovered = true; plan(); });
+            n.addEventListener('mouseleave', function () { hovered = false; plan(); });
+            n.addEventListener('focusin', function () { hovered = true; plan(); });
+            n.addEventListener('focusout', function () { hovered = false; plan(); });
+        });
+        function plan() {
+            var run = visible && !hovered && !userTook && !document.hidden;
+            if (run && !timer) timer = setInterval(function () { go(idx + 1); }, 4200 + gi * 600);
+            if (!run && timer) { clearInterval(timer); timer = null; }
+        }
+        document.addEventListener('visibilitychange', plan);
+        if (hasIO) {
+            new IntersectionObserver(function (entries) {
+                visible = entries[0].isIntersecting; plan();
+            }, { threshold: 0.25 }).observe(device);
+        }
+        plan();
+    });
+
+    if (reduce) return;
+
+    // ---- light tilt of the hero iPhone (mouse/trackpad only) -------------------
+    var tilt = document.querySelector('.hero-tilt');
+    if (tilt && hero && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var raf = 0, rx = 0, ry = 0;
+        hero.addEventListener('pointermove', function (e) {
+            var r = hero.getBoundingClientRect();
+            ry = ((e.clientX - r.left) / r.width - 0.5) * 10;   // ±5°
+            rx = -((e.clientY - r.top) / r.height - 0.5) * 6;   // ±3°
+            if (!raf) raf = requestAnimationFrame(function () {
+                raf = 0;
+                tilt.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+            });
+        });
+        hero.addEventListener('pointerleave', function () { tilt.style.transform = ''; });
+    }
+
+    // ---- scroll parallax of the device stage -----------------------------------
+    var stage = document.querySelector('.stage');
+    var movers = stage ? stage.querySelectorAll('[data-parallax]') : [];
+    if (movers.length && hasIO) {
+        var on = false, pending = false;
+        function update() {
+            pending = false;
+            var r = stage.getBoundingClientRect();
+            var vh = window.innerHeight || 1;
+            var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh)); // -1 … 1, 0 = centered
+            movers.forEach(function (m) {
+                m.style.transform = 'translate3d(0,' + (p * parseFloat(m.getAttribute('data-parallax'))).toFixed(1) + 'px,0)';
+            });
+        }
+        function onScroll() { if (on && !pending) { pending = true; requestAnimationFrame(update); } }
+        new IntersectionObserver(function (entries) { on = entries[0].isIntersecting; if (on) onScroll(); }).observe(stage);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+    }
+})();
