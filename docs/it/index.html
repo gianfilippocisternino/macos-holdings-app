@@ -132,8 +132,8 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
-    <link rel="stylesheet" href="../assets/site.css?v=20261216f">
-    <link rel="stylesheet" href="../assets/landing.css?v=20261216f">
+    <link rel="stylesheet" href="../assets/site.css?v=20261216i">
+    <link rel="stylesheet" href="../assets/landing.css?v=20261216i">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -179,7 +179,7 @@
             </div>
             <ul class="facts" aria-label="Holdings in breve">
                 <li><strong>Gratis</strong> da scaricare</li>
-                <li>Pro <strong>19,99 €</strong> una tantum</li>
+                <li>Pro <strong data-price="pro">19,99 €</strong> una tantum</li>
                 <li>Analisi IA, <strong>la prima è gratis</strong></li>
                 <li>iOS/iPadOS 18.6+ · macOS 15.6+</li>
             </ul>
@@ -210,7 +210,7 @@
             <li><span class="stat-num"><span data-count="13">13</span></span><span class="stat-label">categorie, dalla liquidità ai debiti</span></li>
             <li><span class="stat-num"><span data-count="41">41</span></span><span class="stat-label">valute con cambi aggiornati</span></li>
             <li><span class="stat-num"><span data-count="6">6</span></span><span class="stat-label">paesi con valutazioni ufficiali degli immobili</span></li>
-            <li><span class="stat-num"><span data-count="19.99">19,99</span> €</span><span class="stat-label">Holdings Pro, acquisto una tantum</span></li>
+            <li><span class="stat-num" data-price="pro"><span data-count="19.99">19,99</span> €</span><span class="stat-label">Holdings Pro, acquisto una tantum</span></li>
         </ul>
     </section>
 
@@ -297,7 +297,7 @@
                     <tr><th scope="row">Immobili</th><td>OMI (Italia); indici dei prezzi delle case per Stati Uniti, Regno Unito, Francia, Germania e Spagna</td></tr>
                     <tr><th scope="row">Dove sono i dati</th><td>Sul dispositivo e nel tuo iCloud, sincronizzati da Apple CloudKit</td></tr>
                     <tr><th scope="row">Collegamento alla banca</th><td>Nessuno: Holdings non chiede mai le credenziali della banca</td></tr>
-                    <tr><th scope="row">Prezzo</th><td>Gratis; Holdings Pro 19,99 € una tantum; analisi IA la prima gratis, poi da 2,99 €</td></tr>
+                    <tr><th scope="row">Prezzo</th><td>Gratis; Holdings Pro <span data-price="pro">19,99 €</span> una tantum; analisi IA la prima gratis, poi da <span data-price="c1">2,99 €</span></td></tr>
                     <tr><th scope="row">Lingue</th><td>Italiano e inglese</td></tr>
                 </tbody>
             </table>
@@ -450,7 +450,7 @@
     <section class="pricing" id="pricing">
         <p class="eyebrow">Gratis, Pro e analisi IA</p>
         <h2>Quanto costa Holdings?</h2>
-        <p class="section-lead">Holdings è gratis da scaricare e da usare. Holdings Pro è un acquisto una tantum da 19,99 € con condivisione in famiglia, non un abbonamento. L'analisi IA è facoltativa e si paga a parte dopo la prima, gratuita.</p>
+        <p class="section-lead">Holdings è gratis da scaricare e da usare. Holdings Pro è un acquisto una tantum da <span data-price="pro">19,99 €</span> con condivisione in famiglia, non un abbonamento. L'analisi IA è facoltativa e si paga a parte dopo la prima, gratuita.</p>
         <div class="table-wrap" data-reveal>
             <table class="compare">
                 <caption class="visually-hidden">Holdings gratis a confronto con Holdings Pro</caption>
@@ -471,18 +471,18 @@
         <div class="plans">
             <div class="plan free" data-reveal>
                 <h3>Gratis</h3>
-                <p class="price">0 €</p>
+                <p class="price"><span data-price="free">0 €</span></p>
                 <p>Beni illimitati in ogni categoria, prezzi in tempo reale, tassi di cambio, storico mensile e sincronizzazione iCloud.</p>
             </div>
             <div class="plan pro" data-reveal>
                 <h3>Pro</h3>
-                <p class="price">19,99 € · acquisto una tantum<br>Condivisione in famiglia</p>
+                <p class="price"><span data-price="pro">19,99 €</span> · acquisto una tantum<br>Condivisione in famiglia</p>
                 <p>Obiettivi con FIRE, valutazioni automatiche degli immobili, ripartizione per paese, società e settore, report PDF e CSV, più un'analisi IA.</p>
             </div>
             <div class="plan free" data-reveal>
                 <h3>Analisi IA</h3>
-                <p class="price">La prima è gratis · poi da 2,99 €</p>
-                <p>Pacchetti che non scadono: 1 a 2,99 €, 3 a 7,99 €, 5 a 11,99 €, 10 a 19,99 €. Oppure 5 analisi al mese a 4,99 € al mese o 49,99 € all'anno. Prezzi in Italia; l'app mostra il prezzo del tuo paese prima dell'acquisto.</p>
+                <p class="price">La prima è gratis · poi da <span data-price="c1">2,99 €</span></p>
+                <p>Pacchetti che non scadono: 1 a <span data-price="c1">2,99 €</span>, 3 a <span data-price="c3">7,99 €</span>, 5 a <span data-price="c5">11,99 €</span>, 10 a <span data-price="c10">19,99 €</span>. Oppure 5 analisi al mese a <span data-price="monthly">4,99 €</span> al mese o <span data-price="yearly">49,99 €</span> all'anno. <span data-price-note>Prezzi in Italia; l'app mostra il prezzo del tuo paese prima dell'acquisto.</span></p>
             </div>
         </div>
     </section>
@@ -541,7 +541,7 @@
                 </details>
                 <details class="faq-item">
                     <summary><h3>Quanto costa l'analisi IA?</h3></summary>
-                    <p>La prima analisi è gratuita, una per account iCloud, e Holdings Pro ne include un'altra per chi acquista. Poi i pacchetti costano 2,99 € per 1, 7,99 € per 3, 11,99 € per 5 e 19,99 € per 10, e i crediti non scadono. Un abbonamento con 5 analisi al mese costa 4,99 € al mese o 49,99 € all'anno. Sono prezzi in Italia; l'app mostra il prezzo del tuo paese.</p>
+                    <p>La prima analisi è gratuita, una per account iCloud, e Holdings Pro ne include un'altra per chi acquista. Poi i pacchetti costano <span data-price="c1">2,99 €</span> per 1, <span data-price="c3">7,99 €</span> per 3, <span data-price="c5">11,99 €</span> per 5 e <span data-price="c10">19,99 €</span> per 10, e i crediti non scadono. Un abbonamento con 5 analisi al mese costa <span data-price="monthly">4,99 €</span> al mese o <span data-price="yearly">49,99 €</span> all'anno. <span data-price-note>Sono prezzi in Italia; l'app mostra il prezzo del tuo paese.</span></p>
                 </details>
                 <details class="faq-item">
                     <summary><h3>Cosa invia l'analisi IA, e a chi?</h3></summary>
@@ -553,7 +553,7 @@
                 </details>
                 <details class="faq-item">
                     <summary><h3>Holdings è gratis?</h3></summary>
-                    <p>Sì. Il monitoraggio è gratuito, con beni illimitati in ogni categoria. Holdings Pro è un acquisto una tantum da 19,99 € con condivisione in famiglia che aggiunge obiettivi, valutazioni automatiche degli immobili, ripartizioni, report PDF e importazione ed esportazione CSV. L'analisi IA facoltativa si paga a parte dopo la prima, gratuita.</p>
+                    <p>Sì. Il monitoraggio è gratuito, con beni illimitati in ogni categoria. Holdings Pro è un acquisto una tantum da <span data-price="pro">19,99 €</span> con condivisione in famiglia che aggiunge obiettivi, valutazioni automatiche degli immobili, ripartizioni, report PDF e importazione ed esportazione CSV. L'analisi IA facoltativa si paga a parte dopo la prima, gratuita.</p>
                 </details>
                 <details class="faq-item">
                     <summary><h3>Holdings raccoglie dati?</h3></summary>
@@ -726,8 +726,9 @@
             <p class="legal"><span>&copy; 2026 Gianfilippo Cisternino</span> <span class="updated">Aggiornato il 16 dicembre 2026</span></p>
         </div>
     </footer>
-    <script src="../assets/landing.js?v=20261216f" defer></script>
-    <script src="../assets/site.js?v=20261216f"></script>
+    <script src="../assets/landing.js?v=20261216i" defer></script>
+    <script src="../assets/prices.js?v=20261216i" defer></script>
+    <script src="../assets/site.js?v=20261216i"></script>
     <script src="../assets/analytics.js" defer></script>
 </body>
 </html>

@@ -44,7 +44,18 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .product-nav ul a.is-new { color: var(--accent-text); opacity: 1; }
 .product-nav .nav-cta { margin-left: 4px; background: var(--accent-fill); color: #fff; text-decoration: none; font-size: 13px; font-weight: 500; padding: 5px 13px; border-radius: 999px; white-space: nowrap; transition: filter .15s; }
 .product-nav .nav-cta:hover { filter: brightness(1.08); text-decoration: none; }
-@media (max-width: 980px) { .product-nav ul { display: none; } .product-nav .nav-cta { margin-left: auto; } }
+.product-nav ul a[aria-current="true"] { opacity: 1; font-weight: 600; }
+/* Narrow screens: the section links move to a second row that scrolls sideways (never hidden: on
+   iPhone/iPad they are the only way to jump to a section). The bar is taller, so anchors land lower. */
+@media (max-width: 980px) {
+    .product-nav .inner { flex-wrap: wrap; height: auto; column-gap: 16px; row-gap: 0; }
+    .product-nav .brand { height: 52px; }
+    .product-nav .nav-cta { margin-left: auto; }
+    .product-nav ul { order: 3; flex: 0 0 100%; gap: 20px; margin: 0; padding: 0 0 11px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .product-nav ul::-webkit-scrollbar { display: none; }
+    .product-nav ul a { display: inline-block; font-size: 14px; white-space: nowrap; padding: 2px 0; }
+    [id] { scroll-margin-top: 100px; }
+}
 @media (max-width: 400px) { .product-nav .inner { padding-left: 16px; padding-right: 16px; } }
 
 /* ---- Buttons ---- */

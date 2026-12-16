@@ -150,3 +150,7 @@
     .apps-panel { position: static; transform: none; width: auto; padding: 0 0 8px; border: 0; box-shadow: none; background: none; }
 }
 @media print { .site-header { display: none; } }
+
+/* In-page anchors (privacy #ai-analysis, support FAQ…) stop a little below the top edge instead of
+   touching it. Landing pages override this with the height of their sticky product bar. */
+[id] { scroll-margin-top: 16px; }

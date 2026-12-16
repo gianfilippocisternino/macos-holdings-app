@@ -4,6 +4,9 @@ Run: python3 -m unittest discover -s tests
 """
 import json
 import re
+import shutil
+import subprocess
+import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -217,6 +220,154 @@ class MotionRegressionTests(unittest.TestCase):
             rule = self._screen_rule(kind)
             for v in vals:
                 self.assertIn(v, rule, kind)
+
+
+ASSETS = DOCS / "assets"
+PRICE_PAGES = [PAGES["en"], PAGES["it"], DOCS / "support.html", DOCS / "it" / "supporto.html"]
+OFFICIAL = {  # App Store Connect (APP_STORE_SUBMISSION.md §4/§4b), verified on the App Store pages
+    "IT": ("EUR", {"pro": 19.99, "c1": 2.99, "c3": 7.99, "c5": 11.99, "c10": 19.99, "monthly": 4.99, "yearly": 49.99}),
+    "US": ("USD", {"pro": 19.99, "c1": 3.99, "c3": 7.99, "c5": 10.99, "c10": 18.99, "monthly": 4.99, "yearly": 45.99}),
+    "CH": ("CHF", {"pro": 25.0, "c1": 4.0, "c3": 7.0, "c5": 10.0, "c10": 16.0, "monthly": 4.0, "yearly": 41.0}),
+}
+
+
+def body_without_scripts(path):
+    s = path.read_text(encoding="utf-8").split("<body", 1)[1]
+    return re.sub(r"<script\b.*?</script>", "", s, flags=re.S)
+
+
+class CountryPriceTests(unittest.TestCase):
+    """Prices follow the visitor's country (T-889 I): prices.json + prices.js, static defaults in the HTML."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads((ASSETS / "prices.json").read_text(encoding="utf-8"))
+
+    def test_official_prices_for_known_countries(self):
+        for cc, (cur, prices) in OFFICIAL.items():
+            self.assertEqual(self.data["countries"][cc], {"cur": cur, "p": prices}, cc)
+
+    def test_every_country_is_complete_and_plausible(self):
+        self.assertGreater(len(self.data["countries"]), 150)
+        for cc, entry in self.data["countries"].items():
+            p = entry["p"]
+            self.assertEqual(set(p), {"pro", "c1", "c3", "c5", "c10", "monthly", "yearly"}, cc)
+            self.assertRegex(entry["cur"], r"^[A-Z]{3}$", cc)
+            self.assertTrue(p["c1"] < p["c3"] < p["c5"] < p["c10"] and p["monthly"] < p["yearly"], cc)
+        # Euro area outside Italy is not the Italian price list (Pro is 22.99 there).
+        self.assertEqual(self.data["countries"]["DE"]["cur"], "EUR")
+        self.assertNotEqual(self.data["countries"]["DE"]["p"]["pro"], 19.99)
+
+    def test_time_zones_map_to_known_countries(self):
+        zones, countries, aliases = self.data["zones"], self.data["countries"], self.data["aliases"]
+        for tz, cc in {"Europe/Rome": "IT", "Europe/Zurich": "CH", "America/New_York": "US",
+                       "Europe/London": "GB", "Asia/Tokyo": "JP", "Asia/Calcutta": "IN", "Europe/Kiev": "UA"}.items():
+            self.assertEqual(zones.get(tz), cc, tz)
+        for tz, cc in zones.items():
+            self.assertTrue(cc in countries or cc in aliases, tz)
+        self.assertNotIn("Asia/Shanghai", zones)  # not sold in mainland China: keep the static prices
+
+    def test_every_visible_price_is_localizable(self):
+        # Regression: prices were hard-coded text, so every visitor saw US (EN) or Italian (IT) prices.
+        for path in PRICE_PAGES:
+            body = body_without_scripts(path)
+            stripped = re.sub(r"<(\w+)[^>]*\bdata-price=\"[a-z0-9]+\"[^>]*>.*?</\1>", "", body, flags=re.S)
+            stray = re.findall(r"\$\d[\d.,]*|\d+,\d\d\s?€|\b0 €", re.sub(r"<[^>]+>", " ", stripped))
+            self.assertEqual(stray, [], path.name)
+            keys = set(re.findall(r'data-price="([a-z0-9]+)"', body))
+            self.assertTrue(keys <= {"free", "pro", "c1", "c3", "c5", "c10", "monthly", "yearly"}, path.name)
+            self.assertIn("data-price-note", body, path.name)
+            self.assertRegex(path.read_text(encoding="utf-8"), r'<script src="(\.\./)?assets/prices\.js\?v=[^"]+" defer>', path.name)
+
+    def test_static_defaults_match_the_page_language(self):
+        en, it = OFFICIAL["US"][1], OFFICIAL["IT"][1]
+        for path, table, fmt in ((PAGES["en"], en, lambda v: f"${v:.2f}"), (PAGES["it"], it, lambda v: f"{v:.2f}".replace(".", ",") + " €")):
+            for key, inner in re.findall(r'<\w+[^>]*\bdata-price="([a-z0-9]+)"[^>]*>(.*?)</(?:span|strong)>(?:</span>)?', body_without_scripts(path), flags=re.S):
+                text = re.sub(r"<[^>]+>", "", inner).strip()
+                if key != "free" and "data-count" not in inner:  # the count-up stat is checked by its data-count
+                    self.assertEqual(text, fmt(table[key]), (path.name, key))
+
+    def test_jsonld_offers_use_certain_prices(self):
+        for lang, cc in (("en", "US"), ("it", "IT")):
+            cur, table = OFFICIAL[cc]
+            app = next(n for n in ld_nodes(parse(PAGES[lang])) if n.get("offers"))
+            prices = {o["name"]: (float(o["price"]), o["priceCurrency"]) for o in app["offers"]}
+            self.assertIn((table["pro"], cur), prices.values(), lang)
+            self.assertIn((table["c1"], cur), prices.values(), lang)
+            self.assertIn((table["monthly"], cur), prices.values(), lang)
+
+    def test_prices_js_never_calls_a_geolocation_service(self):
+        js = (ASSETS / "prices.js").read_text(encoding="utf-8")
+        urls = re.findall(r"https?://[^'\"\s)]+", js)
+        self.assertEqual(urls, [])
+        self.assertIn("resolvedOptions().timeZone", js)
+        self.assertIn("navigator.languages", js)
+        self.assertNotIn("geolocation", js)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_country_detection_in_node(self):
+        harness = r"""
+        const fs = require('fs'), vm = require('vm');
+        const sandbox = { window: {}, document: { documentElement: { lang: 'en' }, currentScript: { src: 'http://x/assets/prices.js' },
+                          querySelector: () => null }, Intl, URL, fetch: () => {} };
+        sandbox.window = sandbox; vm.createContext(sandbox);
+        vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), sandbox);
+        const data = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+        const d = sandbox.HoldingsPrices.detectCountry;
+        console.log(JSON.stringify([
+          d(data, 'Europe/Zurich', ['de-CH']), d(data, 'Asia/Tokyo', ['ja-JP']), d(data, 'Etc/UTC', ['fr', 'fr-CA']),
+          d(data, 'Europe/Vaduz', []), d(data, 'Asia/Shanghai', ['zh-CN']), d(data, 'UTC', ['de', 'es-419']),
+          d(data, 'Europe/Rome', ['en-US'])]));
+        """
+        out = subprocess.run(["node", "-e", harness, str(ASSETS / "prices.js"), str(ASSETS / "prices.json")],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), ["CH", "JP", "CA", "CH", None, None, "IT"])
+
+
+class FetchPricesParserTests(unittest.TestCase):
+    def test_parse_amount_formats(self):
+        sys.path.insert(0, str(DOCS.parent / "tools"))
+        try:
+            from fetch_prices import parse_amount
+        finally:
+            sys.path.pop(0)
+        cases = {"CHF\u00a04.00": 4.0, "2,99\u00a0€": 2.99, "€ 22,99": 22.99, "¥3,000": 3000, "$18.99": 18.99,
+                 "Rp\u00a059ribu": 59000, "R$ 129,90": 129.9, "1.290,00 ₽": 1290, "₩33,000": 33000, "49 900 TSh": 49900}
+        for text, want in cases.items():
+            self.assertEqual(parse_amount(text), want, text)
+
+
+class SectionLinkTests(unittest.TestCase):
+    """Section links (T-889 I): reachable on every width, landing below the sticky bar, current one marked."""
+
+    def setUp(self):
+        self.css = (ASSETS / "landing.css").read_text(encoding="utf-8")
+        self.js = (ASSETS / "landing.js").read_text(encoding="utf-8")
+
+    def test_section_links_are_not_hidden_on_narrow_screens(self):
+        # Regression: under 980px `.product-nav ul { display: none; }` left iPhone/iPad without section links.
+        self.assertNotRegex(self.css, r"\.product-nav ul \{ display: none")
+        m = re.search(r"@media \(max-width: 980px\) \{(.*?)\n\}", self.css, flags=re.S)
+        self.assertIsNotNone(m)
+        self.assertIn("overflow-x: auto", m.group(1))
+        self.assertRegex(m.group(1), r"\[id\] \{ scroll-margin-top: (9\d|1\d\d)px; \}")
+
+    def test_every_section_link_has_a_target(self):
+        for lang, path in PAGES.items():
+            html = path.read_text(encoding="utf-8")
+            ids = set(re.findall(r'\bid="([^"]+)"', html))
+            for href in re.findall(r'href="#([^"]+)"', html):
+                self.assertIn(href, ids, (lang, href))
+
+    def test_scroll_spy_runs_with_reduced_motion(self):
+        # Regression: the scroll-spy sat after `if (reduce) return;`, so it never ran with reduced motion.
+        spy, bail = self.js.find("section bar: mark the section in view"), self.js.find("if (reduce) return;")
+        self.assertNotEqual(spy, -1)
+        self.assertLess(spy, bail)
+
+    def test_plain_pages_keep_anchors_off_the_top_edge(self):
+        # Regression: privacy.html#ai-analysis landed flush with the top edge.
+        self.assertRegex((ASSETS / "site.css").read_text(encoding="utf-8"), r"\[id\] \{ scroll-margin-top: \d+px; \}")
 
 
 if __name__ == "__main__":

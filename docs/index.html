@@ -132,8 +132,8 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
-    <link rel="stylesheet" href="assets/site.css?v=20261216f">
-    <link rel="stylesheet" href="assets/landing.css?v=20261216f">
+    <link rel="stylesheet" href="assets/site.css?v=20261216i">
+    <link rel="stylesheet" href="assets/landing.css?v=20261216i">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -179,7 +179,7 @@
             </div>
             <ul class="facts" aria-label="Holdings at a glance">
                 <li><strong>Free</strong> to download</li>
-                <li>Pro <strong>$19.99</strong> one-time</li>
+                <li>Pro <strong data-price="pro">$19.99</strong> one-time</li>
                 <li>AI analysis, <strong>first one free</strong></li>
                 <li>iOS/iPadOS 18.6+ · macOS 15.6+</li>
             </ul>
@@ -211,7 +211,7 @@
             <li><span class="stat-num"><span data-count="13">13</span></span><span class="stat-label">asset categories, from cash to debts</span></li>
             <li><span class="stat-num"><span data-count="41">41</span></span><span class="stat-label">currencies with live exchange rates</span></li>
             <li><span class="stat-num"><span data-count="6">6</span></span><span class="stat-label">countries with official home values</span></li>
-            <li><span class="stat-num">$<span data-count="19.99">19.99</span></span><span class="stat-label">Holdings Pro, one-time purchase</span></li>
+            <li><span class="stat-num" data-price="pro">$<span data-count="19.99">19.99</span></span><span class="stat-label">Holdings Pro, one-time purchase</span></li>
         </ul>
     </section>
 
@@ -298,7 +298,7 @@
                     <tr><th scope="row">Home values</th><td>OMI (Italy); house-price indexes for the US, UK, France, Germany and Spain</td></tr>
                     <tr><th scope="row">Where data is stored</th><td>On your device and in your iCloud, synced by Apple CloudKit</td></tr>
                     <tr><th scope="row">Bank connection</th><td>None: Holdings never asks for bank credentials</td></tr>
-                    <tr><th scope="row">Price</th><td>Free; Holdings Pro $19.99 one-time; AI analysis first one free, then from $3.99</td></tr>
+                    <tr><th scope="row">Price</th><td>Free; Holdings Pro <span data-price="pro">$19.99</span> one-time; AI analysis first one free, then from <span data-price="c1">$3.99</span></td></tr>
                     <tr><th scope="row">Languages</th><td>English and Italian</td></tr>
                 </tbody>
             </table>
@@ -451,7 +451,7 @@
     <section class="pricing" id="pricing">
         <p class="eyebrow">Free, Pro and AI analysis</p>
         <h2>How much does Holdings cost?</h2>
-        <p class="section-lead">Holdings is free to download and to use. Holdings Pro is a one-time $19.99 purchase with Family Sharing, not a subscription. The AI analysis is optional and paid separately after the first free one.</p>
+        <p class="section-lead">Holdings is free to download and to use. Holdings Pro is a one-time <span data-price="pro">$19.99</span> purchase with Family Sharing, not a subscription. The AI analysis is optional and paid separately after the first free one.</p>
         <div class="table-wrap" data-reveal>
             <table class="compare">
                 <caption class="visually-hidden">Holdings Free compared with Holdings Pro</caption>
@@ -472,18 +472,18 @@
         <div class="plans">
             <div class="plan free" data-reveal>
                 <h3>Free</h3>
-                <p class="price">$0</p>
+                <p class="price"><span data-price="free">$0</span></p>
                 <p>Unlimited assets in every category, live prices, exchange rates, monthly history and iCloud sync.</p>
             </div>
             <div class="plan pro" data-reveal>
                 <h3>Pro</h3>
-                <p class="price">$19.99 · one-time purchase<br>Family Sharing supported</p>
+                <p class="price"><span data-price="pro">$19.99</span> · one-time purchase<br>Family Sharing supported</p>
                 <p>Goals with FIRE, automatic home values, breakdowns by country, company and sector, PDF reports and CSV, plus one AI analysis.</p>
             </div>
             <div class="plan free" data-reveal>
                 <h3>AI analysis</h3>
-                <p class="price">First one free · then from $3.99</p>
-                <p>Packs that never expire: 1 for $3.99, 3 for $7.99, 5 for $10.99, 10 for $18.99. Or 5 analyses a month for $4.99/month or $45.99/year. US prices; the app shows the price in your country before you buy.</p>
+                <p class="price">First one free · then from <span data-price="c1">$3.99</span></p>
+                <p>Packs that never expire: 1 for <span data-price="c1">$3.99</span>, 3 for <span data-price="c3">$7.99</span>, 5 for <span data-price="c5">$10.99</span>, 10 for <span data-price="c10">$18.99</span>. Or 5 analyses a month for <span data-price="monthly">$4.99</span>/month or <span data-price="yearly">$45.99</span>/year. <span data-price-note>US prices; the app shows the price in your country before you buy.</span></p>
             </div>
         </div>
     </section>
@@ -542,7 +542,7 @@
                 </details>
                 <details class="faq-item">
                     <summary><h3>How much does the AI analysis cost?</h3></summary>
-                    <p>The first analysis is free, one per iCloud account, and Holdings Pro includes one more for the buyer. After that, packs cost $3.99 for 1, $7.99 for 3, $10.99 for 5 and $18.99 for 10, and credits never expire. A subscription with 5 analyses a month costs $4.99 a month or $45.99 a year. These are US prices; the app shows the price in your country.</p>
+                    <p>The first analysis is free, one per iCloud account, and Holdings Pro includes one more for the buyer. After that, packs cost <span data-price="c1">$3.99</span> for 1, <span data-price="c3">$7.99</span> for 3, <span data-price="c5">$10.99</span> for 5 and <span data-price="c10">$18.99</span> for 10, and credits never expire. A subscription with 5 analyses a month costs <span data-price="monthly">$4.99</span> a month or <span data-price="yearly">$45.99</span> a year. <span data-price-note>These are US prices; the app shows the price in your country.</span></p>
                 </details>
                 <details class="faq-item">
                     <summary><h3>What does the AI analysis send, and to whom?</h3></summary>
@@ -554,7 +554,7 @@
                 </details>
                 <details class="faq-item">
                     <summary><h3>Is Holdings free?</h3></summary>
-                    <p>Yes. Tracking is free, with unlimited assets in every category. Holdings Pro is a one-time $19.99 purchase with Family Sharing that adds goals, automatic home values, breakdowns, PDF reports and CSV import and export. The optional AI analysis is paid separately after the first free one.</p>
+                    <p>Yes. Tracking is free, with unlimited assets in every category. Holdings Pro is a one-time <span data-price="pro">$19.99</span> purchase with Family Sharing that adds goals, automatic home values, breakdowns, PDF reports and CSV import and export. The optional AI analysis is paid separately after the first free one.</p>
                 </details>
                 <details class="faq-item">
                     <summary><h3>Does Holdings collect any data?</h3></summary>
@@ -727,8 +727,9 @@
             <p class="legal"><span>&copy; 2026 Gianfilippo Cisternino</span> <span class="updated">Updated 16 December 2026</span></p>
         </div>
     </footer>
-    <script src="assets/landing.js?v=20261216f" defer></script>
-    <script src="assets/site.js?v=20261216f"></script>
+    <script src="assets/landing.js?v=20261216i" defer></script>
+    <script src="assets/prices.js?v=20261216i" defer></script>
+    <script src="assets/site.js?v=20261216i"></script>
     <script src="assets/analytics.js" defer></script>
 </body>
 </html>

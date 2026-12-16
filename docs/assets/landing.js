@@ -98,7 +98,39 @@
         }
         shots.forEach(function (s, i) { s.parentNode.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); });
         dots.forEach(function (d, i) { d.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
-        if (reduce) return;
+        // ---- section bar: mark the section in view (aria-current) -------------------
+    // The current section is the last one whose top has passed under the sticky bar.
+    // On narrow screens the bar scrolls sideways: keep the current link in view.
+    var navList = document.querySelector('.product-nav ul');
+    var navLinks = navList ? Array.prototype.slice.call(navList.querySelectorAll('a[href^="#"]')) : [];
+    var navTargets = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    if (navLinks.length) {
+        var spyPending = false, current = null;
+        function spy() {
+            spyPending = false;
+            var bar = document.querySelector('.product-nav');
+            var line = (bar ? bar.getBoundingClientRect().bottom : 0) + 24;
+            var found = null;
+            navTargets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) found = navLinks[i]; });
+            if (found === current) return;
+            if (current) current.removeAttribute('aria-current');
+            current = found;
+            if (current) {
+                current.setAttribute('aria-current', 'true');
+                if (navList.scrollWidth > navList.clientWidth) {
+                    var l = current.offsetLeft - navList.offsetLeft, w = current.offsetWidth;
+                    if (l < navList.scrollLeft || l + w > navList.scrollLeft + navList.clientWidth)
+                        navList.scrollTo({ left: Math.max(0, l - 24), behavior: reduce ? 'auto' : 'smooth' });
+                }
+            }
+        }
+        function onSpyScroll() { if (!spyPending) { spyPending = true; requestAnimationFrame(spy); } }
+        window.addEventListener('scroll', onSpyScroll, { passive: true });
+        window.addEventListener('resize', onSpyScroll, { passive: true });
+        spy();
+    }
+
+    if (reduce) return;
 
         // auto-advance only while visible, the tab is shown, not hovered/focused, and until a dot is used
         var visible = !hasIO, hovered = false, userTook = false, timer = null;
