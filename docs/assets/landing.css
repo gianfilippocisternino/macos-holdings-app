@@ -134,8 +134,9 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .device .screen { position: absolute; z-index: 1; overflow: hidden; background: #000; }
 .device-iphone { aspect-ratio: 1050 / 2127; }
 .device-iphone .screen { left: 4.952%; top: 2.069%; width: 90.286%; height: 95.816%; border-radius: 10.55% / 4.91%; }
-.device-ipad { aspect-ratio: 3372 / 4386; --dw: 390px; }
-.device-ipad .screen { left: 3.499%; top: 2.690%; width: 92.645%; height: 94.619%; border-radius: 2.56% / 1.93%; }
+.device-ipad { aspect-ratio: 4386 / 3372; --dw: 480px; }
+/* iPad landscape (T-889l): engine frame turned 90° CCW, camera moved to the top long edge; aperture 138,150 4110x3084 in 4386x3372, box grown 20px, r80 */
+.device-ipad .screen { left: 2.690%; top: 3.855%; width: 94.619%; height: 92.645%; border-radius: 1.928% / 2.561%; }
 .device-mac { --dw: 820px; width: 100%; max-width: var(--dw); margin: 0 auto; }
 .device-mac .screen { position: relative; inset: auto; aspect-ratio: 1300 / 800; background: transparent; overflow: visible; }
 .device-mac .screen .shot { object-fit: contain; }
