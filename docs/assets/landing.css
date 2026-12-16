@@ -110,15 +110,21 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 /* ---- Devices: the App Store screenshot frames (dev-tools/screenshots engine/frames, T-884 set) ----
    iPhone and iPad = the engine's frame PNG over the screen window measured from its alpha
    (iPhone 1050x2127, screen 58,51 935x2025 r140; iPad 3372x4386, screen 138,138 3084x4110 r120).
+   The screenshot box is the aperture grown by 6px (iPhone) / 20px (iPad) in frame px, so it slides under
+   the opaque bezel, with a deliberately looser radius (r100 / r80 in frame px, as % of the box so it scales
+   with the device). The frame PNG sits on top (z-index 2) and its own inner edge cuts the real corner,
+   which is NOT a circle (measured: iPhone 151 wide x 115 tall, iPad ~63, a continuous curve); a CSS
+   radius equal to the aperture (the old r140 / r120 from creative.js) leaves black wedges. The radius
+   only stops the box corners poking out of the device silhouette. Don't tighten it to the aperture.
    Mac = the bare window capture, like the Mac App Store shots. Every device casts the engine's
    silhouette shadow (drop-shadow 0 2.6% 7% of the device width), softer on the light page. */
 .device { position: relative; flex: 0 0 auto; margin: 0; --dw: 240px; width: var(--dw); max-width: 100%; filter: drop-shadow(0 calc(var(--dw) * .026) calc(var(--dw) * .07) var(--device-shadow)); }
 .device .frame { position: relative; z-index: 2; display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
 .device .screen { position: absolute; z-index: 1; overflow: hidden; background: #000; }
 .device-iphone { aspect-ratio: 1050 / 2127; }
-.device-iphone .screen { left: 5.524%; top: 2.398%; width: 89.048%; height: 95.204%; border-radius: 14.97% / 6.91%; }
+.device-iphone .screen { left: 4.952%; top: 2.069%; width: 90.286%; height: 95.816%; border-radius: 10.55% / 4.91%; }
 .device-ipad { aspect-ratio: 3372 / 4386; --dw: 390px; }
-.device-ipad .screen { left: 4.093%; top: 3.146%; width: 91.459%; height: 93.707%; border-radius: 3.89% / 2.92%; }
+.device-ipad .screen { left: 3.499%; top: 2.690%; width: 92.645%; height: 94.619%; border-radius: 2.56% / 1.93%; }
 .device-mac { --dw: 820px; width: 100%; max-width: var(--dw); margin: 0 auto; }
 .device-mac .screen { position: relative; inset: auto; aspect-ratio: 1300 / 800; background: transparent; overflow: visible; }
 .device-mac .screen .shot { object-fit: contain; }

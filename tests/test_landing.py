@@ -197,6 +197,27 @@ class MotionRegressionTests(unittest.TestCase):
         self.assertIsNotNone(m)
         self.assertIn(".hero-chip", m.group(0))
 
+    def _screen_rule(self, kind):
+        m = re.search(r"\.device-%s \.screen \{([^}]*)\}" % kind, self.css)
+        self.assertIsNotNone(m)
+        return m.group(1)
+
+    def test_device_screen_corners_scale_with_device_and_are_not_the_aperture_circle(self):
+        # The frame PNG's aperture corner is not a circle (iPhone ~151x115 frame px, iPad ~63). The old
+        # border-radius 14.97%/6.91% (r140) and 3.89%/2.92% (r120) left black wedges in the frame corners.
+        # The screenshot box must be the aperture grown under the bezel, with a looser percentage radius
+        # (scales with the device width, never fixed px).
+        for kind, old in (("iphone", "14.97%"), ("ipad", "3.89%")):
+            rule = self._screen_rule(kind)
+            self.assertNotIn(old, rule)
+            self.assertNotRegex(rule, r"border-radius:[^;]*px")
+        # exact grown boxes (frame px: iPhone 52,44 948x2038 of 1050x2127; iPad 118,118 3124x4150 of 3372x4386)
+        for kind, vals in (("iphone", ("left: 4.952%", "top: 2.069%", "width: 90.286%", "height: 95.816%", "border-radius: 10.55% / 4.91%")),
+                           ("ipad", ("left: 3.499%", "top: 2.690%", "width: 92.645%", "height: 94.619%", "border-radius: 2.56% / 1.93%"))):
+            rule = self._screen_rule(kind)
+            for v in vals:
+                self.assertIn(v, rule, kind)
+
 
 if __name__ == "__main__":
     unittest.main()
