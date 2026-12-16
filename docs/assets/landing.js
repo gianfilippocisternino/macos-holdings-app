@@ -98,7 +98,33 @@
         }
         shots.forEach(function (s, i) { s.parentNode.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); });
         dots.forEach(function (d, i) { d.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
-        // ---- section bar: mark the section in view (aria-current) -------------------
+        if (reduce) return;
+
+        // auto-advance only while visible, the tab is shown, not hovered/focused, and until a dot is used
+        var visible = !hasIO, hovered = false, userTook = false, timer = null;
+        var device = screen.closest('.device');
+        var area = holder ? [device, holder] : [device];
+        area.forEach(function (n) {
+            n.addEventListener('mouseenter', function () { hovered = true; plan(); });
+            n.addEventListener('mouseleave', function () { hovered = false; plan(); });
+            n.addEventListener('focusin', function () { hovered = true; plan(); });
+            n.addEventListener('focusout', function () { hovered = false; plan(); });
+        });
+        function plan() {
+            var run = visible && !hovered && !userTook && !document.hidden;
+            if (run && !timer) timer = setInterval(function () { go(idx + 1); }, 4200 + gi * 600);
+            if (!run && timer) { clearInterval(timer); timer = null; }
+        }
+        document.addEventListener('visibilitychange', plan);
+        if (hasIO) {
+            new IntersectionObserver(function (entries) {
+                visible = entries[0].isIntersecting; plan();
+            }, { threshold: 0.25 }).observe(device);
+        }
+        plan();
+    });
+
+    // ---- section bar: mark the section in view (aria-current) -------------------
     // The current section is the last one whose top has passed under the sticky bar.
     // On narrow screens the bar scrolls sideways: keep the current link in view.
     var navList = document.querySelector('.product-nav ul');
@@ -129,32 +155,6 @@
         window.addEventListener('resize', onSpyScroll, { passive: true });
         spy();
     }
-
-    if (reduce) return;
-
-        // auto-advance only while visible, the tab is shown, not hovered/focused, and until a dot is used
-        var visible = !hasIO, hovered = false, userTook = false, timer = null;
-        var device = screen.closest('.device');
-        var area = holder ? [device, holder] : [device];
-        area.forEach(function (n) {
-            n.addEventListener('mouseenter', function () { hovered = true; plan(); });
-            n.addEventListener('mouseleave', function () { hovered = false; plan(); });
-            n.addEventListener('focusin', function () { hovered = true; plan(); });
-            n.addEventListener('focusout', function () { hovered = false; plan(); });
-        });
-        function plan() {
-            var run = visible && !hovered && !userTook && !document.hidden;
-            if (run && !timer) timer = setInterval(function () { go(idx + 1); }, 4200 + gi * 600);
-            if (!run && timer) { clearInterval(timer); timer = null; }
-        }
-        document.addEventListener('visibilitychange', plan);
-        if (hasIO) {
-            new IntersectionObserver(function (entries) {
-                visible = entries[0].isIntersecting; plan();
-            }, { threshold: 0.25 }).observe(device);
-        }
-        plan();
-    });
 
     if (reduce) return;
 

@@ -2,8 +2,9 @@
    The HTML already carries the default prices (US on English pages, Italy on Italian pages),
    so without JS, or when the country is unknown, nothing changes.
    The country is guessed on the device only, never by asking a server:
-     1. the time zone (Intl.DateTimeFormat().resolvedOptions().timeZone) → country, via prices.json "zones";
-     2. otherwise the region of the browser languages (navigator.languages, e.g. de-CH → CH).
+     1. the time zone (Intl.DateTimeFormat().resolvedOptions().timeZone) → country, via prices.json "zones"
+        (a zone of a country with no storefront ends the guess: the defaults stay);
+     2. only when the zone is unknown (UTC, Etc/…), the region of the browser languages (navigator.languages, e.g. de-CH → CH).
    Prices come from assets/prices.json (built by tools/fetch_prices.py from the App Store pages);
    every [data-price="<product>"] is rewritten with Intl.NumberFormat in that country's currency and
    every [data-price-note] explains that these are the prices in your country, final price on the App Store. */
@@ -33,10 +34,11 @@
             if (data.aliases && data.aliases[cc] && data.countries[data.aliases[cc]]) return data.aliases[cc];
             return null;
         }
-        var cc = known(data.zones[timeZone]);
-        if (cc) return cc;
+        // A zone of a country without a storefront (Asia/Shanghai) answers too: the browser
+        // language (often en-US) would otherwise pass for the visitor's country.
+        if (data.zones[timeZone]) return known(data.zones[timeZone]);
         for (var i = 0; i < (languages || []).length; i++) {
-            cc = known(regionOf(languages[i]));
+            var cc = known(regionOf(languages[i]));
             if (cc) return cc;
         }
         return null;
@@ -73,7 +75,10 @@
     window.HoldingsPrices = { detectCountry: detectCountry, regionOf: regionOf };
 
     if (!document.querySelector('[data-price]')) return;
-    fetch(new URL('prices.json', script.src).href, { credentials: 'omit' })
+    // Same ?v= as prices.js, so a price update reaches returning visitors (no stale cached JSON).
+    var pricesUrl = new URL('prices.json', script.src);
+    pricesUrl.search = new URL(script.src).search;
+    fetch(pricesUrl.href, { credentials: 'omit' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
             if (!data || !data.countries || !data.zones) return;

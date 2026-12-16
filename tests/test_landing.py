@@ -264,8 +264,11 @@ class CountryPriceTests(unittest.TestCase):
                        "Europe/London": "GB", "Asia/Tokyo": "JP", "Asia/Calcutta": "IN", "Europe/Kiev": "UA"}.items():
             self.assertEqual(zones.get(tz), cc, tz)
         for tz, cc in zones.items():
-            self.assertTrue(cc in countries or cc in aliases, tz)
-        self.assertNotIn("Asia/Shanghai", zones)  # not sold in mainland China: keep the static prices
+            self.assertRegex(cc, r"^[A-Z]{2}$", tz)
+        # Not sold in mainland China: the zone is known (so the guess stops there) but has no prices,
+        # and the page keeps its static prices.
+        self.assertEqual(zones.get("Asia/Shanghai"), "CN")
+        self.assertFalse("CN" in countries or "CN" in aliases)
 
     def test_every_visible_price_is_localizable(self):
         # Regression: prices were hard-coded text, so every visitor saw US (EN) or Italian (IT) prices.
@@ -317,11 +320,15 @@ class CountryPriceTests(unittest.TestCase):
         console.log(JSON.stringify([
           d(data, 'Europe/Zurich', ['de-CH']), d(data, 'Asia/Tokyo', ['ja-JP']), d(data, 'Etc/UTC', ['fr', 'fr-CA']),
           d(data, 'Europe/Vaduz', []), d(data, 'Asia/Shanghai', ['zh-CN']), d(data, 'UTC', ['de', 'es-419']),
-          d(data, 'Europe/Rome', ['en-US'])]));
+          d(data, 'Europe/Rome', ['en-US']), d(data, 'Asia/Shanghai', ['en-US']), d(data, 'Arctic/Longyearbyen', ['en-US']),
+          'cc' in sandbox]));
         """
         out = subprocess.run(["node", "-e", harness, str(ASSETS / "prices.js"), str(ASSETS / "prices.json")],
                              capture_output=True, text=True, check=True).stdout
-        self.assertEqual(json.loads(out), ["CH", "JP", "CA", "CH", None, None, "IT"])
+        # Regression: a zone of a country without a storefront (China) fell back to the browser language,
+        # so en-US in Shanghai read "Prices in your country (United States)".
+        # Regression: the language loop assigned an undeclared `cc`, leaking a global (last item).
+        self.assertEqual(json.loads(out), ["CH", "JP", "CA", "CH", None, None, "IT", None, "NO", False])
 
 
 class FetchPricesParserTests(unittest.TestCase):
@@ -332,9 +339,43 @@ class FetchPricesParserTests(unittest.TestCase):
         finally:
             sys.path.pop(0)
         cases = {"CHF\u00a04.00": 4.0, "2,99\u00a0€": 2.99, "€ 22,99": 22.99, "¥3,000": 3000, "$18.99": 18.99,
-                 "Rp\u00a059ribu": 59000, "R$ 129,90": 129.9, "1.290,00 ₽": 1290, "₩33,000": 33000, "49 900 TSh": 49900}
+                 "Rp\u00a059ribu": 59000, "Rp 1,2jt": 1_200_000, "Rp\u00a01,25\u00a0jt": 1_250_000, "R$ 129,90": 129.9, "1.290,00 ₽": 1290, "₩33,000": 33000, "49 900 TSh": 49900}
         for text, want in cases.items():
             self.assertEqual(parse_amount(text), want, text)
+
+
+class FetchPricesFetchTests(unittest.TestCase):
+    """Regression: a throttled or reset download dropped the country (or crashed the run) and a
+    partial prices.json was written anyway."""
+
+    def setUp(self):
+        sys.path.insert(0, str(DOCS.parent / "tools"))
+        try:
+            import fetch_prices
+        finally:
+            sys.path.pop(0)
+        self.fp = fetch_prices
+
+    def test_connection_reset_while_reading_is_retried_then_reported_as_not_fetched(self):
+        from unittest import mock
+        with mock.patch.object(self.fp.urllib.request, "urlopen", side_effect=ConnectionResetError()), \
+                mock.patch.object(self.fp.time, "sleep"), mock.patch("sys.stderr"):
+            self.assertEqual(self.fp.fetch("de"), ("de", None, False))
+
+    def test_main_refuses_a_partial_table(self):
+        from unittest import mock
+        def fake(cc):
+            return (cc, None, False) if cc == "de" else (cc, ("EUR", {"pro": 1}), True)
+        with mock.patch.object(self.fp, "fetch", side_effect=fake), \
+                mock.patch.object(self.fp, "OUT", "/nonexistent/should-not-be-written.json"):
+            with self.assertRaises(SystemExit) as ctx:
+                self.fp.main()
+        self.assertIn("DE", str(ctx.exception.code))
+
+    def test_zone_table_covers_unsold_countries(self):
+        zones = self.fp.zone_table()
+        self.assertEqual(zones.get("Asia/Shanghai"), "CN")
+        self.assertEqual(zones.get("Asia/Calcutta"), "IN")
 
 
 class SectionLinkTests(unittest.TestCase):
@@ -361,13 +402,54 @@ class SectionLinkTests(unittest.TestCase):
 
     def test_scroll_spy_runs_with_reduced_motion(self):
         # Regression: the scroll-spy sat after `if (reduce) return;`, so it never ran with reduced motion.
-        spy, bail = self.js.find("section bar: mark the section in view"), self.js.find("if (reduce) return;")
+        # It must also sit at the top level of the IIFE (4-space indent), not inside the per-screen forEach,
+        # otherwise it is registered once per rotating screen and never on a page without one.
+        spy = self.js.find("// ---- section bar: mark the section in view")
         self.assertNotEqual(spy, -1)
-        self.assertLess(spy, bail)
+        self.assertEqual(self.js[spy - 6:spy], "\n\n    ", "the scroll-spy block must be top-level")
+        top_bail = self.js.find("\n    if (reduce) return;\n")
+        self.assertNotEqual(top_bail, -1)
+        self.assertLess(spy, top_bail)
 
     def test_plain_pages_keep_anchors_off_the_top_edge(self):
         # Regression: privacy.html#ai-analysis landed flush with the top edge.
         self.assertRegex((ASSETS / "site.css").read_text(encoding="utf-8"), r"\[id\] \{ scroll-margin-top: \d+px; \}")
+
+
+class DeveloperAvatarTests(unittest.TestCase):
+    """The header avatar is the developer's logo image, not the initials (T-889 J)."""
+
+    def test_every_page_header_uses_the_logo_as_a_decorative_image(self):
+        # Regression: alt="Gianfilippo Cisternino" next to the visible name made screen readers
+        # announce the link as "Gianfilippo Cisternino Gianfilippo Cisternino".
+        pages = list(DOCS.glob("*.html")) + list((DOCS / "it").glob("*.html"))
+        self.assertGreaterEqual(len(pages), 10)
+        for path in pages:
+            html = path.read_text(encoding="utf-8")
+            m = re.search(r'<a class="site-brand"[^>]*>(.*?)</a>', html, flags=re.S)
+            self.assertIsNotNone(m, path.name)
+            self.assertNotIn(">GC<", m.group(1), path.name)
+            self.assertRegex(m.group(1), r'<img src="(\.\./)?assets/dev/developer-1x\.webp"[^>]*alt=""', path.name)
+            self.assertIn("Gianfilippo Cisternino</span>", m.group(1), path.name)
+            for src in re.findall(r'(?:src="|, )((?:\.\./)?assets/dev/[^" ]+)', m.group(1)):
+                self.assertTrue((path.parent / src).exists(), (path.name, src))
+
+
+class AssetCacheBustTests(unittest.TestCase):
+    """Regression: prices.json was fetched without ?v=, so returning visitors could keep old prices."""
+
+    def test_prices_json_carries_the_script_version(self):
+        js = (ASSETS / "prices.js").read_text(encoding="utf-8")
+        self.assertRegex(js, r"pricesUrl\.search\s*=\s*new URL\(script\.src\)\.search")
+        self.assertIn("fetch(pricesUrl.href", js)
+        self.assertNotIn("fetch(new URL('prices.json', script.src).href", js)
+
+    def test_all_pages_share_one_asset_version(self):
+        pages = list(DOCS.glob("*.html")) + list((DOCS / "it").glob("*.html"))
+        versions = set()
+        for path in pages:
+            versions |= set(re.findall(r'assets/[\w.-]+\.(?:js|css)\?v=(\w+)', path.read_text(encoding="utf-8")))
+        self.assertEqual(len(versions), 1, versions)
 
 
 if __name__ == "__main__":

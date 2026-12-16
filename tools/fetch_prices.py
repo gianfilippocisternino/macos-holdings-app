@@ -12,6 +12,7 @@ pick the visitor's country without asking anyone.
 """
 import concurrent.futures
 import datetime
+import http.client
 import json
 import os
 import re
@@ -43,6 +44,7 @@ ALIASES = {
     "RE": "FR", "GP": "FR", "MQ": "FR", "GF": "FR", "YT": "FR", "PF": "FR",
     "NC": "FR", "BL": "FR", "MF": "FR", "PM": "FR", "WF": "FR",
     "AW": "NL", "CW": "NL", "SX": "NL", "BQ": "NL",
+    "SJ": "NO", "BV": "NO",
 }
 KEYS = ["pro", "c1", "c3", "c5", "c10", "monthly", "yearly"]
 
@@ -60,20 +62,18 @@ def parse_amount(text):
     if not m:
         raise ValueError(f"no amount in {text!r}")
     raw = re.sub(r"[\u00a0\u202f' ]", "", m.group(0)).rstrip(".,")
+    # Indonesia abbreviates thousands/millions after the number ("Rp 59ribu", "Rp 1,2jt").
+    suffix = text[m.end():].strip().lower()
+    scale = 1_000 if suffix.startswith(("ribu", "rb")) else 1_000_000 if suffix.startswith(("juta", "jt")) else 1
     last = max(raw.rfind("."), raw.rfind(","))
-    if last != -1 and len(raw) - last - 1 == 2:
+    # Before an abbreviation a single digit is a decimal too ("1,2jt" = 1.2 million, not 12 million).
+    if last != -1 and (len(raw) - last - 1 == 2 or (scale > 1 and len(raw) - last - 1 == 1)):
         whole, cents = raw[:last], raw[last + 1:]
     else:
         whole, cents = raw, ""
     whole = re.sub(r"[.,]", "", whole)
     value = float(f"{whole}.{cents}" if cents else whole)
-    # Indonesia abbreviates thousands/millions after the number ("Rp 59ribu").
-    suffix = text[m.end():].strip().lower()
-    if suffix.startswith(("ribu", "rb")):
-        value *= 1_000
-    elif suffix.startswith(("juta", "jt")):
-        value *= 1_000_000
-    return round(value, 2)
+    return round(value * scale, 2)
 
 
 def parse_page(html):
@@ -92,6 +92,8 @@ def parse_page(html):
 
 
 def fetch(cc):
+    """Returns (cc, result, fetched): result is None when cc has no Holdings storefront;
+    fetched is False when the page could not be downloaded (network error, throttling)."""
     url = f"https://apps.apple.com/{cc}/app/id{APP_ID}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh) prices-sync"})
     for attempt in range(3):
@@ -99,29 +101,35 @@ def fetch(cc):
             with urllib.request.urlopen(req, timeout=30) as r:
                 # A storefront that does not exist redirects elsewhere: keep only exact hits.
                 if f"/{cc}/" not in r.geturl():
-                    return cc, None
-                return cc, parse_page(r.read().decode("utf-8", "replace"))
+                    return cc, None, True
+                html = r.read().decode("utf-8", "replace")
+            try:
+                return cc, parse_page(html), True
+            except ValueError as e:
+                print(f"warning: {cc} skipped ({e})", file=sys.stderr)
+                return cc, None, True
         except urllib.error.HTTPError as e:
             if e.code == 404:
-                return cc, None
+                return cc, None, True
             time.sleep(2 + attempt * 3)
-        except (urllib.error.URLError, TimeoutError):
+        # URLError, timeouts and connection resets while reading (OSError), truncated bodies (HTTPException)
+        except (OSError, http.client.HTTPException):
             time.sleep(2 + attempt * 3)
     print(f"warning: {cc} not fetched", file=sys.stderr)
-    return cc, None
+    return cc, None, False
 
 
-def zone_table(countries):
-    """IANA zone (and its old aliases) → ISO country, only for countries we have prices for."""
+def zone_table():
+    """IANA zone (and its old aliases) → ISO country, for every country, also those without
+    prices: a zone that names an unsold country must stop the guess, not fall back to the
+    browser language (en-US in China is not the US)."""
     zones = {}
     with open(os.path.join(ZONEINFO, "zone.tab")) as f:
         for line in f:
             if line.startswith("#") or not line.strip():
                 continue
             cc, _, tz = line.split("\t")[:3]
-            cc = cc.lower()
-            if cc in countries:
-                zones[tz.strip()] = cc.upper()
+            zones[tz.strip()] = cc.upper()
     # Browsers (ICU) still report some pre-2020 names: map each alias to its target's country.
     aliases = {
         "Asia/Calcutta": "Asia/Kolkata", "Asia/Katmandu": "Asia/Kathmandu",
@@ -145,12 +153,16 @@ def zone_table(countries):
 def main():
     with open(os.path.join(ZONEINFO, "iso3166.tab")) as f:
         codes = sorted({l.split("\t")[0].lower() for l in f if l.strip() and not l.startswith("#")})
-    countries = {}
+    countries, failed = {}, []
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        for cc, result in pool.map(fetch, codes):
-            if result:
+        for cc, result, fetched in pool.map(fetch, codes):
+            if not fetched:
+                failed.append(cc.upper())
+            elif result:
                 currency, prices = result
                 countries[cc.upper()] = {"cur": currency, "p": prices}
+    if failed:
+        sys.exit(f"error: {', '.join(failed)} not fetched, refusing to write a partial table (run again)")
     for must in ("IT", "US", "CH"):
         if must not in countries:
             sys.exit(f"error: {must} missing, refusing to write a partial table")
@@ -160,7 +172,7 @@ def main():
         "products": KEYS,
         "countries": dict(sorted(countries.items())),
         "aliases": {a: t for a, t in sorted(ALIASES.items()) if t in countries},
-        "zones": zone_table({c.lower() for c in countries} | {a.lower() for a, t in ALIASES.items() if t in countries}),
+        "zones": zone_table(),
     }
     with open(OUT, "w") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
