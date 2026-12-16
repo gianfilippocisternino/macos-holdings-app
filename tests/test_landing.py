@@ -822,3 +822,19 @@ class AboutBlockTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ItalianScreenshotTests(unittest.TestCase):
+    """The Italian page shows the app in Italian (T-889 O): no English device shot."""
+
+    def test_italian_page_uses_italian_device_shots(self):
+        import os
+        import re
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
+        with open(os.path.join(root, 'it', 'index.html'), encoding='utf-8') as f:
+            html = f.read()
+        shots = re.findall(r'assets/screenshots/((?:iphone|mac|ipad-landscape)-\d[\w-]*\.webp)', html)
+        self.assertGreaterEqual(len(shots), 32)
+        for name in shots:
+            self.assertRegex(name, r'-it(-dark)?\.webp$', name)
+            self.assertTrue(os.path.exists(os.path.join(root, 'assets', 'screenshots', name)), name)
