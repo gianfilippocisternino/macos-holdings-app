@@ -62,7 +62,8 @@
         shots.forEach(function (s, i) { if (s.classList.contains('is-active')) idx = i; });
         var isHero = !!screen.closest('.hero');
         var dots = [];
-        var holder = screen.closest('.device').parentNode.querySelector('.shot-dots[data-for="' + screen.getAttribute('data-rotate') + '"]');
+        // data-rotate keys are unique per page; the dots are not always a sibling of the device (hero: .hero-tilt wraps it)
+        var holder = document.querySelector('.shot-dots[data-for="' + screen.getAttribute('data-rotate') + '"]');
 
         function sync() {
             shots.forEach(function (s, i) {
@@ -90,7 +91,7 @@
                 var b = document.createElement('button');
                 b.type = 'button';
                 b.setAttribute('aria-label', dotLabel + (i + 1) + ': ' + (s.getAttribute('data-chip') || s.alt));
-                b.addEventListener('click', function () { userTook = true; go(i); });
+                b.addEventListener('click', function () { userTook = true; go(i); plan(); });
                 holder.appendChild(b);
                 dots.push(b);
             });

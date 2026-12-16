@@ -1,79 +1,71 @@
-# Holdings — Monitoraggio del patrimonio netto per Mac, iPad e iPhone
+# Holdings — App per il patrimonio netto su iPhone, iPad e Mac
 
-> App nativa per macOS, iPadOS e iOS che tiene traccia di tutto il tuo patrimonio netto — investimenti, liquidità, immobili, veicoli e debiti — con prezzi di mercato in tempo reale e valutazioni immobiliari ufficiali. Nessun account: i tuoi dati vivono sul dispositivo e nel tuo iCloud privato. Solo l'analisi AI facoltativa, se la usi, invia a un server un riepilogo anonimo che il server non conserva in forma leggibile.
+> Holdings è un'app nativa per monitorare il patrimonio netto su iPhone, iPad e Mac, dello sviluppatore indipendente Gianfilippo Cisternino. Somma investimenti con prezzi aggiornati, liquidità in 41 valute, immobili, veicoli, previdenza e debiti in un unico totale e lo salva ogni mese. Il portafoglio resta sul dispositivo e nel tuo iCloud, sincronizzato da Apple CloudKit; Holdings non chiede mai le credenziali della banca.
 
 ## Che cos'è Holdings?
 
-Holdings è un'app per il monitoraggio del patrimonio netto creata in modo nativo per le piattaforme Apple. Recupera prezzi in tempo reale da Yahoo Finance per gli asset negoziabili (azioni, ETF, obbligazioni, crypto), converte tutto nella valuta scelta con i tassi di cambio correnti e aggiunge valutazioni immobiliari per gli immobili in Italia (tramite il dataset ufficiale OMI) e stime basate sugli indici dei prezzi delle abitazioni (HPI) per USA, Regno Unito, Francia, Germania e Spagna. I mutui sono collegati agli immobili che finanziano, così il patrimonio netto riflette la leva reale.
+Holdings è un'app per il patrimonio netto e il portafoglio sui dispositivi Apple. Inserisci ciò che possiedi e ciò che devi; Holdings lo valuta, lo converte nella valuta di visualizzazione e salva un valore per ogni asset ogni mese, così vedi il patrimonio netto totale e come cambia nel tempo.
 
-I tuoi dati vivono solo sul tuo dispositivo e nel tuo account iCloud privato — nessun account utente, nessuna registrazione, nessun database Holdings del tuo portafoglio. Unica eccezione: l'analisi AI facoltativa; solo quando la avvii, un riepilogo anonimo (senza nomi, ticker, istituti, note o indirizzi) arriva a un server che non lo conserva in forma leggibile e cancella il risultato cifrato entro 24 ore; vedi l'informativa privacy sull'analisi con IA (https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html#ai-analysis).
+- Azioni, ETF, obbligazioni, fondi, materie prime e crypto hanno prezzi da Yahoo Finance e sono classificati in automatico dal ticker.
+- I cambi arrivano da Yahoo Finance, con i tassi di riferimento della Banca centrale europea come riserva.
+- Un immobile si può sempre inserire al valore che scegli. Con Holdings Pro, gli immobili italiani sono stimati dalle quotazioni OMI dell'Agenzia delle Entrate (per comune e zona) e quelli in USA, Regno Unito, Francia, Germania e Spagna sono aggiornati con gli indici ufficiali dei prezzi delle abitazioni.
+- Un mutuo si crea dall'immobile che finanzia e resta collegato; come ogni debito, riduce il patrimonio netto.
 
-## Perché Holdings è diverso
+## In breve
 
-- **Un'alternativa al foglio di calcolo**. Holdings è pensato per chi tiene il patrimonio su Excel o Google Sheets e vuole smettere di mantenere formule, correggere prezzi non aggiornati e fare copia-incolla dalle app del broker ogni mese.
-- **Nessun accesso alla banca**. A differenza di Mint, Empower o Monarch, Holdings non chiede mai le credenziali bancarie e non usa servizi di aggregazione come Plaid. Nulla è collegato ai tuoi conti; i prezzi arrivano solo da dati di mercato pubblici.
-- **Prezzi live, non istantanee**. Ogni asset negoziabile è valutato automaticamente da Yahoo Finance. Niente inserimento manuale, niente fogli di calcolo non aggiornati.
-- **Valutazioni immobiliari da dati ufficiali**. Immobili italiani valutati dall'OMI per comune e zona (Agenzia delle Entrate). Case in USA, Regno Unito, Francia, Germania e Spagna stimate dagli indici ufficiali dei prezzi delle abitazioni (S&P/Case-Shiller, UK HPI, Eurostat).
-- **Mutui collegati alle case**. Immobili e relativi debiti sono mostrati insieme — la tua reale posizione immobiliare netta.
+- **Dispositivi**: iPhone (iOS 18.6+), iPad (iPadOS 18.6+), Mac (macOS 15.6+). Un'unica app nativa SwiftUI.
+- **Versione attuale**: Holdings 1.5.
+- **Categorie di asset (13)**: liquidità, azioni, obbligazioni, fondi, materie prime, crypto, previdenza, immobili, partecipazioni, beni fisici, veicoli, crediti, debiti.
+- **Valute**: 41, con conversione automatica nella valuta di visualizzazione.
+- **Dove sono i dati**: sul dispositivo e nel database iCloud privato del tuo Apple ID, sincronizzati da Apple CloudKit e cifrati da Apple in transito e a riposo. Non esiste un database Holdings di saldi o ticker.
+- **Collegamento alla banca**: nessuno. Holdings non chiede credenziali bancarie e non usa aggregatori come Plaid. Gli asset si aggiungono a mano, o da CSV con Pro.
+- **Lingue**: italiano e inglese.
 
-## Funzionalità principali
+## Funzioni
 
-- **13 categorie di asset**: liquidità, azioni ed ETF, obbligazioni, materie prime, crypto, fondi, previdenza, immobili, quote societarie, beni fisici, veicoli, crediti, debiti.
-- **Dati di mercato live**: Yahoo Finance per prezzi e cambi, classificazione automatica del ticker (EQUITY, BOND, ETF, CRYPTOCURRENCY) più suggerimenti di categoria Morningstar.
-- **Dashboard di crescita**: rendimento annualizzato a 12 mesi, CAGR storico, proiezioni a 1 e 5 anni.
-- **Multivaluta**: ogni asset mantiene la valuta nativa; i totali si riconciliano nella valuta scelta tra 41 valute di visualizzazione supportate; cambi da Yahoo Finance, con i tassi di riferimento della Banca centrale europea (BCE) come riserva.
-- **Immobili**: valutazioni OMI per gli immobili italiani (per comune, zona e tipologia), stime HPI per USA, Regno Unito, Francia, Germania e Spagna, tracciamento opzionale del prezzo d'acquisto, collegamento del mutuo.
-- **Storico mensile**: ogni asset registra un valore al mese; grafico del patrimonio, ripartizioni per categoria, composizione geografica e settoriale.
-- **Analisi AI (facoltativa, novità di Holdings 1.4)**: tocchi "Analizza i tuoi dati" e ricevi un report sull'intero portafoglio, scritto per fascia d'età, orizzonte, tolleranza al rischio e obiettivo indicati in un breve profilo: un **punteggio di rischio su 100** (basso 0–25, moderato, alto, molto alto 76–100) con i fattori che lo determinano e se è coerente con il tuo profilo; l'**allocazione** per classe di asset e valuta; **avvisi** sulle concentrazioni; i **trend** dallo storico mensile; i **punti di forza** (cosa va bene); le **domande** da porsi. La prima analisi è gratuita (una per account iCloud) e Holdings Pro ne include un'altra. Lavora su un riepilogo anonimo preparato sul dispositivo (nomi, ticker, istituti, note e indirizzi non vengono mai inviati; ogni posizione parte con un codice anonimo). Il server non conserva dati del portafoglio leggibili (il risultato cifrato viene cancellato 5 minuti dopo il primo download, al massimo dopo 24 ore; restano dati tecnici anonimi come il saldo degli acquisti e i limiti anti-abuso, come indica l'informativa privacy: https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html#ai-analysis); l'IA è eseguita da Anthropic, che per impostazione predefinita non conserva i dati; le richieste sono verificate con Apple App Attest; i report restano salvati solo sul dispositivo e si possono esportare in PDF. Si paga a parte rispetto a Pro (pacchetti o abbonamento tramite App Store); a scopo informativo, non è consulenza finanziaria. Approfondisci: https://gianfilippocisternino.github.io/macos-holdings-app/it/#ai-analysis
-- **Sincronizzazione iCloud CloudKit**: i dati vivono nel tuo container iCloud privato, sincronizzati tra i tuoi dispositivi Apple.
-- **Blocco biometrico**: protezione opzionale con Face ID / Touch ID.
-- **iPhone Duo**: da aperto la dashboard mostra patrimonio, allocazione e analisi fianco a fianco; il layout resta stabile quando pieghi o ruoti il dispositivo.
+- **Storico mensile**: un valore per asset al mese; grafico del patrimonio con variazione, massimo e media mensile, mesi migliori e peggiori, rendimento degli investimenti e riepilogo di ogni anno.
+- **Obiettivi (Holdings Pro, novità di Holdings 1.5)**: scegli un obiettivo da una galleria già compilata con i tuoi numeri. Indipendenza finanziaria (FIRE): traguardo dalle spese mensili e dal tasso di prelievo, anni di spese coperti, prelievo mensile sostenibile, data stimata al ritmo attuale. Allocazione obiettivo tra categorie, con come dividere un nuovo versamento senza vendere. Prossimo traguardo di patrimonio, +10% in un anno, fondo di emergenza di 3, 6 o 12 mesi, estinzione dei debiti, crescita degli investimenti o un obiettivo personalizzato. Le stime sono aritmetica sui tuoi dati, non una previsione né consulenza finanziaria.
+- **Ripartizioni e report (Pro)**: patrimonio per paese, società e settori dietro i tuoi fondi, report PDF dell'intero portafoglio, importazione ed esportazione CSV.
+- **Analisi IA del portafoglio (facoltativa, da Holdings 1.4)**: tocchi "Analizza i tuoi dati" e ricevi un report scritto per fascia d'età, orizzonte, tolleranza al rischio e obiettivo indicati in un breve profilo: punteggio di rischio su 100 (da basso 0–25 a molto alto 76–100) con i fattori che lo determinano, allocazione per classe di asset e valuta, avvisi sulle concentrazioni, trend dallo storico mensile, punti di forza e domande da porsi.
+- **Sicurezza**: blocco facoltativo con Face ID / Touch ID.
 
-## Come funziona
+## Analisi IA e privacy
 
-1. Scarica Holdings dall'App Store su Mac, iPad o iPhone.
-2. Aggiungi un asset — cerca un ticker per i prezzi live, oppure inserisci manualmente i valori di liquidità/debito/immobile/veicolo.
-3. Holdings recupera automaticamente prezzi, tassi di cambio e valutazioni immobiliari.
-4. Visualizza tutto il tuo patrimonio netto in un unico posto, sincronizzato in privato tra i tuoi dispositivi Apple.
+- I dati lasciano il dispositivo solo quando avvii un'analisi, dopo aver accettato un avviso.
+- Holdings invia un riepilogo anonimo preparato sul dispositivo: importi e percentuali per classe di asset e per posizione con codici anonimi, esposizione valutaria, debiti, ripartizioni geografiche e settoriali, storico mensile del patrimonio, valuta di visualizzazione, area geografica e risposte del profilo. Nomi, ticker, istituti, note e indirizzi non vengono mai inviati.
+- Le richieste sono verificate con Apple App Attest; non serve registrarsi.
+- Il server di Holdings passa il riepilogo ad Anthropic, che esegue il modello di IA e per impostazione predefinita non lo conserva. Il risultato è salvato cifrato con la chiave del dispositivo e cancellato entro 24 ore. I report restano sul dispositivo e si possono esportare in PDF.
+- Solo a scopo informativo, non è consulenza finanziaria, fiscale o di investimento.
+- Informativa: https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html#ai-analysis
+
+## Statistiche d'uso
+
+Statistiche d'uso anonime tramite Firebase (schermate aperte, asset aggiunti o rimossi, cambio della valuta di visualizzazione). Nessun identificatore pubblicitario, nessun importo, nessun ticker, nessun tracciamento tra app.
 
 ## Prezzi
 
-- **Gratis**: traccia asset illimitati in tutte le categorie. Prezzi live, conversione FX, dashboard di crescita, storico mensile. Nessun account, nessuna carta di credito.
-- **Analisi AI** (novità di Holdings 1.4): facoltativa, separata da Pro, a consumo tramite App Store. La prima analisi è gratuita (una per account iCloud, condivisa tra i tuoi dispositivi) e l'acquisto di Holdings Pro include un'altra analisi gratuita (una per acquisto, non per i membri In famiglia). Pacchetti (i crediti non scadono): 1 analisi 2,99 €, 3 analisi 7,99 €, 5 analisi 11,99 €, 10 analisi 19,99 €. Abbonamento: 4,99 €/mese o 49,99 €/anno, 5 analisi al mese. Prezzi in Italia, possono variare per paese; il prezzo finale è mostrato nell'app e su App Store.
-- **Holdings Pro**: acquisto singolo da 19,99 €. Sblocca ripartizione geografica e per società e settori, valutazioni immobiliari, report PDF e importazione/esportazione CSV, più un'analisi AI gratuita. Nessun abbonamento. Condivisibile con In famiglia. Dettagli: https://gianfilippocisternino.github.io/macos-holdings-app/it/#pricing
+- **Gratis**: asset illimitati in ogni categoria, prezzi aggiornati, cambi, storico mensile e sincronizzazione iCloud.
+- **Holdings Pro**: acquisto una tantum da 19,99 €, con condivisione in famiglia, non un abbonamento. Aggiunge obiettivi (incluso FIRE), valutazioni automatiche degli immobili, ripartizioni per paese, società e settore, report PDF, importazione ed esportazione CSV, più un'analisi IA per chi lo acquista.
+- **Analisi IA**: la prima è gratuita (una per account iCloud). Pacchetti che non scadono: 1 a 2,99 €, 3 a 7,99 €, 5 a 11,99 €, 10 a 19,99 €. Abbonamento: 5 analisi al mese a 4,99 € al mese o 49,99 € all'anno. Prezzi in Italia; l'app mostra il prezzo del tuo paese.
 
 ## Domande frequenti
 
-- **Qual è il modo migliore per monitorare il patrimonio netto senza Excel?** Usa un'app dedicata che recupera prezzi e cambi in automatico e valuta gli immobili da dati ufficiali, invece di mantenere formule in Excel. Holdings fa questo e tiene i dati nel tuo iCloud privato.
-- **Devo collegare la banca?** No. Holdings non usa accesso alla banca né aggregatori; legge solo dati di mercato pubblici per i prezzi.
-- **Quanto costa l'analisi AI?** La prima analisi è gratuita (una per account iCloud) e Holdings Pro ne include un'altra; poi 2,99 € per 1, 7,99 € per 3, 11,99 € per 5, 19,99 € per 10, oppure 4,99 €/mese o 49,99 €/anno con 5 analisi al mese (prezzi in Italia).
-- **L'analisi AI è consulenza finanziaria?** No, ha solo scopo informativo.
-- **È privato?** Sì — nessun account, nessun data broker. I dati restano sul dispositivo e nell'iCloud crittografato del tuo Apple ID; solo l'analisi AI facoltativa, se la usi, invia un riepilogo anonimo che il server non conserva in forma leggibile.
-
-## Privacy
-
-- **Nessun account, nessun database del tuo portafoglio.** (L'analisi AI facoltativa invia un riepilogo anonimo solo quando la avvii; il server non lo conserva in forma leggibile.) Non c'è nulla che Holdings, o chiunque altro, possa violare — perché non esiste un database di portafogli.
-- **Il tuo iCloud, i tuoi dati.** I dati finanziari restano sul tuo dispositivo e si sincronizzano solo tramite il tuo container iCloud CloudKit privato, crittografato in transito e a riposo da Apple.
-- **Nessun identificatore pubblicitario (IDFA), nessun data broker.** Analytics anonimi tramite Firebase registrano solo le schermate aperte e i conteggi degli eventi — mai valori, ticker o chi sei.
-
-## Requisiti
-
-- Versione attuale: Holdings 1.4.
-- macOS 15.6 o successivo, iPadOS 18.6 o successivo, o iOS 18.6 o successivo.
-- Accesso a iCloud (opzionale, consigliato per la sincronizzazione tra dispositivi).
+- **Qual è il modo migliore per monitorare il patrimonio netto senza Excel?** Un'app dedicata che recupera prezzi e cambi in automatico e salva un valore per asset ogni mese. Holdings fa questo e può stimare gli immobili da dati ufficiali.
+- **Holdings funziona su iPhone, iPad e Mac?** Sì, un'unica app nativa; i dati si sincronizzano tramite il tuo iCloud e Pro, acquistato una volta, vale su tutti i dispositivi.
+- **Devo collegare la banca?** No. Nessuna credenziale bancaria, nessun aggregatore.
+- **Holdings calcola l'indipendenza finanziaria (FIRE)?** Sì, con Holdings Pro: traguardo da spese mensili e tasso di prelievo, anni coperti, prelievo sostenibile e data stimata.
+- **L'analisi IA è consulenza finanziaria?** No, ha solo scopo informativo.
 
 ## Link
 
-- Analisi AI: https://gianfilippocisternino.github.io/macos-holdings-app/it/#ai-analysis
-- Prezzi: https://gianfilippocisternino.github.io/macos-holdings-app/it/#pricing
-- Domande frequenti: https://gianfilippocisternino.github.io/macos-holdings-app/it/#faq
 - Homepage (italiano): https://gianfilippocisternino.github.io/macos-holdings-app/it/
 - Homepage (inglese): https://gianfilippocisternino.github.io/macos-holdings-app/
-- Supporto: https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html
-- Informativa privacy: https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html
+- Domande frequenti: https://gianfilippocisternino.github.io/macos-holdings-app/it/#faq
+- Prezzi: https://gianfilippocisternino.github.io/macos-holdings-app/it/#pricing
+- Obiettivi e FIRE: https://gianfilippocisternino.github.io/macos-holdings-app/it/#goals
+- Analisi IA: https://gianfilippocisternino.github.io/macos-holdings-app/it/#ai-analysis
 - Guida — Monitorare il patrimonio netto senza Excel: https://gianfilippocisternino.github.io/macos-holdings-app/it/come-monitorare-il-patrimonio-netto-senza-excel.html
 - Guida — Migliore app privata per il patrimonio netto su Mac: https://gianfilippocisternino.github.io/macos-holdings-app/it/migliore-app-patrimonio-netto-privata-per-mac.html
-
-## Informazioni
-
-Realizzata da Gianfilippo Cisternino. Holdings è un'app SwiftUI nativa che gira su macOS, iPadOS e iOS da un'unica codebase, pensata per rendere la visibilità sul proprio patrimonio rapida, privata e accurata.
+- Supporto: https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html
+- Informativa privacy: https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html
+- App Store: https://apps.apple.com/it/app/holdings-net-worth-tracker/id6771145916

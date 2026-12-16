@@ -85,6 +85,9 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .js .hero.is-in .hero-stage .device-iphone { translate: none; opacity: 1; }
 .js .hero-chip { transform: translateY(14px) scale(.96); opacity: .001; transition: transform .6s var(--ease-out) .8s, opacity .4s var(--ease-out) .8s; }
 .js .hero.is-in .hero-chip { transform: none; opacity: 1; }
+/* failsafe: if landing.js never runs (blocked, failed), don't leave the hero device hidden */
+.js:not(.ready) .hero:not(.is-in) .hero-stage .device-iphone, .js:not(.ready) .hero:not(.is-in) .hero-chip { animation: hero-failsafe 0s linear 2.5s forwards; }
+@keyframes hero-failsafe { to { opacity: 1; translate: none; transform: none; } }
 @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; gap: 44px; padding-top: 52px; }
     .hero .app-icon { width: 72px; height: 72px; border-radius: 16px; }
@@ -272,3 +275,29 @@ body .hld-consent .hld-accept, body .hld-consent .hld-accept:hover { background:
 
 .features, .plans, .steps ol { margin-top: 36px; }
 @media (min-width: 901px) { .advisor.flip .advisor-grid { grid-template-columns: 1fr 1.15fr; } }
+
+/* ---- Numbers band ([data-count] figures, final value already in the HTML) ---- */
+.stats-band { padding-top: 64px; }
+.stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stats li { display: flex; flex-direction: column; gap: 6px; padding: 24px 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--hairline); }
+.stat-num { font-family: var(--rounded); font-variant-numeric: tabular-nums; font-size: clamp(36px, 4.4vw, 52px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent-text); white-space: nowrap; }
+.stat-num [data-count] { display: inline-block; text-align: left; }
+.stat-label { font-size: 15px; line-height: 1.4; color: var(--text-2); }
+@media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 400px) { .stats li { padding: 18px; } }
+
+/* ---- Fact sheet and Free/Pro tables ---- */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.table-wrap { overflow-x: auto; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--hairline); margin-top: 8px; }
+.spec, .compare { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.spec th, .spec td, .compare th, .compare td { padding: 14px 22px; text-align: left; vertical-align: top; }
+.spec tr + tr th, .spec tr + tr td, .compare tbody tr th, .compare tbody tr td { border-top: 1px solid var(--hairline); }
+.spec th { width: 30%; min-width: 130px; font-weight: 600; color: var(--text); }
+.spec td { color: var(--text-2); }
+.compare thead th { font-family: var(--rounded); font-size: 15px; font-weight: 700; color: var(--text); background: var(--surface-2); }
+.compare tbody th { font-weight: 500; color: var(--text); }
+.compare td, .compare thead th + th { text-align: center; width: 22%; color: var(--text-2); }
+.compare .yes { color: var(--accent-text); font-weight: 700; }
+.compare .no { color: var(--text-2); }
+@media (max-width: 560px) { .spec th, .spec td, .compare th, .compare td { padding: 12px 14px; font-size: 15px; } .spec th { width: 38%; min-width: 0; } }
+#pricing .plans { margin-top: 24px; }
