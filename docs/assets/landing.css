@@ -41,7 +41,6 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .product-nav ul { list-style: none; display: flex; gap: 22px; margin: 0 0 0 auto; }
 .product-nav ul a { font-size: 13px; color: var(--text); opacity: .8; text-decoration: none; transition: opacity .15s; }
 .product-nav ul a:hover { opacity: 1; text-decoration: none; }
-.product-nav ul a.is-new { color: var(--accent-text); opacity: 1; }
 .product-nav .nav-cta { margin-left: 4px; background: var(--accent-fill); color: #fff; text-decoration: none; font-size: 13px; font-weight: 500; padding: 5px 13px; border-radius: 999px; white-space: nowrap; transition: filter .15s; }
 .product-nav .nav-cta:hover { filter: brightness(1.08); text-decoration: none; }
 .product-nav ul a[aria-current="true"] { opacity: 1; font-weight: 600; }

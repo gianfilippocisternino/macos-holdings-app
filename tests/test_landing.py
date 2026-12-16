@@ -838,3 +838,21 @@ class ItalianScreenshotTests(unittest.TestCase):
         for name in shots:
             self.assertRegex(name, r'-it(-dark)?\.webp$', name)
             self.assertTrue(os.path.exists(os.path.join(root, 'assets', 'screenshots', name)), name)
+
+
+class NavHighlightTests(unittest.TestCase):
+    """Only the section in view is highlighted in the section bar: no link is styled as always-on."""
+
+    def test_no_permanently_highlighted_section_link(self):
+        import os
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
+        for rel in ('index.html', os.path.join('it', 'index.html'), os.path.join('assets', 'landing.css')):
+            with open(os.path.join(root, rel), encoding='utf-8') as f:
+                self.assertNotIn('is-new', f.read(), rel)
+
+    def test_developer_bio_has_no_sketch_wording(self):
+        import os
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
+        for rel, word in (('index.html', 'sketch'), (os.path.join('it', 'index.html'), 'schizzo')):
+            with open(os.path.join(root, rel), encoding='utf-8') as f:
+                self.assertNotIn(word, f.read(), rel)
