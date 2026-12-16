@@ -70,7 +70,8 @@
           "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#author",
           "name": "Gianfilippo Cisternino",
           "url": "https://gianfilippocisternino.github.io/macos-holdings-app/#about",
-          "jobTitle": "Independent developer",
+          "jobTitle": "iOS and macOS developer",
+          "knowsAbout": ["iOS", "macOS", "Swift", "SwiftUI", "UIKit"],
           "sameAs": ["https://github.com/gianfilippocisternino"]
         },
         {
@@ -124,529 +125,54 @@
     }
     </script>
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
-            color: #1d1d1f;
-            background: #fff;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-        .hero {
-            text-align: center;
-            padding: 100px 24px 80px;
-            background: linear-gradient(180deg, #f5f5f7 0%, #fff 100%);
-        }
-        .hero h1 {
-            font-size: 48px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 16px;
-            max-width: 760px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .hero .subtitle {
-            font-size: 21px;
-            color: #6e6e73;
-            max-width: 640px;
-            margin: 0 auto 32px;
-        }
-        .hero .cta {
-            display: inline-block;
-            background: #0071e3;
-            color: #fff;
-            padding: 12px 32px;
-            border-radius: 980px;
-            text-decoration: none;
-            font-size: 17px;
-            font-weight: 500;
-            transition: background 0.2s;
-        }
-        .hero .cta:hover { background: #0077ed; }
-        .hero .privacy-line {
-            margin-top: 24px;
-            max-width: 720px;
-            margin-left: auto;
-            margin-right: auto;
-            font-size: 14px;
-            color: #6e6e73;
-        }
-        .hero .privacy-line strong { color: #1d1d1f; font-weight: 600; }
-        section {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 64px 24px;
-        }
-        section.wide { max-width: 980px; }
-        section h2 {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -0.3px;
-        }
-        section .section-lead {
-            font-size: 17px;
-            color: #6e6e73;
-            margin-bottom: 32px;
-            max-width: 580px;
-        }
-        .differentiators {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-        .differentiator {
-            padding: 28px 24px;
-            background: #f5f5f7;
-            border-radius: 16px;
-        }
-        .differentiator .badge {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: #0071e3;
-            margin-bottom: 12px;
-        }
-        .differentiator h3 {
-            font-size: 19px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            letter-spacing: -0.2px;
-        }
-        .differentiator p {
-            font-size: 15px;
-            color: #424245;
-            line-height: 1.55;
-        }
-        .advisor { max-width: 980px; }
-        .advisor-grid { display: flex; gap: 48px; align-items: center; margin-top: 24px; }
-        .advisor-text { flex: 1; }
-        .advisor-text .lead { margin-bottom: 20px; }
-        .advisor-list { list-style: none; padding: 0; margin: 0 0 20px; }
-        .advisor-list li { font-size: 15px; color: #424245; line-height: 1.55; padding: 10px 0 10px 28px; position: relative; border-top: 1px solid #e8e8ed; }
-        .advisor-list li::before { content: "✦"; position: absolute; left: 0; top: 10px; color: #8e4ec6; }
-        .advisor-list strong { color: #1d1d1f; }
-        .advisor-note { font-size: 13px; color: #6e6e73; line-height: 1.5; }
-        .new-pill { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #0071e3; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; vertical-align: middle; }
-        .features {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-        }
-        .feature {
-            padding: 24px;
-            background: #f5f5f7;
-            border-radius: 16px;
-        }
-        .feature h3 {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .feature p {
-            font-size: 15px;
-            color: #6e6e73;
-            line-height: 1.5;
-        }
-        .privacy-block {
-            background: #1d1d1f;
-            color: #fff;
-            border-radius: 24px;
-            padding: 56px 40px;
-            max-width: 980px;
-            margin: 0 auto;
-        }
-        .privacy-block .eyebrow {
-            font-size: 13px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #5ac8fa;
-            margin-bottom: 16px;
-        }
-        .privacy-block h2 {
-            color: #fff;
-            font-size: 36px;
-            line-height: 1.15;
-            margin-bottom: 18px;
-            max-width: 760px;
-        }
-        .privacy-block .lead {
-            font-size: 19px;
-            line-height: 1.5;
-            color: #d2d2d7;
-            max-width: 720px;
-            margin-bottom: 40px;
-        }
-        .privacy-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-        .privacy-claim {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 24px;
-        }
-        .privacy-claim h3 {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .privacy-claim h3::before {
-            content: "✓";
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: #30d158;
-            color: #1d1d1f;
-            font-size: 13px;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-        .privacy-claim p {
-            font-size: 14.5px;
-            line-height: 1.55;
-            color: #a1a1a6;
-        }
-        .built {
-            text-align: center;
-            background: #f5f5f7;
-            border-radius: 20px;
-            padding: 48px 32px;
-            margin: 0 auto;
-            max-width: 720px;
-        }
-        .built h2 { margin-bottom: 16px; }
-        .built p + p { margin-top: 14px; }
-        .built a { color: #0071e3; text-decoration: none; }
-        .built p {
-            font-size: 17px;
-            color: #6e6e73;
-            max-width: 560px;
-            margin: 0 auto;
-        }
-        .pricing { text-align: center; }
-        .pricing .plans {
-            display: flex;
-            gap: 24px;
-            justify-content: center;
-            margin-top: 32px;
-        }
-        .plan {
-            flex: 1;
-            max-width: 300px;
-            padding: 32px;
-            border-radius: 16px;
-            text-align: left;
-        }
-        .plan.free { background: #f5f5f7; }
-        .plan.pro { background: #1d1d1f; color: #fff; }
-        .plan h3 {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-        .plan .price {
-            font-size: 15px;
-            color: #6e6e73;
-            margin-bottom: 16px;
-        }
-        .plan.pro .price { color: #a1a1a6; }
-        .plan p {
-            font-size: 15px;
-            line-height: 1.5;
-        }
-        .plan.pro p { color: #d2d2d7; }
-        .steps {
-            background: #f5f5f7;
-            border-radius: 20px;
-            padding: 48px 32px;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-        .steps h2 { margin-bottom: 24px; }
-        .steps ol {
-            list-style: none;
-            counter-reset: step;
-        }
-        .steps li {
-            counter-increment: step;
-            font-size: 17px;
-            padding: 12px 0;
-            border-bottom: 1px solid #e0e0e0;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-        .steps li:last-child { border-bottom: none; }
-        .steps li::before {
-            content: counter(step);
-            background: #0071e3;
-            color: #fff;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 600;
-            flex-shrink: 0;
-        }
-        .shots { text-align: center; }
-        .shots .section-lead { margin-left: auto; margin-right: auto; }
-        .stage {
-            margin-top: 36px;
-            padding: 66px 40px 80px;
-            border-radius: 28px;
-            background: linear-gradient(180deg, #f6f7f9 0%, #eaedf2 100%);
-            overflow: hidden;
-        }
-        /* rotating screenshots inside every screen */
-        .screen .shot { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s ease; }
-        .screen .shot.is-active { opacity: 1; }
-        /* ---- MacBook (space black, frameless wallpaper screen) ---- */
-        .macbook { width: 100%; max-width: 660px; margin: 0 auto; position: relative; z-index: 1; }
-        .macbook .lid {
-            background: linear-gradient(180deg, #3d3e42 0%, #2c2d30 55%, #232427 100%);
-            border-radius: 18px 18px 6px 6px;
-            padding: 9px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 0 0 1px rgba(255,255,255,0.05), 0 30px 60px rgba(15,20,35,0.40);
-        }
-        .macbook .screen {
-            position: relative;
-            aspect-ratio: 16 / 10;
-            border-radius: 5px;
-            overflow: hidden;
-            background:
-                radial-gradient(120% 110% at 18% 16%, #4f7cff 0%, transparent 55%),
-                radial-gradient(120% 120% at 86% 26%, #9a59ff 0%, transparent 55%),
-                radial-gradient(130% 120% at 62% 104%, #2ec5d3 0%, transparent 55%),
-                linear-gradient(140deg, #1c3a8f 0%, #4a2a9e 100%);
-        }
-        .macbook .screen .shot { object-fit: contain; }
-        .macbook .cam { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,0.5); z-index: 4; }
-        .macbook .deck {
-            position: relative;
-            width: 113%;
-            margin-left: -6.5%;
-            height: 16px;
-            background: linear-gradient(180deg, #3a3b3f 0%, #2c2d31 32%, #202124 78%, #191a1d 100%);
-            border-radius: 0 0 10px 10px / 0 0 15px 15px;
-            box-shadow: 0 20px 28px rgba(15,20,35,0.42);
-        }
-        .macbook .deck::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.10); }
-        .macbook .deck::after { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 15%; height: 6px; background: #15161a; border-radius: 0 0 7px 7px; }
-        /* ---- iPad + iPhone (overlapping, in front of the Mac) ---- */
-        .device-row { display: flex; align-items: flex-end; justify-content: center; gap: 0; margin-top: -40px; position: relative; z-index: 3; }
-        /* iPad */
-        .device-ipad { flex: 0 0 auto; width: 330px; max-width: 330px; position: relative; z-index: 1; }
-        .ipad-body {
-            position: relative;
-            background: #0b0c0e;
-            border-radius: 18px;
-            padding: 11px;
-            box-shadow: inset 0 0 0 2px #2f3136, 0 0 0 1px #050506, 0 30px 56px rgba(0,0,0,0.45);
-        }
-        .ipad-body .cam { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: #1a1b1f; z-index: 2; }
-        .ipad-body .screen { position: relative; aspect-ratio: 3 / 4; border-radius: 9px; overflow: hidden; background: #000; }
-        .ipad-body .screen .shot { object-fit: cover; }
-        /* iPhone */
-        .device-iphone { flex: 0 0 auto; width: 206px; max-width: 206px; margin-left: -54px; position: relative; z-index: 2; }
-        .iphone-body {
-            position: relative;
-            background: #0a0b0d;
-            border-radius: 32px;
-            padding: 7px;
-            box-shadow: inset 0 0 0 2px #2c2e33, 0 0 0 1px #050506, 0 30px 56px rgba(0,0,0,0.5);
-        }
-        .iphone-body .screen { position: relative; aspect-ratio: 9 / 19.5; border-radius: 26px; overflow: hidden; background: #000; }
-        .iphone-body .screen .shot { object-fit: cover; }
-        .iphone-body .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 30%; height: 16px; background: #000; border-radius: 10px; z-index: 3; }
-        .shot-captions { margin-top: 34px; font-size: 14px; color: #6e6e73; }
-        @media (max-width: 760px) {
-            .stage { padding: 34px 16px 44px; border-radius: 20px; }
-            .device-row { flex-direction: column; align-items: center; gap: 40px; margin-top: 34px; }
-            .device-ipad, .device-iphone { width: 100%; max-width: 300px; margin-left: 0; }
-            .device-iphone { max-width: 210px; }
-        }
-        footer {
-            text-align: center;
-            padding: 48px 24px;
-            color: #6e6e73;
-            font-size: 14px;
-            border-top: 1px solid #e0e0e0;
-        }
-        footer a { color: #0071e3; text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
-        @media (max-width: 820px) {
-            .differentiators { grid-template-columns: 1fr; }
-            .privacy-grid { grid-template-columns: 1fr; }
-            .privacy-block { padding: 40px 28px; border-radius: 18px; }
-            .privacy-block h2 { font-size: 28px; }
-        }
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 32px; }
-            .hero .subtitle { font-size: 18px; }
-            .features { grid-template-columns: 1fr; }
-            .pricing .plans { flex-direction: column; align-items: center; }
-            .hero .cta { display: block; max-width: 280px; margin: 12px auto; }
-        }
-
-        /* T-815: sticky top navigation, hero CTA row and key facts, two advisor shots */
-        html { scroll-behavior: smooth; }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-        [id] { scroll-margin-top: 72px; }
-        .skip-link { position: absolute; left: -9999px; top: 0; background: #0071e3; color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
-        .skip-link:focus { left: 12px; top: 12px; }
-        .topnav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid #e8e8ed; }
-        .topnav .inner { max-width: 980px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 20px; }
-        .topnav .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; color: #1d1d1f; text-decoration: none; }
-        .topnav .brand img { border-radius: 7px; }
-        .topnav ul { list-style: none; display: flex; gap: 18px; margin: 0 auto 0 12px; padding: 0; }
-        .topnav ul a { color: #424245; text-decoration: none; font-size: 14px; }
-        .topnav ul a:hover { color: #0071e3; }
-        .topnav .lang { font-size: 13px; color: #0071e3; text-decoration: none; }
-        .topnav .nav-cta { background: #0071e3; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 980px; white-space: nowrap; }
-        @media (max-width: 820px) { .topnav ul { display: none; } .topnav .lang { margin-left: auto; } }
-        .hero { padding-top: 72px; }
-        .hero .cta-row { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
-        .hero .cta-secondary { color: #0071e3; text-decoration: none; font-size: 17px; font-weight: 500; padding: 12px 8px; }
-        .hero .cta-secondary:hover { text-decoration: underline; }
-        .facts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px auto 0; padding: 0; max-width: 760px; }
-        .facts li { background: #fff; border: 1px solid #e8e8ed; border-radius: 980px; padding: 6px 14px; font-size: 14px; color: #424245; }
-        .facts strong { color: #1d1d1f; }
-        .advisor-shots { flex: 0 0 420px; display: flex; gap: 16px; }
-        .advisor-shots figure { flex: 1; margin: 0; }
-        .advisor-shots img { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 24px rgba(0,0,0,.22)); }
-        .advisor-shots figcaption { font-size: 12px; color: #6e6e73; margin-top: 8px; text-align: center; }
-        @media (max-width: 900px) { .advisor-grid { flex-direction: column; } .advisor-shots { flex-basis: auto; width: 100%; max-width: 440px; margin: 0 auto; } }
-        .disclaimer { font-size: 13px; color: #6e6e73; max-width: 720px; margin: 0 auto 12px; }
-        .updated { font-size: 13px; color: #6e6e73; }
-
-        /* Wide screens (MacBook and up): use the full width, keep text measures readable */
-        @media (min-width: 1100px) {
-            section, section.wide, .advisor { max-width: 1280px; padding-left: 48px; padding-right: 48px; }
-            .topnav .inner { max-width: 1280px; padding-left: 48px; padding-right: 48px; }
-            .hero h1 { font-size: 60px; max-width: 960px; }
-            .hero .subtitle { font-size: 23px; max-width: 780px; }
-            .facts { max-width: 1000px; }
-            section h2 { font-size: 38px; }
-            section .section-lead { font-size: 19px; max-width: 760px; }
-            .differentiators { gap: 28px; }
-            .differentiator { padding: 36px 32px; }
-            .differentiator h3 { font-size: 21px; }
-            .differentiator p { font-size: 16px; }
-            .stage { padding: 80px 64px 96px; }
-            .macbook { max-width: 860px; }
-            .device-row { margin-top: -56px; }
-            .device-ipad { width: 400px; max-width: 400px; }
-            .device-iphone { width: 250px; max-width: 250px; margin-left: -64px; }
-            .advisor-grid { gap: 72px; }
-            .advisor-text .lead, .advisor-list li { font-size: 16px; }
-            .advisor-shots { flex-basis: 560px; gap: 24px; }
-            .features { grid-template-columns: repeat(4, 1fr); gap: 24px; }
-            #faq .features { grid-template-columns: 1fr 1fr !important; }
-            .privacy-block { max-width: none; padding: 72px 64px; }
-            .privacy-block h2 { font-size: 44px; max-width: 900px; }
-            .pricing .plans { gap: 32px; }
-            .plan { max-width: 400px; padding: 40px; }
-            .steps, .built { max-width: none; padding: 56px 64px; }
-            .steps ol { columns: 2; column-gap: 56px; }
-            .steps li { break-inside: avoid; }
-            .built p { max-width: 820px; }
-            .disclaimer { max-width: 900px; }
-        }
-    
-    
-        /* T-887 dark theme (generated) */
-        @media (prefers-color-scheme: dark) {
-    body { color: #f5f5f7; background: #000; }
-    .hero { background: linear-gradient(180deg, #1c1c1e 0%, #000 100%); }
-    .hero .subtitle { color: #a1a1a6; }
-    .hero .privacy-line { color: #a1a1a6; }
-    .hero .privacy-line strong { color: #f5f5f7; }
-    section .section-lead { color: #a1a1a6; }
-    .differentiator { background: #1c1c1e; }
-    .differentiator .badge { color: #2997ff; }
-    .differentiator p { color: #d2d2d7; }
-    .advisor-list li { color: #d2d2d7; border-top: 1px solid #2c2c2e; }
-    .advisor-list strong { color: #f5f5f7; }
-    .advisor-note { color: #a1a1a6; }
-    .feature { background: #1c1c1e; }
-    .feature p { color: #a1a1a6; }
-    .privacy-block { background: #2c2c2e; }
-    .built { background: #1c1c1e; }
-    .built a { color: #2997ff; }
-    .built p { color: #a1a1a6; }
-    .plan.free { background: #1c1c1e; }
-    .plan.pro { background: #2c2c2e; }
-    .plan .price { color: #a1a1a6; }
-    .steps { background: #1c1c1e; }
-    .steps li { border-bottom: 1px solid #38383a; }
-    .stage { background: linear-gradient(180deg, #1c1c1e 0%, #121214 100%); }
-    .shot-captions { color: #a1a1a6; }
-    footer { color: #a1a1a6; border-top: 1px solid #38383a; }
-    footer a { color: #2997ff; }
-    .topnav { background: rgba(0,0,0,.72); border-bottom: 1px solid #2c2c2e; }
-    .topnav .brand { color: #f5f5f7; }
-    .topnav ul a { color: #d2d2d7; }
-    .topnav ul a:hover { color: #2997ff; }
-    .topnav .lang { color: #2997ff; }
-    .hero .cta-secondary { color: #2997ff; }
-    .facts li { background: #1c1c1e; border: 1px solid #2c2c2e; color: #d2d2d7; }
-    .facts strong { color: #f5f5f7; }
-    .advisor-shots figcaption { color: #a1a1a6; }
-    .disclaimer { color: #a1a1a6; }
-    .updated { color: #a1a1a6; }
-    a[style*="0071e3"] { color: #2997ff !important; }
-    [style*="6e6e73"] { color: #a1a1a6 !important; }
-    .advisor-shots img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.6)); }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/site.css?v=20261216d">
+    <link rel="stylesheet" href="assets/landing.css?v=20261216d">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="topnav" aria-label="Main">
+    <header class="site-header">
+        <div class="site-inner">
+            <a class="site-brand" href="./"><span class="mono" aria-hidden="true">GC</span><span class="name">Gianfilippo Cisternino</span></a>
+            <nav class="site-nav" aria-label="Developer">
+                <ul class="site-links">
+                    <li><a class="apps-toggle" href="./">Apps<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></a><div class="apps-panel" id="apps-panel" hidden></div></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="support.html">Support</a></li>
+                </ul>
+            </nav>
+            <a class="site-lang" href="it/" hreflang="it" lang="it">Italiano</a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14"/></svg></button>
+        </div>
+    </header>
+    <nav class="product-nav" aria-label="Holdings">
         <div class="inner">
-            <a class="brand" href="#top"><img src="assets/logo/logo.png" alt="" width="28" height="28">Holdings</a>
+            <a class="brand" href="#top"><img src="assets/logo/logo-160.webp" alt="" width="28" height="28">Holdings</a>
             <ul>
                 <li><a href="#features">Features</a></li>
-                <li><a href="#goals">Goals</a></li>
+                <li><a class="is-new" href="#goals">Goals</a></li>
                 <li><a href="#ai-analysis">AI analysis</a></li>
                 <li><a href="#privacy">Privacy</a></li>
                 <li><a href="#pricing">Pricing</a></li>
                 <li><a href="#faq">FAQ</a></li>
             </ul>
-            <a class="lang" href="it/" hreflang="it" lang="it">Italiano</a>
             <a class="nav-cta" href="https://apps.apple.com/us/app/holdings-net-worth-tracker/id6771145916">App Store</a>
         </div>
     </nav>
 
     <header class="hero" id="top">
-        <img src="assets/logo/logo.png" alt="Holdings app icon" width="80" height="80" style="border-radius: 18px; margin-bottom: 20px;">
-        <h1>Track your net worth — without a spreadsheet.</h1>
-        <p class="subtitle">Holdings is a private net-worth tracker for Mac, iPad and iPhone. Investments with live prices, cash, property, vehicles and debts add up to one total, with no bank login, no account and no formulas to maintain.</p>
-        <div class="cta-row">
-            <a href="https://apps.apple.com/us/app/holdings-net-worth-tracker/id6771145916" class="cta">Download on the App Store</a>
-            <a href="#ai-analysis" class="cta-secondary">See the AI analysis →</a>
-        </div>
-        <ul class="facts" aria-label="Holdings at a glance">
+        <div class="hero-copy">
+            <img class="app-icon" src="assets/logo/logo-160.webp" alt="Holdings app icon" width="64" height="64">
+            <p class="kicker">Holdings — for Mac, iPad and iPhone</p>
+            <h1><span>Track your net worth&nbsp;—</span> <span>without a spreadsheet.</span></h1>
+            <p class="subtitle">Holdings is a private net-worth tracker for Mac, iPad and iPhone. Investments with live prices, cash, property, vehicles and debts add up to one total, with no bank login, no account and no formulas to maintain.</p>
+            <div class="cta-row">
+                <a href="https://apps.apple.com/us/app/holdings-net-worth-tracker/id6771145916" class="btn">Download on the App Store</a>
+                <a href="#ai-analysis" class="link-arrow">See the AI analysis<span aria-hidden="true">→</span></a>
+            </div>
+            <ul class="facts" aria-label="Holdings at a glance">
             <li><strong>Free</strong> to start</li>
             <li>Pro <strong>$19.99</strong> one-time</li>
             <li><strong>13</strong> asset categories</li>
@@ -654,25 +180,48 @@
             <li>AI analysis, <strong>first one free</strong></li>
             <li>macOS 15.6+ · iOS/iPadOS 18.6+</li>
         </ul>
-        <p class="privacy-line"><strong>No accounts. No bank login. No data brokers.</strong> Your data stays on your device and in your iCloud. Only the optional AI analysis, when you start it, sends an anonymous summary.</p>
+            <div class="cat-strip" aria-hidden="true"><i class="cat-stocks" style="--w:6"></i><i class="cat-funds" style="--w:4"></i><i class="cat-bonds" style="--w:3"></i><i class="cat-cash" style="--w:4"></i><i class="cat-crypto" style="--w:2"></i><i class="cat-commodities" style="--w:2"></i><i class="cat-pension" style="--w:3"></i><i class="cat-realestate" style="--w:8"></i><i class="cat-equity" style="--w:2"></i><i class="cat-physical" style="--w:2"></i><i class="cat-vehicles" style="--w:2"></i><i class="cat-receivables" style="--w:1"></i><i class="cat-debts" style="--w:3"></i></div>
+            <p class="privacy-line"><strong>No accounts. No bank login. No data brokers.</strong> Your data stays on your device and in your iCloud. Only the optional AI analysis, when you start it, sends an anonymous summary.</p>
+        </div>
+        <div class="hero-stage">
+            <figure class="device-iphone">
+                <div class="iphone-body">
+                    <span class="island"></span>
+                    <div class="screen">
+                        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-1-dark.webp"><img fetchpriority="high" data-chip="Net worth over time" class="shot is-active" src="assets/screenshots/iphone-1.webp" width="520" height="1131" alt="Holdings History on iPhone: net-worth chart with change and peak"></picture>
+                        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-2-dark.webp"><img loading="lazy" data-chip="Allocation at a glance" class="shot" src="assets/screenshots/iphone-2.webp" width="520" height="1131" alt="Holdings allocation breakdown on iPhone"></picture>
+                        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-3-dark.webp"><img loading="lazy" data-chip="Your road to financial independence" class="shot" src="assets/screenshots/iphone-3.webp" width="520" height="1131" alt="Holdings financial independence goal on iPhone"></picture>
+                        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-4-dark.webp"><img loading="lazy" data-chip="Where your money is" class="shot" src="assets/screenshots/iphone-4.webp" width="520" height="1131" alt="Holdings geographic distribution on iPhone"></picture>
+                        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-5-dark.webp"><img loading="lazy" data-chip="Every month, recorded" class="shot" src="assets/screenshots/iphone-5.webp" width="520" height="1131" alt="Holdings monthly view on iPhone"></picture>
+                        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-6-dark.webp"><img loading="lazy" data-chip="Everything you own, in one list" class="shot" src="assets/screenshots/iphone-6.webp" width="520" height="1131" alt="Holdings assets list on iPhone"></picture>
+                        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-7-dark.webp"><img loading="lazy" data-chip="Live prices, automatically" class="shot" src="assets/screenshots/iphone-7.webp" width="520" height="1131" alt="Holdings asset detail with live price on iPhone"></picture>
+                    </div>
+                </div>
+            </figure>
+            <p class="hero-chip" aria-hidden="true"><i></i><span>Net worth over time</span></p>
+        </div>
     </header>
 
     <main id="main">
     <section class="wide" id="what">
+        <p class="eyebrow">Why Holdings</p>
         <h2>What is Holdings?</h2>
         <p class="section-lead">Holdings is a native SwiftUI app that replaces the net-worth spreadsheet. You add what you own and what you owe; Holdings prices it, converts it into your currency and records a value every month, so you see your whole net worth and how it changes.</p>
         <div class="differentiators">
-            <div class="differentiator">
+            <div class="differentiator soft-gradient cat-stocks" data-reveal>
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></span>
                 <span class="badge">Live data</span>
                 <h3>Prices that update themselves</h3>
                 <p>Stocks, ETFs, bonds, funds and crypto are priced from Yahoo Finance, and FX rates follow your display currency. No copy-paste from broker apps.</p>
             </div>
-            <div class="differentiator">
+            <div class="differentiator soft-gradient cat-bonds" data-reveal style="--d:80ms">
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
                 <span class="badge">No bank login</span>
                 <h3>Your bank stays out of it</h3>
                 <p>Unlike Mint, Empower or Monarch, Holdings never asks for bank credentials and uses no aggregator like Plaid. Nothing is linked to your accounts.</p>
             </div>
-            <div class="differentiator">
+            <div class="differentiator soft-gradient cat-realestate" data-reveal style="--d:160ms">
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></span>
                 <span class="badge">Real estate</span>
                 <h3>Homes valued from official data</h3>
                 <p>Italian properties from OMI quotations (Agenzia delle Entrate) by city and zone; homes in the US, UK, France, Germany and Spain from official house-price indexes.</p>
@@ -681,14 +230,15 @@
     </section>
 
     <section class="wide shots" id="screens">
+        <p class="eyebrow">On every device</p>
         <h2>See it on Mac, iPad and iPhone.</h2>
         <p class="section-lead">One private view of everything you own, synced across your Apple devices.</p>
-        <div class="stage">
+        <div class="stage" data-reveal>
             <div class="macbook">
                 <div class="lid">
                     <div class="screen">
                         <span class="cam"></span>
-                        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-1-dark.webp"><img class="shot is-active" src="assets/screenshots/mac-1.webp" alt="Holdings History on Mac: net-worth chart over time with change, peak and month list" width="1300" height="800" fetchpriority="high"></picture>
+                        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-1-dark.webp"><img class="shot is-active" src="assets/screenshots/mac-1.webp" alt="Holdings History on Mac: net-worth chart over time with change, peak and month list" width="1300" height="800" loading="lazy"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-2-dark.webp"><img class="shot" src="assets/screenshots/mac-2.webp" alt="Holdings monthly view on Mac" width="1300" height="800" loading="lazy"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-3-dark.webp"><img class="shot" src="assets/screenshots/mac-3.webp" alt="Holdings asset detail with live price and value history on Mac" width="1300" height="800" loading="lazy"></picture>
                         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/mac-4-dark.webp"><img class="shot" src="assets/screenshots/mac-4.webp" alt="Holdings net-worth dashboard on Mac showing total net worth and asset allocation" width="1300" height="800" loading="lazy"></picture>
@@ -713,10 +263,10 @@
                     <div class="iphone-body">
                         <span class="island"></span>
                         <div class="screen">
-                            <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-1-dark.webp"><img class="shot is-active" src="assets/screenshots/iphone-1.webp" alt="Holdings History on iPhone: net-worth chart with change and peak" loading="lazy"></picture>
+                            <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-1-dark.webp"><img class="shot" src="assets/screenshots/iphone-1.webp" alt="Holdings History on iPhone: net-worth chart with change and peak" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-2-dark.webp"><img class="shot" src="assets/screenshots/iphone-2.webp" alt="Holdings allocation breakdown on iPhone" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-3-dark.webp"><img class="shot" src="assets/screenshots/iphone-3.webp" alt="Holdings financial independence goal on iPhone" loading="lazy"></picture>
-                            <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-4-dark.webp"><img class="shot" src="assets/screenshots/iphone-4.webp" alt="Holdings geographic distribution on iPhone" loading="lazy"></picture>
+                            <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-4-dark.webp"><img class="shot is-active" src="assets/screenshots/iphone-4.webp" alt="Holdings geographic distribution on iPhone" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-5-dark.webp"><img class="shot" src="assets/screenshots/iphone-5.webp" alt="Holdings monthly view on iPhone" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-6-dark.webp"><img class="shot" src="assets/screenshots/iphone-6.webp" alt="Holdings assets list on iPhone" loading="lazy"></picture>
                             <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/iphone-7-dark.webp"><img class="shot" src="assets/screenshots/iphone-7.webp" alt="Holdings asset detail with live price on iPhone" loading="lazy"></picture>
@@ -742,7 +292,7 @@
                 </ul>
                 <p class="advisor-note">Optional and separate from Pro: everything else in Holdings works without it. Data is sent only when you start an analysis, after you accept the disclaimer, and is passed to Anthropic, which runs the AI (by default it does not retain it; the <a href="privacy.html#ai-analysis">AI analysis privacy policy</a> states the exceptions and the few anonymous technical records kept). <strong>Informational only, not financial advice.</strong></p>
             </div>
-            <div class="advisor-shots">
+            <div class="advisor-shots" data-reveal>
                 <figure>
                     <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/advisor-iphone-en-dark.webp"><img src="assets/screenshots/advisor-iphone-en.webp" alt="Holdings AI analysis on iPhone: risk score 64 out of 100, high risk, in line with the investor profile, on a sample portfolio with invented data" width="520" height="1053" loading="lazy"></picture>
                     <figcaption>Risk score and overview</figcaption>
@@ -755,7 +305,7 @@
         </div>
     </section>
 
-    <section class="advisor" id="goals">
+    <section class="advisor flip" id="goals">
         <p class="eyebrow">Goals · Holdings Pro <span class="new-pill">New in Holdings 1.5</span></p>
         <h2>Know when you'll get there.</h2>
         <div class="advisor-grid">
@@ -769,7 +319,7 @@
                 </ul>
                 <p class="advisor-note">Goals are part of Holdings Pro. Estimates are arithmetic on your own history and targets, not a forecast and not financial advice.</p>
             </div>
-            <div class="advisor-shots">
+            <div class="advisor-shots" data-reveal>
                 <figure>
                     <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/goal-fire-iphone-en-dark.webp"><img src="assets/screenshots/goal-fire-iphone-en.webp" alt="Holdings Goals on iPhone: financial independence 73% of a $900,000 target, 18.3 years of expenses covered, estimated date April 2030, on a sample portfolio with invented data" width="520" height="1053" loading="lazy"></picture>
                     <figcaption>Financial independence</figcaption>
@@ -783,39 +333,64 @@
     </section>
 
     <section id="features">
+        <p class="eyebrow">Everything you own</p>
         <h2>What Holdings tracks</h2>
         <div class="features">
-            <div class="feature">
+            <div class="feature soft-gradient cat-stocks" data-reveal>
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></span>
+                <div>
                 <h3>Investments</h3>
                 <p>Stocks, ETFs, bonds, funds, commodities and crypto with live prices from Yahoo Finance, classified automatically from the ticker and its Morningstar category.</p>
+                </div>
             </div>
-            <div class="feature">
+            <div class="feature soft-gradient cat-cash" data-reveal style="--d:80ms">
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>
+                <div>
                 <h3>Cash &amp; deposits</h3>
                 <p>Checking, savings and term deposits in any of 41 currencies, reconciled in your display currency with live FX rates.</p>
+                </div>
             </div>
-            <div class="feature">
+            <div class="feature soft-gradient cat-realestate" data-reveal style="--d:160ms">
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></span>
+                <div>
                 <h3>Real estate</h3>
                 <p>OMI valuations for Italy and house-price-index estimates for the US, UK, France, Germany and Spain. Track several homes across countries.</p>
+                </div>
             </div>
-            <div class="feature">
+            <div class="feature soft-gradient cat-debts" data-reveal>
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></span>
+                <div>
                 <h3>Mortgages &amp; debts</h3>
                 <p>Link a mortgage to its property so net worth reflects the leverage. Variable-rate mortgages get a review reminder.</p>
+                </div>
             </div>
-            <div class="feature">
+            <div class="feature soft-gradient cat-physical" data-reveal style="--d:80ms">
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 16.5V12l2-5a2 2 0 0 1 1.9-1.3h9.2a2 2 0 0 1 1.9 1.3l2 5v4.5z"/><path d="M3.5 12h17"/><path d="M6 16.5V19M18 16.5V19"/></svg></span>
+                <div>
                 <h3>Vehicles &amp; physical assets</h3>
                 <p>Cars, motorcycles and other valuables, with their value over time next to the rest of your wealth.</p>
+                </div>
             </div>
-            <div class="feature">
+            <div class="feature soft-gradient cat-equity" data-reveal style="--d:160ms">
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 13h18"/></svg></span>
+                <div>
                 <h3>Equity stakes, pensions &amp; receivables</h3>
                 <p>Private company holdings, pension funds and money owed to you, kept separate so illiquid wealth stays visible.</p>
+                </div>
             </div>
-            <div class="feature">
+            <div class="feature soft-gradient cat-funds" data-reveal>
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+                <div>
                 <h3>Growth &amp; history</h3>
                 <p>One value per asset per month, a net-worth chart with peak, best and worst months and investment performance, a recap of each year, and a growth dashboard with trailing 12-month return and historical CAGR.</p>
+                </div>
             </div>
-            <div class="feature">
+            <div class="feature soft-gradient cat-commodities" data-reveal style="--d:80ms">
+                <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+                <div>
                 <h3>Reports &amp; CSV (Pro)</h3>
                 <p>Geography and company/sector breakdowns, PDF reports and CSV import/export.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -826,19 +401,19 @@
             <h2>Private by design — and by architecture.</h2>
             <p class="lead">There's no Holdings account and no portfolio database. Your portfolio lives on your device and in your Apple ID's iCloud, synced by Apple's CloudKit. The one exception is the optional AI analysis, which sends an anonymous summary only when you start it (see the <a href="privacy.html#ai-analysis">AI analysis privacy policy</a>).</p>
             <div class="privacy-grid">
-                <div class="privacy-claim">
+                <div class="privacy-claim" data-reveal>
                     <h3>Your iCloud, your data</h3>
                     <p>Everything is stored in your private iCloud container. Sync between your Mac, iPad and iPhone goes through Apple, without a Holdings server in the middle.</p>
                 </div>
-                <div class="privacy-claim">
+                <div class="privacy-claim" data-reveal style="--d:80ms">
                     <h3>No accounts, no portfolio database</h3>
                     <p>No login, no signup, no email. We hold no database of your balances or tickers. The optional AI analysis is the only part that reaches a server of ours: it keeps nothing readable and deletes the encrypted result within 24 hours.</p>
                 </div>
-                <div class="privacy-claim">
+                <div class="privacy-claim" data-reveal style="--d:160ms">
                     <h3>Encrypted by Apple</h3>
                     <p>CloudKit data is encrypted in transit and at rest, with keys tied to your Apple ID. An optional Face ID / Touch ID lock protects the app on your device.</p>
                 </div>
-                <div class="privacy-claim">
+                <div class="privacy-claim" data-reveal>
                     <h3>No advertising, no data brokers</h3>
                     <p>No advertising identifier, no tracking across apps. Anonymous analytics count screen views and events, never values, tickers or who you are.</p>
                 </div>
@@ -847,19 +422,20 @@
     </section>
 
     <section class="pricing" id="pricing">
+        <p class="eyebrow">One-time Pro, no subscription</p>
         <h2>Pricing</h2>
         <div class="plans">
-            <div class="plan free">
+            <div class="plan free" data-reveal>
                 <h3>Free</h3>
                 <p class="price">All core tracking</p>
                 <p>Unlimited assets in every category, live prices, FX conversion, growth dashboard and monthly history. No account required.</p>
             </div>
-            <div class="plan pro">
+            <div class="plan pro" data-reveal>
                 <h3>Pro</h3>
                 <p class="price">$19.99 · one-time purchase<br>Family Sharing supported</p>
                 <p>Goals (financial independence, target allocation, milestones), geography and company/sector breakdowns, real-estate valuations, PDF reports and CSV import/export, plus one free AI analysis. No subscription, ever.</p>
             </div>
-            <div class="plan free">
+            <div class="plan free" data-reveal>
                 <h3>AI analysis</h3>
                 <p class="price">First analysis free · then from €2.99</p>
                 <p>One free analysis per iCloud account, shared by your devices. Then packs (credits never expire): 1 for €2.99, 3 for €7.99, 5 for €11.99, 10 for €19.99; or €4.99/month or €49.99/year with 5 analyses a month. Prices in Italy; they may vary by country, and the final price is shown before you buy.</p>
@@ -869,8 +445,9 @@
 
     <section id="get-started">
         <div class="steps">
+            <p class="eyebrow">How it works</p>
             <h2>Get started in four steps</h2>
-            <ol>
+            <ol data-reveal>
                 <li>Download Holdings on Mac, iPad or iPhone</li>
                 <li>Add your first asset: cash, a ticker, a property or a vehicle</li>
                 <li>Holdings fetches live prices, FX rates and property valuations automatically</li>
@@ -880,60 +457,72 @@
     </section>
 
     <section id="faq">
-        <h2>Frequently asked questions</h2>
-        <div class="features" style="grid-template-columns: 1fr;">
-            <div class="feature">
-                <h3>What's the best way to track net worth without a spreadsheet?</h3>
-                <p>Use a dedicated net-worth app instead of Excel or Google Sheets. Holdings keeps a live total of every asset (investments, cash, real estate, vehicles and debts), fetches market prices and FX rates automatically and records one value per asset each month, so there are no formulas to maintain and no monthly copy-paste. It also values property from official datasets, which a spreadsheet can't do.</p>
+        <div class="faq-grid">
+            <div>
+                <p class="eyebrow">Questions</p>
+                <h2>Frequently asked questions</h2>
             </div>
-            <div class="feature">
-                <h3>Do I have to connect my bank account?</h3>
-                <p>No. Holdings never asks for bank credentials and uses no account-aggregation service like Plaid. Unlike Mint, Empower or Monarch, nothing is linked to your bank. You add the assets you want to track; prices come only from public market data (Yahoo Finance) and official property indexes.</p>
-            </div>
-            <div class="feature">
-                <h3>Where is my data stored?</h3>
-                <p>On your device and in your own private iCloud container, synced by Apple's CloudKit and encrypted in transit and at rest. Holdings has no user accounts, no portfolio database and no third-party storage. Only if you start the optional AI analysis is an anonymous summary sent to run it, and the server keeps no readable copy.</p>
-            </div>
-            <div class="feature">
-                <h3>What does the AI analysis do?</h3>
-                <p>It reads an anonymous summary of your portfolio and returns a report: a risk score out of 100 (low, moderate, high or very high) with its drivers and whether it fits your profile, the weight of each asset class and currency, alerts on concentrations, trends from your monthly history, strengths and questions worth asking. It is written for the age band, horizon, risk tolerance and goal you set in a short profile. It is new in Holdings 1.4.</p>
-            </div>
-            <div class="feature">
-                <h3>How much does the AI analysis cost?</h3>
-                <p>Your first analysis is free, one per iCloud account, and Holdings Pro includes one more. After that, packs cost €2.99 for 1, €7.99 for 3, €11.99 for 5 and €19.99 for 10 (credits never expire), or a subscription costs €4.99 a month or €49.99 a year with 5 analyses a month. These are prices in Italy; they may vary by country and are shown in the app before you buy.</p>
-            </div>
-            <div class="feature">
-                <h3>Is the AI analysis financial advice?</h3>
-                <p>No. The AI analysis is informational only and is not financial, tax or investment advice. It describes your portfolio and suggests points to consider; decisions stay with you, ideally with a qualified professional. You accept a disclaimer before the first analysis.</p>
-            </div>
-            <div class="feature">
-                <h3>What does the AI analysis send, and to whom?</h3>
-                <p>Only when you start an analysis, Holdings sends an anonymous summary built on your device: amounts and percentages per asset class and per holding (each under an anonymous code), currency exposure, debts and their links to assets, geographic and sector breakdowns, your monthly net-worth history, your display currency and region, and your profile answers. Names, tickers, institutions, notes and addresses are never sent. The Holdings server passes it to Anthropic, which runs the AI and by default does not retain it; the encrypted result is deleted 5 minutes after your device downloads it, 24 hours at most. The AI analysis privacy policy lists every detail.</p>
-            </div>
-            <div class="feature">
-                <h3>Where do live prices come from?</h3>
-                <p>Yahoo Finance for stocks, ETFs, bonds, funds and crypto, and for FX rates, with the European Central Bank reference rates as a fallback. Real-estate valuations use OMI quotations from Italy's Agenzia delle Entrate and official house-price indexes (Eurostat, UK HPI, S&amp;P/Case-Shiller) for the US, UK, France, Germany and Spain.</p>
-            </div>
-            <div class="feature">
-                <h3>Does Holdings collect any data?</h3>
-                <p>Anonymous usage analytics through Firebase: which screens are opened, when assets are added or removed, when the display currency changes. No advertising identifier, no balances, no tickers, no tracking across apps. The privacy policy has the full list.</p>
-            </div>
-            <div class="feature">
-                <h3>Is Holdings free?</h3>
-                <p>Yes. All core tracking is free, with unlimited assets in every category. Holdings Pro is a one-time $19.99 purchase, with Family Sharing, that unlocks geography and company/sector breakdowns, real-estate valuations, PDF reports and CSV import/export. Pro has no subscription. The optional AI analysis is paid separately, after the free one.</p>
-            </div>
-            <div class="feature">
-                <h3>What devices does Holdings run on?</h3>
-                <p>Mac (macOS 15.6 or later), iPad (iPadOS 18.6 or later) and iPhone (iOS 18.6 or later), including iPhone Duo, where the unfolded screen shows net worth, allocation and insights side by side. One purchase covers every device.</p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary><h3>What's the best way to track net worth without a spreadsheet?</h3></summary>
+                    <p>Use a dedicated net-worth app instead of Excel or Google Sheets. Holdings keeps a live total of every asset (investments, cash, real estate, vehicles and debts), fetches market prices and FX rates automatically and records one value per asset each month, so there are no formulas to maintain and no monthly copy-paste. It also values property from official datasets, which a spreadsheet can't do.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>Do I have to connect my bank account?</h3></summary>
+                    <p>No. Holdings never asks for bank credentials and uses no account-aggregation service like Plaid. Unlike Mint, Empower or Monarch, nothing is linked to your bank. You add the assets you want to track; prices come only from public market data (Yahoo Finance) and official property indexes.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>Where is my data stored?</h3></summary>
+                    <p>On your device and in your own private iCloud container, synced by Apple's CloudKit and encrypted in transit and at rest. Holdings has no user accounts, no portfolio database and no third-party storage. Only if you start the optional AI analysis is an anonymous summary sent to run it, and the server keeps no readable copy.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>What does the AI analysis do?</h3></summary>
+                    <p>It reads an anonymous summary of your portfolio and returns a report: a risk score out of 100 (low, moderate, high or very high) with its drivers and whether it fits your profile, the weight of each asset class and currency, alerts on concentrations, trends from your monthly history, strengths and questions worth asking. It is written for the age band, horizon, risk tolerance and goal you set in a short profile. It is new in Holdings 1.4.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>How much does the AI analysis cost?</h3></summary>
+                    <p>Your first analysis is free, one per iCloud account, and Holdings Pro includes one more. After that, packs cost €2.99 for 1, €7.99 for 3, €11.99 for 5 and €19.99 for 10 (credits never expire), or a subscription costs €4.99 a month or €49.99 a year with 5 analyses a month. These are prices in Italy; they may vary by country and are shown in the app before you buy.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>Is the AI analysis financial advice?</h3></summary>
+                    <p>No. The AI analysis is informational only and is not financial, tax or investment advice. It describes your portfolio and suggests points to consider; decisions stay with you, ideally with a qualified professional. You accept a disclaimer before the first analysis.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>What does the AI analysis send, and to whom?</h3></summary>
+                    <p>Only when you start an analysis, Holdings sends an anonymous summary built on your device: amounts and percentages per asset class and per holding (each under an anonymous code), currency exposure, debts and their links to assets, geographic and sector breakdowns, your monthly net-worth history, your display currency and region, and your profile answers. Names, tickers, institutions, notes and addresses are never sent. The Holdings server passes it to Anthropic, which runs the AI and by default does not retain it; the encrypted result is deleted 5 minutes after your device downloads it, 24 hours at most. The AI analysis privacy policy lists every detail.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>Where do live prices come from?</h3></summary>
+                    <p>Yahoo Finance for stocks, ETFs, bonds, funds and crypto, and for FX rates, with the European Central Bank reference rates as a fallback. Real-estate valuations use OMI quotations from Italy's Agenzia delle Entrate and official house-price indexes (Eurostat, UK HPI, S&amp;P/Case-Shiller) for the US, UK, France, Germany and Spain.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>Does Holdings collect any data?</h3></summary>
+                    <p>Anonymous usage analytics through Firebase: which screens are opened, when assets are added or removed, when the display currency changes. No advertising identifier, no balances, no tickers, no tracking across apps. The privacy policy has the full list.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>Is Holdings free?</h3></summary>
+                    <p>Yes. All core tracking is free, with unlimited assets in every category. Holdings Pro is a one-time $19.99 purchase, with Family Sharing, that unlocks geography and company/sector breakdowns, real-estate valuations, PDF reports and CSV import/export. Pro has no subscription. The optional AI analysis is paid separately, after the free one.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3>What devices does Holdings run on?</h3></summary>
+                    <p>Mac (macOS 15.6 or later), iPad (iPadOS 18.6 or later) and iPhone (iOS 18.6 or later), including iPhone Duo, where the unfolded screen shows net worth, allocation and insights side by side. One purchase covers every device.</p>
+                </details>
             </div>
         </div>
     </section>
 
     <section id="about">
         <div class="built">
-            <h2>Who makes Holdings</h2>
-            <p>Holdings is designed and built by Gianfilippo Cisternino, an independent developer: a native SwiftUI app, one codebase for Mac, iPad and iPhone, with no backend for your portfolio: your data never reaches a server of mine, except the anonymous summary of the optional AI analysis, which you start yourself.</p>
-            <p>The business model is simple: a one-time Pro purchase, plus the optional AI analysis paid per use. No ads, no data sales. Questions, bugs and ideas: <a href="mailto:gianfilippo.cisternino@gmail.com">gianfilippo.cisternino@gmail.com</a> &middot; <a href="https://github.com/gianfilippocisternino">GitHub</a></p>
+            <div>
+                <p class="eyebrow">The developer</p>
+                <h2>Who makes Holdings</h2>
+                <div class="who"><span class="mono" aria-hidden="true">GC</span><div><strong>Gianfilippo Cisternino</strong><span>iOS &amp; macOS developer</span></div></div>
+            </div>
+            <div>
+                <p>Gianfilippo Cisternino designs and builds apps for Apple platforms, end to end: iOS and macOS, Swift, SwiftUI and UIKit, from the first sketch to the App Store. Holdings is one native SwiftUI app with a single codebase for Mac, iPad and iPhone.</p>
+                <p>Holdings Pro is a one-time purchase; the optional AI analysis is paid per use. Questions, bugs and ideas: <a href="mailto:gianfilippo.cisternino@gmail.com">gianfilippo.cisternino@gmail.com</a> &middot; <a href="https://github.com/gianfilippocisternino">GitHub</a></p>
+                <a href="https://apps.apple.com/us/app/holdings-net-worth-tracker/id6771145916" class="btn">Download on the App Store</a>
+            </div>
         </div>
     </section>
     <script type="application/ld+json">
@@ -1036,30 +625,82 @@
     </main>
 
     <footer>
-        <p class="disclaimer">Holdings and its AI analysis are informational tools, not financial, tax or investment advice. Valuations are estimates.</p>
-        <p style="margin-bottom: 10px;">
-            <a href="how-to-track-net-worth-without-a-spreadsheet.html">Track net worth without a spreadsheet</a> &middot;
-            <a href="best-private-net-worth-tracker-for-mac.html">Best private net-worth tracker for Mac</a>
-        </p>
-        <p><a href="support.html">Support &amp; FAQ</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="privacy.html#ai-analysis">AI analysis privacy</a> &middot; <a href="it/" hreflang="it">Italiano</a></p>
-        <p style="margin-top: 8px;">&copy; 2026 Gianfilippo Cisternino · <span class="updated">Updated 16 December 2026</span></p>
+        <div class="inner">
+            <div class="cols">
+                <div>
+                    <p class="brand"><img src="assets/logo/logo-160.webp" alt="" width="32" height="32" loading="lazy">Holdings</p>
+                    <p class="disclaimer">Holdings and its AI analysis are informational tools, not financial, tax or investment advice. Valuations are estimates.</p>
+                </div>
+                <nav aria-label="Guides">
+                    <h2>Guides</h2>
+                    <ul>
+                        <li><a href="how-to-track-net-worth-without-a-spreadsheet.html">Track net worth without a spreadsheet</a></li>
+                        <li><a href="best-private-net-worth-tracker-for-mac.html">Best private net-worth tracker for Mac</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Gianfilippo Cisternino">
+                    <h2>Gianfilippo Cisternino</h2>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="https://github.com/gianfilippocisternino">GitHub</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Holdings">
+                    <h2>Holdings</h2>
+                    <ul>
+                        <li><a href="support.html">Support &amp; FAQ</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="privacy.html#ai-analysis">AI analysis privacy</a></li>
+                        <li><a href="it/" hreflang="it" lang="it">Italiano</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="legal"><span>&copy; 2026 Gianfilippo Cisternino</span> <span class="updated">Updated 16 December 2026</span></p>
+        </div>
     </footer>
     <script>
     (function () {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var screens = document.querySelectorAll('.shots .screen');
-        screens.forEach(function (screen, gi) {
+        var root = document.documentElement;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hero = document.querySelector('.hero');
+        requestAnimationFrame(function () { hero.classList.add('is-in'); });
+
+        // scroll reveals
+        var items = document.querySelectorAll('[data-reveal]');
+        if (reduce || !('IntersectionObserver' in window)) {
+            items.forEach(function (el) { el.classList.add('is-visible'); });
+        } else {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            items.forEach(function (el) { io.observe(el); });
+        }
+        root.classList.add('ready');
+        if (reduce) return;
+
+        // rotating screens; the hero chip follows the hero phone
+        var chip = document.querySelector('.hero-chip span');
+        document.querySelectorAll('.screen').forEach(function (screen, gi) {
             var shots = screen.querySelectorAll('.shot');
             if (shots.length < 2) return;
             var idx = 0;
+            shots.forEach(function (s, i) { if (s.classList.contains('is-active')) idx = i; });
+            var isHero = !!screen.closest('.hero');
             setInterval(function () {
                 shots[idx].classList.remove('is-active');
                 idx = (idx + 1) % shots.length;
                 shots[idx].classList.add('is-active');
+                if (isHero && chip) {
+                    chip.classList.add('is-out');
+                    setTimeout(function () { chip.textContent = shots[idx].getAttribute('data-chip'); chip.classList.remove('is-out'); }, 250);
+                }
             }, 4000 + gi * 700);
         });
     })();
     </script>
+    <script src="assets/site.js?v=20261216d"></script>
     <script src="assets/analytics.js" defer></script>
 </body>
 </html>

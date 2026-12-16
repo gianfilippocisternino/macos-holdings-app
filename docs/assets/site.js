@@ -1,0 +1,65 @@
+/* Gianfilippo Cisternino — shared site script.
+   APPS is the single list of apps: the header Apps menu is built from it.
+   To add an app, add one entry (paths are relative to the site root; `it` falls back to `en`). */
+var APPS = [
+    {
+        id: 'holdings',
+        name: 'Holdings',
+        icon: 'assets/logo/logo-160.webp',
+        url: { en: '', it: 'it/' },
+        tagline: { en: 'Private net-worth tracker', it: 'Patrimonio netto, in privato' }
+    }
+];
+
+(function () {
+    var doc = document.documentElement;
+    doc.classList.add('js');
+    var lang = (doc.lang || 'en').slice(0, 2) === 'it' ? 'it' : 'en';
+
+    var script = document.currentScript || document.querySelector('script[src*="assets/site.js"]');
+    var root = new URL('..', script.src).href; // .../assets/site.js → site root
+    function pick(v) { return v && typeof v === 'object' ? (v[lang] != null ? v[lang] : v.en) : v; }
+    function href(p) { return new URL(p, root).href; }
+    function el(tag, attrs, children) {
+        var n = document.createElement(tag);
+        for (var k in attrs) { if (attrs[k] != null) n.setAttribute(k, attrs[k]); }
+        (children || []).forEach(function (c) { n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+        return n;
+    }
+    var here = location.href.split('#')[0].replace(/index\.html$/, '');
+
+    function appRow(app) {
+        var url = href(pick(app.url));
+        return el('a', { class: 'app-row', href: url, 'aria-current': url === here ? 'page' : null }, [
+            el('img', { src: href(app.icon), alt: '', width: '40', height: '40' }),
+            el('span', { class: 't' }, [el('strong', {}, [app.name]), el('span', {}, [pick(app.tagline)])])
+        ]);
+    }
+
+    // ---- header Apps menu ----
+    var header = document.querySelector('.site-header');
+    var toggle = header && header.querySelector('.apps-toggle');
+    var panel = header && header.querySelector('.apps-panel');
+    if (toggle && panel) {
+        var list = el('ul', {}, APPS.map(function (a) { return el('li', {}, [appRow(a)]); }));
+        panel.insertBefore(list, panel.firstChild);
+        toggle.setAttribute('role', 'button');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', panel.id);
+        function setOpen(open) {
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            panel.hidden = !open;
+        }
+        toggle.addEventListener('click', function (e) { e.preventDefault(); setOpen(panel.hidden); });
+        toggle.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); setOpen(panel.hidden); } });
+        document.addEventListener('click', function (e) { if (!panel.hidden && !toggle.contains(e.target) && !panel.contains(e.target)) setOpen(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); } });
+    }
+    var menuBtn = header && header.querySelector('.menu-toggle');
+    if (menuBtn) {
+        menuBtn.addEventListener('click', function () {
+            var open = header.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    }
+})();

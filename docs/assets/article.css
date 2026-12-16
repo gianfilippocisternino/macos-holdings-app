@@ -1,0 +1,29 @@
+/* Holdings articles, support and privacy — aligned with the Holdings product page (T-889).
+   Loaded after site.css (tokens) and after each page's inline <style>: it swaps the palette to the
+   app's system colors, keeps SF Pro, and turns callouts/FAQ items into grouped rounded cards.
+   Layout stays as it is. `!important` beats the old inline style="color:#…" attributes. */
+
+body { background: var(--bg); color: var(--text); }
+h1, .header h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
+h1, .header h1 { letter-spacing: -0.03em; line-height: 1.1; }
+
+.lead, .crumbs, .header p, .contact p, .contact .note, .faq-item p, footer,
+[style*="6e6e73"] { color: var(--text-2) !important; }
+a, .crumbs a, footer a, a[style*="0071e3"] { color: var(--accent-text) !important; }
+
+.header { background: none; }
+.header img { box-shadow: 0 6px 18px rgba(0, 60, 160, 0.18); }
+.callout, .contact { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius) !important; }
+th, td, .faq-item, footer { border-color: var(--hairline) !important; }
+table { background: var(--surface); border-radius: var(--radius-sm); overflow: hidden; }
+code { background: var(--surface-2); border-radius: 6px; }
+
+.cta, .contact a { background: var(--accent-fill); color: #fff !important; border-radius: 999px; }
+.cta:hover, .contact a:hover { background: var(--accent-fill); filter: brightness(1.08); }
+
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* the blanket link color above must not reach the developer header */
+.site-header a { color: var(--text) !important; }
+.site-header .site-lang { color: var(--text-2) !important; }
+.site-header a[aria-current="page"] { color: var(--accent-text) !important; }

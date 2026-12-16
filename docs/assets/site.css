@@ -1,0 +1,150 @@
+/* Gianfilippo Cisternino — shared site layer (every page: app pages, articles, support, privacy, /apps).
+   Design tokens follow the Holdings app: Apple system colors, the 13 asset-category colors from
+   AssetCategoryStyle.swift (tint → tintEnd gradients, label shades), SF Pro / SF Pro Rounded,
+   hairline separators and grouped surfaces. Then the developer-portfolio header and its Apps menu. */
+
+:root {
+    /* system surfaces (grouped background + secondary grouped rows) */
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface-2: #f2f2f7;
+    --text: #1d1d1f;
+    --text-2: #6e6e73;
+    --hairline: rgba(60, 60, 67, 0.16);
+    --hairline-strong: rgba(60, 60, 67, 0.29);
+    /* accent: the app's AccentColor is system blue; links/buttons use the AA-safe web shades */
+    --accent: #007aff;
+    --accent-text: #0066cc;
+    --accent-fill: #0071e3;
+    --accent-soft: rgba(0, 122, 255, 0.10);
+    --on-accent: #ffffff;
+    --material: rgba(245, 245, 247, 0.78);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.07);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 44px rgba(0, 0, 0, 0.11);
+    --radius: 22px;
+    --radius-sm: 14px;
+    --wrap: 1200px;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+    --rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --ease-out: cubic-bezier(.33, 1, .68, 1);
+
+    /* asset categories: tint, tintEnd, label (light) */
+    --cash-1: #00c7be;  --cash-2: #00a89d;  --cash-l: #00857e;
+    --stocks-1: #007aff; --stocks-2: #4da2ff; --stocks-l: #0062cc;
+    --bonds-1: #30b0c7; --bonds-2: #2dbe8c; --bonds-l: #1a7f91;
+    --commodities-1: #ffcc00; --commodities-2: #ffae00; --commodities-l: #946c00;
+    --crypto-1: #ff9500; --crypto-2: #ff6b2c; --crypto-l: #b85c00;
+    --funds-1: #32ade6; --funds-2: #5ac8fa; --funds-l: #0a72a8;
+    --pension-1: #6dbe45; --pension-2: #b0d94a; --pension-l: #3e7f1f;
+    --realestate-1: #5856d6; --realestate-2: #af52de; --realestate-l: #5856d6;
+    --equity-1: #24387f; --equity-2: #3e5bc2; --equity-l: #24387f;
+    --physical-1: #ff2d55; --physical-2: #ff6fa8; --physical-l: #d6204a;
+    --vehicles-1: #8e8e93; --vehicles-2: #636366; --vehicles-l: #6c6c70;
+    --receivables-1: #6f86b8; --receivables-2: #9db0d8; --receivables-l: #465c8c;
+    --debts-1: #ff3b30; --debts-2: #c7302b; --debts-l: #d70015;
+    color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --surface-2: #2c2c2e;
+        --text: #f5f5f7;
+        --text-2: #a1a1a6;
+        --hairline: rgba(84, 84, 88, 0.48);
+        --hairline-strong: rgba(84, 84, 88, 0.65);
+        --accent: #0a84ff;
+        --accent-text: #2997ff;
+        --accent-fill: #0071e3;
+        --accent-soft: rgba(10, 132, 255, 0.16);
+        --material: rgba(22, 22, 23, 0.78);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.35);
+        --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.5);
+
+        --cash-1: #63e6e2;  --cash-2: #3ed1c7;  --cash-l: #63e6e2;
+        --stocks-1: #0a84ff; --stocks-2: #5eadff; --stocks-l: #409cff;
+        --bonds-1: #40cbe0; --bonds-2: #34d69a; --bonds-l: #40cbe0;
+        --commodities-1: #ffd60a; --commodities-2: #ffbe1a; --commodities-l: #ffd60a;
+        --crypto-1: #ff9f0a; --crypto-2: #ff7a3d; --crypto-l: #ff9f0a;
+        --funds-1: #64d2ff; --funds-2: #8edcff; --funds-l: #64d2ff;
+        --pension-1: #84d65a; --pension-2: #c2e866; --pension-l: #9be070;
+        --realestate-1: #5e5ce6; --realestate-2: #bf5af2; --realestate-l: #7d7aff;
+        --equity-1: #3f5bb8; --equity-2: #6683e8; --equity-l: #8fa5f0;
+        --physical-1: #ff375f; --physical-2: #ff8ab8; --physical-l: #ff6f8c;
+        --vehicles-1: #8e8e93; --vehicles-2: #7c7c80; --vehicles-l: #a1a1a6;
+        --receivables-1: #8aa0d4; --receivables-2: #b3c4e8; --receivables-l: #a9bce6;
+        --debts-1: #ff453a; --debts-2: #e0443a; --debts-l: #ff6961;
+    }
+}
+
+/* category hooks: any element with .cat-<name> gets --c1/--c2/--cl for its gradients and labels */
+.cat-cash { --c1: var(--cash-1); --c2: var(--cash-2); --cl: var(--cash-l); }
+.cat-stocks { --c1: var(--stocks-1); --c2: var(--stocks-2); --cl: var(--stocks-l); }
+.cat-bonds { --c1: var(--bonds-1); --c2: var(--bonds-2); --cl: var(--bonds-l); }
+.cat-commodities { --c1: var(--commodities-1); --c2: var(--commodities-2); --cl: var(--commodities-l); }
+.cat-crypto { --c1: var(--crypto-1); --c2: var(--crypto-2); --cl: var(--crypto-l); }
+.cat-funds { --c1: var(--funds-1); --c2: var(--funds-2); --cl: var(--funds-l); }
+.cat-pension { --c1: var(--pension-1); --c2: var(--pension-2); --cl: var(--pension-l); }
+.cat-realestate { --c1: var(--realestate-1); --c2: var(--realestate-2); --cl: var(--realestate-l); }
+.cat-equity { --c1: var(--equity-1); --c2: var(--equity-2); --cl: var(--equity-l); }
+.cat-physical { --c1: var(--physical-1); --c2: var(--physical-2); --cl: var(--physical-l); }
+.cat-vehicles { --c1: var(--vehicles-1); --c2: var(--vehicles-2); --cl: var(--vehicles-l); }
+.cat-receivables { --c1: var(--receivables-1); --c2: var(--receivables-2); --cl: var(--receivables-l); }
+.cat-debts { --c1: var(--debts-1); --c2: var(--debts-2); --cl: var(--debts-l); }
+/* the app's softGradient (tint 16% → tintEnd 5%) and iconGradient (tint → tintEnd), top-leading to bottom-trailing */
+.soft-gradient { background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 16%, transparent), color-mix(in srgb, var(--c2) 5%, transparent)), var(--surface); }
+.icon-chip { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--c1) 30%, transparent); }
+.icon-chip svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Developer header (portfolio) ---------- */
+.site-header { position: relative; z-index: 60; background: var(--bg); border-bottom: 1px solid var(--hairline); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+.site-header .site-inner { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; height: 52px; display: flex; align-items: center; gap: 28px; }
+@media (min-width: 1100px) { .site-header .site-inner { padding: 0 40px; } }
+.site-header a { text-decoration: none; }
+.site-header .site-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.site-header .site-brand .mono { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--stocks-1), var(--realestate-2)); color: #fff; font-family: var(--rounded); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+.site-header .site-brand:hover .name { color: var(--accent-text); }
+.site-header .site-nav { margin-left: auto; }
+.site-header .site-links { list-style: none; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; }
+.site-header .site-links > li { position: relative; margin: 0; padding: 0; font-size: 14px; }
+.site-header .site-links > li > a, .site-header .apps-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; color: var(--text); font: inherit; font-size: 14px; background: none; border: 0; cursor: pointer; line-height: 1.4; transition: background-color .15s; }
+.site-header .site-links > li > a:hover, .site-header .apps-toggle:hover, .site-header .apps-toggle[aria-expanded="true"] { background: var(--surface-2); }
+.site-header .site-links a[aria-current="page"] { color: var(--accent-text); }
+.site-header .apps-toggle svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s var(--ease-out); }
+.site-header .apps-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.site-header .site-lang { font-size: 14px; color: var(--text-2); padding: 6px 4px; }
+.site-header .site-lang:hover { color: var(--text); }
+.site-header :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
+
+/* Apps menu (filled from the APPS list in site.js) */
+.apps-panel { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: 340px; padding: 8px; border-radius: 18px; background: var(--surface); border: 1px solid var(--hairline); box-shadow: var(--shadow-lift); }
+.apps-panel[hidden] { display: none; }
+.apps-panel ul { list-style: none; margin: 0; padding: 0; }
+.apps-panel li { margin: 0; padding: 0; font-size: 14px; }
+.app-row { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; color: var(--text); }
+.app-row:hover { background: var(--surface-2); }
+.app-row img { width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0; }
+.app-row .t { display: grid; gap: 1px; line-height: 1.3; }
+.app-row strong { font-size: 15px; font-weight: 600; color: var(--text); }
+.app-row span span, .app-row small { font-size: 13px; color: var(--text-2); }
+
+/* Small screens: the links fold into a menu button (with JS); without JS they wrap under the brand */
+.site-header .menu-toggle { display: none; }
+@media (max-width: 700px) {
+    .site-header .site-inner { height: auto; min-height: 52px; flex-wrap: wrap; gap: 0 12px; padding: 0 16px; }
+    .site-header .site-brand { min-height: 52px; }
+    .site-header .site-nav { order: 3; width: 100%; margin: 0; padding-bottom: 8px; }
+    .site-header .site-lang { margin-left: auto; }
+    .js .site-header .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 0; background: none; color: var(--text); cursor: pointer; }
+    .js .site-header .menu-toggle:hover { background: var(--surface-2); }
+    .site-header .menu-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+    .js .site-header .site-nav { display: none; }
+    .js .site-header.open .site-nav { display: block; }
+    .site-header .site-links { flex-direction: column; align-items: stretch; gap: 0; }
+    .site-header .site-links > li { border-top: 1px solid var(--hairline); }
+    .site-header .site-links > li > a, .site-header .apps-toggle { width: 100%; justify-content: space-between; padding: 13px 4px; border-radius: 0; font-size: 16px; }
+    .site-header .site-links > li > a:hover, .site-header .apps-toggle:hover, .site-header .apps-toggle[aria-expanded="true"] { background: none; }
+    .apps-panel { position: static; transform: none; width: auto; padding: 0 0 8px; border: 0; box-shadow: none; background: none; }
+}
+@media print { .site-header { display: none; } }
