@@ -16,7 +16,8 @@ to add/remove a slide, add/remove the matching `<img class="shot">` in both
 | Device  | Files            | Notes |
 |---------|------------------|-------|
 | Mac     | `mac-1..5.webp`   | macOS **window captures with transparent margins** — they float on the wallpaper drawn in CSS (`.macbook .screen` background). Shown with `object-fit: contain`. |
-| iPad    | `ipad-1..4.webp`  | Full-screen iPad captures (opaque), 3:4 **portrait**, `object-fit: cover`. |
+| iPad    | `ipad-landscape-1..4.webp` | Full-screen iPad Pro 13" captures (opaque), **landscape** 1000x750, `object-fit: cover`, in the landscape frame `frames/ipad-landscape.webp` (the engine's iPad frame rotated 90° counter-clockwise). |
+| iPhone Duo | `duo-1..6-{en,it}.webp` | Only on an iPhone Duo (detected by `landing.js`), in place of the iPhone. Inner display open, landscape, 1000x703, frame `frames/duo.webp`. **Dark only, per language**: from the App Store captures `marketing/app-store-screenshots/screenshots/<lang>/duo` (1 trend, 2 overview, 3 geography, 4 monthly, 5 assets, 6 sectors), `magick <src> -resize 1000x -quality 82`. |
 | iPhone  | `iphone-1..7.webp`| Full-screen iPhone captures (opaque), 9:19.5 portrait, `object-fit: cover`. |
 
 Source captures are the raw captures from the Holdings **Demo** build, once per appearance
@@ -28,8 +29,8 @@ Same routes, language `en` (and `it` for the iPhone Goals/AI shots), same simula
 # raw captures: <raw>/<light|dark>/<lang>/{iphone,ipad,mac}/<name>.png ; for each theme, SUFFIX="" (light) or "-dark"
 # iPhone 1..7: history overview goal-fire geography monthly assets live-prices
 magick <raw>/iphone/<name>.png -resize 520x -quality 82 iphone-N$SUFFIX.webp
-# iPad 1..4: monthly overview history goal-fire
-magick <raw>/ipad/<name>.png -resize 750x -quality 82 ipad-N$SUFFIX.webp
+# iPad 1..4 (landscape capture): monthly overview history goal-fire
+magick <raw>/ipad/<name>.png -resize 1000x -quality 82 ipad-landscape-N$SUFFIX.webp
 # Mac 1..5: history monthly live-prices overview goal-fire
 magick <raw>/mac/<name>.png -resize 1292x792 -background none -gravity center \
   -extent 1300x800 -quality 85 -define webp:alpha-quality=100 mac-N$SUFFIX.webp

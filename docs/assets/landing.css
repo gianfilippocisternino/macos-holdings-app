@@ -87,22 +87,24 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .hero-stage::before { content: ""; position: absolute; inset: 4% -4%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--stocks-1) 22%, transparent), color-mix(in srgb, var(--realestate-2) 8%, transparent) 60%, transparent); filter: blur(18px); }
 .hero-stage { flex-direction: column; align-items: center; perspective: 1200px; }
 .hero-stage .device-iphone { --dw: 290px; }
+.hero-stage .device-duo { --dw: min(36vw, 500px); }
 .hero-tilt { transform-style: preserve-3d; transition: transform .6s var(--ease-out); will-change: transform; }
 .hero-chip { position: absolute; left: max(0px, calc(50% - 290px)); bottom: 16%; z-index: 4; display: flex; align-items: center; gap: 12px; max-width: 250px; padding: 12px 16px 12px 12px; border-radius: 18px; background: var(--material); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border: 1px solid var(--hairline); box-shadow: var(--shadow-lift); font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--text); }
 .hero-chip i { flex-shrink: 0; width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--stocks-1), var(--stocks-2)); }
 .hero-chip span { transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); }
 .hero-chip span.is-out { opacity: 0; transform: translateY(6px); }
-.js .hero-stage .device-iphone { translate: 0 32px; opacity: .001; transition: translate 1s var(--ease-out) .15s, opacity .6s var(--ease-out) .15s; }
-.js .hero.is-in .hero-stage .device-iphone { translate: none; opacity: 1; }
+.js .hero-stage .device { translate: 0 32px; opacity: .001; transition: translate 1s var(--ease-out) .15s, opacity .6s var(--ease-out) .15s; }
+.js .hero.is-in .hero-stage .device { translate: none; opacity: 1; }
 .js .hero-chip { transform: translateY(14px) scale(.96); opacity: .001; transition: transform .6s var(--ease-out) .8s, opacity .4s var(--ease-out) .8s; }
 .js .hero.is-in .hero-chip { transform: none; opacity: 1; }
 /* failsafe: if landing.js never runs (blocked, failed), don't leave the hero device hidden */
-.js:not(.ready) .hero:not(.is-in) .hero-stage .device-iphone, .js:not(.ready) .hero:not(.is-in) .hero-chip { animation: hero-failsafe 0s linear 2.5s forwards; }
+.js:not(.ready) .hero:not(.is-in) .hero-stage .device, .js:not(.ready) .hero:not(.is-in) .hero-chip { animation: hero-failsafe 0s linear 2.5s forwards; }
 @keyframes hero-failsafe { to { opacity: 1; translate: none; transform: none; } }
 @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; gap: 44px; padding-top: 52px; }
     .hero .app-icon { width: 72px; height: 72px; border-radius: 16px; }
     .hero-stage .device-iphone { --dw: 240px; }
+    .hero-stage .device-duo { --dw: min(calc(100vw - 48px), 460px); }
     .hero-chip { left: 0; bottom: 10%; max-width: 200px; font-size: 13px; }
 }
 
@@ -137,6 +139,9 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .device-ipad { aspect-ratio: 4386 / 3372; --dw: 480px; }
 /* iPad landscape (T-889l): engine frame turned 90° CCW, camera moved to the top long edge; aperture 138,150 4110x3084 in 4386x3372, box grown 20px, r80 */
 .device-ipad .screen { left: 2.690%; top: 3.855%; width: 94.619%; height: 92.645%; border-radius: 1.928% / 2.561%; }
+/* iPhone Duo, open (landscape), shown instead of the iPhone only on a Duo (landing.js): frame 3093x2247, screen box grown 8 px under the bezel */
+.device-duo { aspect-ratio: 3093 / 2247; }
+.device-duo .screen { left: 3.621%; top: 4.984%; width: 92.758%; height: 90.031%; border-radius: 4.880% / 6.920%; }
 .device-mac { --dw: 820px; width: 100%; max-width: var(--dw); margin: 0 auto; }
 .device-mac .screen { position: relative; inset: auto; aspect-ratio: 1300 / 800; background: transparent; overflow: visible; }
 .device-mac .screen .shot { object-fit: contain; }
@@ -151,12 +156,16 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .device-row { display: flex; align-items: flex-end; justify-content: center; margin-top: -72px; position: relative; z-index: 3; }
 .device-row .device-ipad { z-index: 1; }
 .device-row .device-iphone { --dw: 220px; margin-left: -56px; z-index: 2; }
+.device-row .device-duo { --dw: 300px; margin-left: -72px; z-index: 2; }
 .shot-captions { margin-top: 24px; font-size: 15px; color: var(--text-2); max-width: 760px; }
 @media (max-width: 760px) {
     .stage { padding: 32px 16px 44px; border-radius: 24px; }
     .device-row { margin-top: -24px; }
     .device-row .device-ipad { --dw: min(62vw, 300px); }
     .device-row .device-iphone { --dw: min(32vw, 150px); margin-left: -12%; }
+    .device-row:has(.device-duo) { margin-top: 8px; }
+    .device-row:has(.device-duo) .device-ipad { --dw: min(54vw, 300px); }
+    .device-row .device-duo { --dw: min(36vw, 200px); margin-left: -16%; }
 }
 
 /* dots under a rotating device: which screen is showing (buttons, JS only) */
@@ -285,7 +294,7 @@ body .hld-consent .hld-accept, body .hld-consent .hld-accept:hover { background:
 @keyframes reveal-failsafe { to { opacity: 1; translate: none; } }
 .js .differentiator[data-reveal], .js .feature[data-reveal], .js .plan[data-reveal] { transition: opacity .45s var(--ease-out), translate .45s var(--ease-out), transform .25s var(--ease-out), box-shadow .25s var(--ease-out); transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms; }
 @media (prefers-reduced-motion: reduce) {
-    .js [data-reveal], .js .hero-stage .device-iphone, .js .hero-chip { opacity: 1; translate: none; transform: none; transition: none; animation: none; }
+    .js [data-reveal], .js .hero-stage .device, .js .hero-chip { opacity: 1; translate: none; transform: none; transition: none; animation: none; }
     .screen .shot, .hero-chip span, .faq-item summary::after, .link-arrow span { transition: none; }
     .differentiator:hover, .feature:hover, .plan:hover, .btn:active { transform: none; }
 }

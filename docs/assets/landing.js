@@ -1,5 +1,6 @@
 /* Holdings product page — motion (T-889). Vanilla, no dependencies, loaded with `defer`.
    - scroll reveals ([data-reveal] → .is-visible) with IntersectionObserver
+   - on an iPhone Duo, the Duo device replaces the iPhone (hero and device row)
    - rotating screenshots in each device (.screen[data-rotate]) with crossfade, dots, pause off-screen
    - count-up figures ([data-count]); the final value is already in the HTML (no JS / reduced motion)
    - light tilt of the hero iPhone (fine pointers only) and scroll parallax of the iPad/iPhone stage
@@ -10,6 +11,30 @@
     var reduce = !!(mq && mq.matches);
     var hasIO = 'IntersectionObserver' in window;
     var lang = (root.lang || 'en').slice(0, 2);
+
+    // ---- iPhone Duo: show the Duo device instead of the iPhone ------------------
+    // No browser API names the model, so the Duo is told by its screen: an iPhone user agent, @3x, and
+    // screen points (portrait, either order) of the outer display (closed, 466x678) or the inner one
+    // (open, 669x951), ±2 pt (sizes from the iPhone Duo simulator profile). Display Zoom changes these
+    // sizes, so a zoomed Duo gets the iPhone; nothing else matches them. ?device=duo|iphone forces it (tests).
+    // Runs before the rotators: the unused figures are removed, so every data-rotate key stays unique.
+    function isDuo(ua, w, h, dpr) {
+        if (!/iPhone/.test(ua || '') || Math.round(dpr || 0) !== 3) return false;
+        var a = Math.min(w, h), b = Math.max(w, h);
+        function near(x, y) { return Math.abs(a - x) <= 2 && Math.abs(b - y) <= 2; }
+        return near(466, 678) || near(669, 951);
+    }
+    window.HoldingsDevice = { isDuo: isDuo };
+    var forced = (/[?&]device=(duo|iphone)\b/.exec(location.search) || [])[1];
+    var duo = forced ? forced === 'duo'
+        : isDuo(navigator.userAgent, screen.width, screen.height, window.devicePixelRatio);
+    document.querySelectorAll(duo ? '.device-iphone' : '.device-duo').forEach(function (f) { f.parentNode.removeChild(f); });
+    if (duo) {
+        document.querySelectorAll('.device-duo').forEach(function (f) { f.hidden = false; });
+        var firstChip = document.querySelector('.device-duo .shot[data-chip]');
+        var chipText = document.querySelector('.hero-chip span');
+        if (firstChip && chipText) chipText.textContent = firstChip.getAttribute('data-chip');
+    }
 
     var hero = document.querySelector('.hero');
     if (hero) requestAnimationFrame(function () { hero.classList.add('is-in'); });

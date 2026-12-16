@@ -179,7 +179,8 @@ class MotionRegressionTests(unittest.TestCase):
         for lang, path in PAGES.items():
             html = path.read_text(encoding="utf-8")
             dots = re.findall(r'class="shot-dots" data-for="([^"]+)"', html)
-            rotates = re.findall(r'data-rotate="([^"]+)"', html)
+            # the Duo figures reuse the key of the iPhone they replace; landing.js keeps only one of the two
+            rotates = re.findall(r'data-rotate="([^"]+)"', re.sub(r'<figure class="device device-duo".*?</figure>', "", html, flags=re.S))
             self.assertIn("hero", dots, lang)
             self.assertEqual(len(dots), len(set(dots)), lang)
             self.assertEqual(len(rotates), len(set(rotates)), lang)
@@ -196,7 +197,7 @@ class MotionRegressionTests(unittest.TestCase):
     def test_hero_device_has_failsafe_without_landing_js(self):
         # .js hides the hero iPhone and chip until landing.js adds .is-in; without a failsafe
         # they stayed invisible whenever landing.js did not run.
-        m = re.search(r"\.js:not\(\.ready\)[^{]*\.hero-stage \.device-iphone[^{]*\{[^}]*animation:[^}]*\}", self.css)
+        m = re.search(r"\.js:not\(\.ready\)[^{]*\.hero-stage \.device[,\s][^{]*\{[^}]*animation:[^}]*\}", self.css)
         self.assertIsNotNone(m)
         self.assertIn(".hero-chip", m.group(0))
 
@@ -216,11 +217,77 @@ class MotionRegressionTests(unittest.TestCase):
             self.assertNotRegex(rule, r"border-radius:[^;]*px")
         # exact grown boxes (frame px: iPhone 52,44 948x2038 of 1050x2127; iPad 118,118 3124x4150 of 3372x4386)
         for kind, vals in (("iphone", ("left: 4.952%", "top: 2.069%", "width: 90.286%", "height: 95.816%", "border-radius: 10.55% / 4.91%")),
-                           ("ipad", ("left: 3.499%", "top: 2.690%", "width: 92.645%", "height: 94.619%", "border-radius: 2.56% / 1.93%"))):
+                           ("ipad", ("left: 2.690%", "top: 3.855%", "width: 94.619%", "height: 92.645%", "border-radius: 1.928% / 2.561%"))):
             rule = self._screen_rule(kind)
             for v in vals:
                 self.assertIn(v, rule, kind)
 
+
+
+class DuoTests(unittest.TestCase):
+    """T-889 L/M: on an iPhone Duo the Duo device (open, landscape) replaces the iPhone."""
+
+    def setUp(self):
+        self.css = (DOCS / "assets" / "landing.css").read_text(encoding="utf-8")
+
+    def test_every_iphone_rotator_has_a_hidden_duo_twin(self):
+        for lang, path in PAGES.items():
+            html = path.read_text(encoding="utf-8")
+            figs = re.findall(r'<figure class="device device-duo"[^>]*>.*?</figure>', html, flags=re.S)
+            self.assertEqual(len(figs), 2, lang)
+            for fig, key in zip(figs, ("hero", "phone")):
+                self.assertRegex(fig, r'^<figure[^>]* hidden>')
+                self.assertIn('data-rotate="%s"' % key, fig)
+                self.assertIn("frames/duo.webp", fig)
+                shots = re.findall(r'<picture><img ([^>]*)></picture>', fig)
+                self.assertEqual(len(shots), 6, (lang, key))
+                self.assertEqual(sum('class="shot is-active"' in a for a in shots), 1)
+                for a in shots:
+                    src = re.search(r'src="([^"]+)"', a).group(1)
+                    self.assertIn("-%s.webp" % lang, src)
+                    self.assertTrue((path.parent / src).exists(), src)
+                    if key == "hero":
+                        self.assertIn("data-chip=", a)
+
+    def test_duo_screen_box_matches_the_frame(self):
+        m = re.search(r"\.device-duo \.screen \{([^}]*)\}", self.css)
+        self.assertIsNotNone(m)
+        for v in ("left: 3.621%", "top: 4.984%", "width: 92.758%", "height: 90.031%", "border-radius: 4.880% / 6.920%"):
+            self.assertIn(v, m.group(1))
+        self.assertIn(".device-duo { aspect-ratio: 3093 / 2247; }", self.css)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_duo_detection_in_node(self):
+        harness = r"""
+        const fs = require('fs'), vm = require('vm');
+        const removed = [];
+        const list = () => Object.assign([], { forEach: Array.prototype.forEach });
+        const document = { documentElement: { lang: 'en', classList: { add() {} } },
+          querySelector: () => null, querySelectorAll: (q) => { removed.push(q); return list(); }, addEventListener() {} };
+        const sandbox = { document, location: { search: process.argv[2] }, navigator: { userAgent: process.argv[3] },
+          screen: { width: +process.argv[4], height: +process.argv[5] }, devicePixelRatio: +process.argv[6],
+          requestAnimationFrame() {}, addEventListener() {} };
+        sandbox.window = sandbox; vm.createContext(sandbox);
+        vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), sandbox);
+        const d = sandbox.HoldingsDevice.isDuo, ua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X)';
+        const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)';
+        console.log(JSON.stringify({ removed: removed[0], cases: [
+          d(ua, 466, 678, 3), d(ua, 678, 466, 3), d(ua, 669, 951, 3), d(ua, 670, 950, 3),
+          d(ua, 390, 844, 3), d(ua, 440, 956, 3), d(ua, 669, 951, 2), d(mac, 669, 951, 3),
+          d(mac, 1024, 1366, 2), d(ua, 664, 951, 3)] }));
+        """
+        def run(search, ua, w, h, dpr):
+            out = subprocess.run(["node", "-e", harness, str(DOCS / "assets" / "landing.js"), search, ua, str(w), str(h), str(dpr)],
+                                 capture_output=True, text=True, check=True).stdout
+            return json.loads(out)
+        iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X)"
+        r = run("", iphone, 669, 951, 3)
+        self.assertEqual(r["cases"], [True, True, True, True, False, False, False, False, False, False])
+        self.assertEqual(r["removed"], ".device-iphone")          # open Duo → iPhone figures go
+        self.assertEqual(run("", iphone, 466, 678, 3)["removed"], ".device-iphone")   # closed Duo
+        self.assertEqual(run("", iphone, 390, 844, 3)["removed"], ".device-duo")      # iPhone
+        self.assertEqual(run("?device=duo", "Mac", 1440, 900, 2)["removed"], ".device-iphone")
+        self.assertEqual(run("?device=iphone", iphone, 669, 951, 3)["removed"], ".device-duo")
 
 ASSETS = DOCS / "assets"
 PRICE_PAGES = [PAGES["en"], PAGES["it"], DOCS / "support.html", DOCS / "it" / "supporto.html"]
@@ -376,6 +443,48 @@ class FetchPricesFetchTests(unittest.TestCase):
         zones = self.fp.zone_table()
         self.assertEqual(zones.get("Asia/Shanghai"), "CN")
         self.assertEqual(zones.get("Asia/Calcutta"), "IN")
+
+    # Zone names ICU (Chrome, Safari, Node) still reports as canonical, missing from zone.tab.
+    ICU_LEGACY = {"Africa/Asmera": "ER", "Pacific/Enderbury": "KI", "America/Cordoba": "AR",
+                  "America/Catamarca": "AR", "America/Jujuy": "AR", "America/Mendoza": "AR",
+                  "America/Indianapolis": "US", "America/Louisville": "US", "America/Coral_Harbour": "CA"}
+
+    def test_zone_table_knows_the_icu_legacy_names(self):
+        # Regression: Africa/Asmera (Eritrea, not sold) was unknown, so en-US there showed US prices.
+        zones = self.fp.zone_table()
+        shipped = json.loads((ASSETS / "prices.json").read_text(encoding="utf-8"))["zones"]
+        for tz, cc in self.ICU_LEGACY.items():
+            self.assertEqual(zones.get(tz), cc, tz)
+            self.assertEqual(shipped.get(tz), cc, tz)
+
+    def _page(self, url="https://apps.apple.com/de/app/id1", body=b"<html></html>"):
+        from unittest import mock
+        r = mock.MagicMock()
+        r.__enter__.return_value = r
+        r.geturl.return_value = url
+        r.read.return_value = body
+        return r
+
+    def test_unparseable_page_is_reported_as_not_fetched(self):
+        # Regression: a ValueError from parse_page was swallowed as "no storefront" (fetched=True),
+        # so main() wrote a prices.json silently missing that country.
+        from unittest import mock
+        with mock.patch.object(self.fp.urllib.request, "urlopen", return_value=self._page()), \
+                mock.patch.object(self.fp, "parse_page", side_effect=ValueError("implausible prices")), \
+                mock.patch("sys.stderr"):
+            self.assertEqual(self.fp.fetch("de"), ("de", None, False))
+
+    def test_truncated_body_is_retried(self):
+        # Regression: an IncompleteRead (http.client.HTTPException) escaped the retry loop.
+        import http.client
+        from unittest import mock
+        bad = self._page()
+        bad.read.side_effect = http.client.IncompleteRead(b"")
+        good = self._page()
+        with mock.patch.object(self.fp.urllib.request, "urlopen", side_effect=[bad, good]), \
+                mock.patch.object(self.fp, "parse_page", return_value=("EUR", {"pro": 1})), \
+                mock.patch.object(self.fp.time, "sleep"):
+            self.assertEqual(self.fp.fetch("de"), ("de", ("EUR", {"pro": 1}), True))
 
 
 class SectionLinkTests(unittest.TestCase):

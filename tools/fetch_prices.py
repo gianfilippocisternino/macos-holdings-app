@@ -93,7 +93,8 @@ def parse_page(html):
 
 def fetch(cc):
     """Returns (cc, result, fetched): result is None when cc has no Holdings storefront;
-    fetched is False when the page could not be downloaded (network error, throttling)."""
+    fetched is False when the page could not be downloaded (network error, throttling)
+    or could not be parsed, so main() refuses to write a table without that country."""
     url = f"https://apps.apple.com/{cc}/app/id{APP_ID}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh) prices-sync"})
     for attempt in range(3):
@@ -106,8 +107,8 @@ def fetch(cc):
             try:
                 return cc, parse_page(html), True
             except ValueError as e:
-                print(f"warning: {cc} skipped ({e})", file=sys.stderr)
-                return cc, None, True
+                print(f"warning: {cc} not parsed ({e})", file=sys.stderr)
+                return cc, None, False
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return cc, None, True
@@ -143,6 +144,12 @@ def zone_table():
         "Europe/Belfast": "Europe/London", "GB": "Europe/London",
         "Asia/Istanbul": "Europe/Istanbul", "Australia/ACT": "Australia/Sydney",
         "Australia/NSW": "Australia/Sydney", "Canada/Eastern": "America/Toronto",
+        # ICU still uses these as canonical names (Intl.supportedValuesOf('timeZone')).
+        "Africa/Asmera": "Africa/Asmara", "Pacific/Enderbury": "Pacific/Kanton",
+        "America/Cordoba": "America/Argentina/Cordoba", "America/Catamarca": "America/Argentina/Catamarca",
+        "America/Jujuy": "America/Argentina/Jujuy", "America/Mendoza": "America/Argentina/Mendoza",
+        "America/Indianapolis": "America/Indiana/Indianapolis", "America/Louisville": "America/Kentucky/Louisville",
+        "America/Coral_Harbour": "America/Atikokan",
     }
     for alias, target in aliases.items():
         if target in zones:
