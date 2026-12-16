@@ -354,7 +354,7 @@ class CountryPriceTests(unittest.TestCase):
         for path, table, fmt in ((PAGES["en"], en, lambda v: f"${v:.2f}"), (PAGES["it"], it, lambda v: f"{v:.2f}".replace(".", ",") + " €")):
             for key, inner in re.findall(r'<\w+[^>]*\bdata-price="([a-z0-9]+)"[^>]*>(.*?)</(?:span|strong)>(?:</span>)?', body_without_scripts(path), flags=re.S):
                 text = re.sub(r"<[^>]+>", "", inner).strip()
-                if key != "free" and "data-count" not in inner:  # the count-up stat is checked by its data-count
+                if key != "free":
                     self.assertEqual(text, fmt(table[key]), (path.name, key))
 
     def test_jsonld_offers_use_certain_prices(self):
@@ -559,6 +559,265 @@ class AssetCacheBustTests(unittest.TestCase):
         for path in pages:
             versions |= set(re.findall(r'assets/[\w.-]+\.(?:js|css)\?v=(\w+)', path.read_text(encoding="utf-8")))
         self.assertEqual(len(versions), 1, versions)
+
+
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class TagBalanceParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.stack, self.errors = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID:
+            self.stack.append((tag, self.getpos()[0]))
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.stack or self.stack[-1][0] != tag:
+            self.errors.append(f"line {self.getpos()[0]}: </{tag}> closes <{self.stack[-1][0] if self.stack else 'nothing'}>")
+            return
+        self.stack.pop()
+
+
+class TagBalanceTests(unittest.TestCase):
+    def test_every_page_has_balanced_tags(self):
+        # Regression (T-889 N): docs/index.html closed the hero with two </header>.
+        pages = list(DOCS.glob("*.html")) + list((DOCS / "it").glob("*.html"))
+        self.assertGreaterEqual(len(pages), 10)
+        for path in pages:
+            t = TagBalanceParser()
+            t.feed(path.read_text(encoding="utf-8"))
+            t.close()
+            self.assertEqual(t.errors, [], path.name)
+            self.assertEqual([tag for tag, _ in t.stack], [], path.name)
+
+
+def section_ids(path):
+    return re.findall(r'<section\b[^>]*\bid="([^"]+)"', path.read_text(encoding="utf-8"))
+
+
+def body_outside_reference(path):
+    """Visible body text without scripts, the fact sheet, the FAQ and the footer (the parts meant as reference)."""
+    body = body_without_scripts(path)
+    body = re.sub(r'<section class="wide" id="glance">.*?</section>', "", body, flags=re.S)
+    body = re.sub(r'<section id="faq">.*?</section>', "", body, flags=re.S)
+    return re.sub(r"<footer\b.*?</footer>", "", body, flags=re.S)
+
+
+class LeanPageTests(unittest.TestCase):
+    """T-889 N: less content, no repetitions, the useful facts first."""
+
+    ORDER = ["what", "screens", "features", "goals", "ai-analysis", "privacy", "pricing", "glance", "faq", "about"]
+    FACTS = {  # each fact at most twice in the visible body outside the fact sheet and the FAQ
+        "pro price": r'data-price="pro"',
+        "41 currencies": r"\b41 (?:currenc|valut)",
+        "13 categories": r"\b13 (?:asset )?categor",
+        "no bank": r"bank (?:login|credentials)|credenziali della banca",
+        "device and iCloud": r"iCloud",
+        "Yahoo Finance": r"Yahoo",
+    }
+
+    def test_sections_in_the_agreed_order(self):
+        for lang, path in PAGES.items():
+            self.assertEqual(section_ids(path), self.ORDER, lang)
+
+    def test_removed_parts_stay_removed(self):
+        css = (ASSETS / "landing.css").read_text(encoding="utf-8")
+        js = (ASSETS / "landing.js").read_text(encoding="utf-8")
+        for lang, path in PAGES.items():
+            html = path.read_text(encoding="utf-8")
+            for gone in ("stats-band", "data-count", 'id="get-started"', 'class="compare"', 'class="steps"'):
+                self.assertNotIn(gone, html, (lang, gone))
+        for gone in (".stats", ".stat-num", ".steps", ".compare"):
+            self.assertNotIn(gone, css, gone)
+        self.assertNotIn("countUp", js)
+        self.assertNotIn("data-count", js)
+
+    def test_each_fact_appears_at_most_twice(self):
+        for lang, path in PAGES.items():
+            body = body_outside_reference(path)
+            text = re.sub(r"<[^>]+>", " ", body)
+            for fact, pat in self.FACTS.items():
+                n = len(re.findall(pat, body if "data-price" in pat else text, flags=re.I))
+                self.assertGreaterEqual(n, 1, (lang, fact))
+                self.assertLessEqual(n, 2, (lang, fact))
+
+    def test_one_price_note_in_pricing(self):
+        for lang, path in PAGES.items():
+            m = re.search(r'<section class="pricing" id="pricing">(.*?)</section>', path.read_text(encoding="utf-8"), flags=re.S)
+            self.assertEqual(m.group(1).count("data-price-note"), 1, lang)
+
+    def test_ai_privacy_points_merged_and_legal_note_kept(self):
+        for lang, path in PAGES.items():
+            m = re.search(r'<section class="advisor" id="ai-analysis">(.*?)</section>', path.read_text(encoding="utf-8"), flags=re.S)
+            sec = m.group(1)
+            self.assertEqual(sec.count("<li>"), 3, lang)
+            self.assertIn("Anthropic", sec, lang)
+            self.assertIn('href="privacy.html#ai-analysis"', sec, lang)
+            self.assertRegex(sec, r"Informational only, not financial advice|Solo a scopo informativo, non è una consulenza finanziaria", lang)
+
+    def test_screens_caption_names_no_rotating_screen(self):
+        # Regression: "History on Mac · Monthly overview on iPad · Portfolio on iPhone" went stale as the shots rotated
+        # (and on an iPhone Duo there is no portrait iPhone at all).
+        for lang, path in PAGES.items():
+            cap = re.search(r'<p class="shot-captions">(.*?)</p>', path.read_text(encoding="utf-8")).group(1)
+            for word in ("History", "Monthly", "Portfolio", "Storico", "Riepilogo", "Portafoglio", "·"):
+                self.assertNotIn(word, cap, lang)
+
+    def test_developer_block_uses_the_logo(self):
+        # Regression: the About block still showed the "GC" initials after the header moved to the logo.
+        for lang, path in PAGES.items():
+            m = re.search(r'<div class="who">(.*?)</div></div>', path.read_text(encoding="utf-8"), flags=re.S)
+            self.assertIsNotNone(m, lang)
+            self.assertNotIn(">GC<", m.group(1), lang)
+            self.assertRegex(m.group(1), r'<img src="(\.\./)?assets/dev/developer-\dx\.webp"[^>]*alt=""', lang)
+            for src in re.findall(r'(?:src="|, |srcset=")((?:\.\./)?assets/dev/[^" ]+)', m.group(1)):
+                self.assertTrue((path.parent / src).exists(), (lang, src))
+
+
+class LayoutRegressionTests(unittest.TestCase):
+    def setUp(self):
+        self.css = (ASSETS / "landing.css").read_text(encoding="utf-8")
+
+    def test_hero_h1_fits_two_lines_from_1100_to_1728(self):
+        # Regression: at 1440 px the English h1 broke into 4 lines and the Italian first line into 2.
+        # The longest line, IT "Tutto il tuo patrimonio netto,", measures 11.95 em in SF Pro Display
+        # with the h1 letter-spacing (Playwright, T-889 N). It must fit the text column.
+        fs = re.search(r"\.hero h1 \{ font-size: clamp\((\d+)px, ([\d.]+)vw, (\d+)px\)", self.css)
+        cols = re.search(r"\.hero \{[^}]*grid-template-columns: ([\d.]+)fr ([\d.]+)fr; gap: (\d+)px", self.css)
+        wrap = int(re.search(r"--wrap: (\d+)px", (ASSETS / "site.css").read_text(encoding="utf-8")).group(1))
+        lo, vw, hi = int(fs.group(1)), float(fs.group(2)), int(fs.group(3))
+        a, b, gap = float(cols.group(1)), float(cols.group(2)), int(cols.group(3))
+        for width in range(1100, 1729, 4):
+            font = min(max(lo, vw * width / 100), hi)
+            content = min(width, wrap) - 80 - gap  # 40 px side padding from 1100 px up
+            column = content * a / (a + b)
+            self.assertLessEqual(11.95 * font, column - 8, width)
+
+    def test_goal_and_ai_shots_are_capped_on_one_column(self):
+        # Regression: between 560 and 900 px the two screenshots took the full width, taller than an iPad screen.
+        m = re.search(r"@media \(max-width: 900px\) \{\n    \.advisor-grid[^\n]*\n(.*?)\n\}", self.css, flags=re.S)
+        self.assertIsNotNone(m)
+        rule = re.search(r"\.advisor-shots \{([^}]*)\}", m.group(1)).group(1)
+        self.assertRegex(rule, r"max-width: (4\d\d|5[0-4]\d)px")
+        self.assertIn("margin: 0 auto", rule)
+
+
+def media_block(css, query):
+    """Body of the first top-level `@media <query> {` block (rules indented, closing brace at column 0)."""
+    m = re.search(r"@media " + re.escape(query) + r" \{\n(.*?)\n\}", css, flags=re.S)
+    return m.group(1) if m else None
+
+
+class NarrowBarTests(unittest.TestCase):
+    """iPhone/iPad section bar (T-889 P): one 52 px row while scrolling down, the link row back on a
+    scroll up and at the top; never hidden without JS; links reachable by keyboard."""
+
+    def setUp(self):
+        self.css = (ASSETS / "landing.css").read_text(encoding="utf-8")
+        self.js = (ASSETS / "landing.js").read_text(encoding="utf-8")
+        self.narrow = media_block(self.css, "(max-width: 980px)")
+        self.assertIsNotNone(self.narrow)
+
+    def test_bar_is_one_row_in_the_page_flow(self):
+        # Regression: under 980 px the bar wrapped onto two rows and took 91 of 844 px for the whole page.
+        self.assertNotIn("flex-wrap: wrap", self.narrow)
+        self.assertIn("height: 52px", re.search(r"\.product-nav \.inner \{[^}]*\}", self.css).group(0))
+        ul = re.search(r"\.product-nav ul \{([^}]*)\}", self.narrow).group(1)
+        self.assertIn("position: absolute", ul, "the link row must hang under the bar, outside the flow")
+        self.assertIn("top: 100%", ul)
+
+    def test_compact_state_hides_the_links_only_until_focus(self):
+        rule = re.search(r"\.product-nav\.is-compact(:not\(:focus-within\)) ul \{([^}]*)\}", self.narrow)
+        self.assertIsNotNone(rule, "the compact rule must give way to a focused link")
+        self.assertIn("pointer-events: none", rule.group(2))
+        for gone in ("display: none", "visibility: hidden"):
+            self.assertNotIn(gone, rule.group(2), "hidden links must stay focusable")
+        # only landing.js adds the class: without JS the link row is always there
+        for path in list(DOCS.glob("*.html")) + list((DOCS / "it").glob("*.html")):
+            self.assertNotIn("is-compact", path.read_text(encoding="utf-8"), path.name)
+        self.assertIn("classList.toggle('is-compact'", self.js)
+
+    def test_link_tap_area_is_at_least_32px(self):
+        a = re.search(r"\.product-nav ul a \{([^}]*)\}", self.narrow).group(1)
+        self.assertGreaterEqual(int(re.search(r"min-height: (\d+)px", a).group(1)), 32)
+        row = int(re.search(r"--nav-row: (\d+)px", self.narrow).group(1))
+        self.assertGreaterEqual(row, 36)
+
+    def test_anchors_clear_the_bar_with_and_without_js(self):
+        row = int(re.search(r"--nav-row: (\d+)px", self.narrow).group(1))
+        nojs = int(re.search(r"\n    \[id\] \{ scroll-margin-top: (\d+)px; \}", self.narrow).group(1))
+        withjs = int(re.search(r"\.js \[id\] \{ scroll-margin-top: (\d+)px; \}", self.narrow).group(1))
+        self.assertGreaterEqual(nojs, 52 + row + 8, "without JS both rows are always shown")
+        self.assertGreaterEqual(withjs, 52 + 8)
+        self.assertLess(withjs, 52 + row, "with JS a jump lands below the one-row bar, not a gap below two rows")
+        self.assertIn("setCompact(true);\n            jumping = true;", self.js, "an in-page jump hides the link row first")
+
+    def test_jump_ignores_new_tab_and_cancelled_clicks(self):
+        # Regression: a Cmd/Ctrl/Shift-click on a section link (opens a new tab, this page stays put)
+        # still hid the link row, even at the top of the page where nothing brings it back until a scroll.
+        handler = self.js[self.js.find("document.addEventListener('click'"):]
+        guard = re.search(r"if \(([^\n]*)\) return;", handler).group(1)
+        for cond in ("e.defaultPrevented", "e.button", "e.metaKey", "e.ctrlKey", "e.shiftKey", "e.altKey"):
+            self.assertIn(cond, guard)
+        self.assertLess(handler.find(guard), handler.find("setCompact(true)"))
+
+    def test_clicked_link_does_not_pin_the_row_open(self):
+        # Regression: Chrome focuses a tapped/clicked link, so `.is-compact:not(:focus-within)` never matched
+        # after a jump and the link row stayed open while scrolling down; keyboard focus (detail 0) is kept.
+        handler = self.js[self.js.find("document.addEventListener('click'"):]
+        self.assertIn("if (e.detail && navList.contains(a)) a.blur();", handler)
+        self.assertLess(handler.find("a.blur()"), handler.find("setCompact(true)"))
+
+    def test_hero_starts_below_the_link_row(self):
+        self.assertRegex(self.css, r"@media \(max-width: 980px\) \{ \.hero \{ padding-top: calc\(var\(--hero-top, \d+px\) \+ 40px\); \} \}")
+        self.assertIn("--nav-row: 40px", self.narrow)
+
+    def test_bar_runs_with_reduced_motion_without_animation(self):
+        bar = self.js.find("// ---- section bar on narrow screens")
+        self.assertNotEqual(bar, -1)
+        self.assertLess(bar, self.js.find("\n    if (reduce) return;\n"))
+        self.assertRegex(self.css, r"@media \(max-width: 980px\) and \(prefers-reduced-motion: reduce\) \{\n    \.product-nav::before, \.product-nav ul \{ transition: none; \}")
+
+
+class IphoneLengthTests(unittest.TestCase):
+    """iPhone page length (T-889 P): 17,295 px before N, 14,689 after N, 12,149 now (Playwright, 390 px)."""
+
+    def setUp(self):
+        self.css = (ASSETS / "landing.css").read_text(encoding="utf-8")
+        self.phone = media_block(self.css, "(max-width: 600px)")
+        self.assertIsNotNone(self.phone)
+
+    def test_cards_become_compact_rows(self):
+        self.assertIn(".differentiators, .features, .privacy-grid { gap: 0;", self.phone)
+        self.assertRegex(self.phone, r"\.differentiator \+ \.differentiator, \.feature \+ \.feature \{ border-top")
+        self.assertRegex(self.phone, r"\.privacy-claim \+ \.privacy-claim \{ border-top")
+        for sel in (r"\.differentiator p, \.feature p", r"\.privacy-claim p"):
+            self.assertRegex(self.phone, sel + r" \{ font-size: 14px;")
+
+    def test_tighter_section_spacing(self):
+        self.assertLessEqual(int(re.search(r"section \{ padding-top: (\d+)px; \}", self.phone).group(1)), 56)
+        self.assertLessEqual(int(re.search(r"\.section-lead \{ margin-bottom: (\d+)px; \}", self.phone).group(1)), 28)
+
+    def test_hero_phone_shorter_than_a_screen(self):
+        dw = int(re.search(r"\.hero-stage \.device-iphone \{ --dw: (\d+)px; \}", self.phone).group(1))
+        self.assertLessEqual(dw * 2127 / 1050, 844 - 52 - 80)
+
+
+class AboutBlockTests(unittest.TestCase):
+    def test_developer_eyebrow_keeps_the_accent_color(self):
+        # Regression: `.built p` (0,1,1) beat `.eyebrow` (0,1,0), so "The developer" came out grey and 17 px body text.
+        css = (ASSETS / "landing.css").read_text(encoding="utf-8")
+        self.assertNotRegex(css, r"\.built p \{")
+        self.assertIn(".built p:not(.eyebrow) {", css)
+        for path in PAGES.values():
+            self.assertRegex(path.read_text(encoding="utf-8"), r'<div class="built">\s*<div>\s*<p class="eyebrow">')
 
 
 if __name__ == "__main__":

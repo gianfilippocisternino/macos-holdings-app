@@ -45,16 +45,29 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .product-nav .nav-cta { margin-left: 4px; background: var(--accent-fill); color: #fff; text-decoration: none; font-size: 13px; font-weight: 500; padding: 5px 13px; border-radius: 999px; white-space: nowrap; transition: filter .15s; }
 .product-nav .nav-cta:hover { filter: brightness(1.08); text-decoration: none; }
 .product-nav ul a[aria-current="true"] { opacity: 1; font-weight: 600; }
-/* Narrow screens: the section links move to a second row that scrolls sideways (never hidden: on
-   iPhone/iPad they are the only way to jump to a section). The bar is taller, so anchors land lower. */
+/* Narrow screens (T-889 P): one 52 px row (brand + App Store) stays in the page flow; the section links
+   sit in a second row hung under it (absolute, so showing or hiding it never moves the page). landing.js
+   adds .is-compact while scrolling down and removes it scrolling up and at the top. Without JS the class
+   never comes, so the links are always there; a focused link brings the row back (:focus-within).
+   The material is drawn by ::before so it can cover both rows (a backdrop-filter on the bar itself would
+   stop a child's blur at the bar's edge). The links are never hidden on iPhone/iPad: they are the only
+   way to jump to a section. */
 @media (max-width: 980px) {
-    .product-nav .inner { flex-wrap: wrap; height: auto; column-gap: 16px; row-gap: 0; }
-    .product-nav .brand { height: 52px; }
+    .product-nav { --nav-row: 40px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; }
+    .product-nav::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: calc(100% + var(--nav-row)); background: var(--material); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--hairline); transition: height .3s var(--ease-out); }
+    .product-nav .inner { position: relative; column-gap: 16px; }
     .product-nav .nav-cta { margin-left: auto; }
-    .product-nav ul { order: 3; flex: 0 0 100%; gap: 20px; margin: 0; padding: 0 0 11px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .product-nav ul { position: absolute; left: 0; right: 0; top: 100%; height: var(--nav-row); align-items: center; gap: 20px; margin: 0; padding: 0 0 4px; padding-left: inherit; padding-right: inherit; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; transition: opacity .2s var(--ease-out), transform .3s var(--ease-out); }
     .product-nav ul::-webkit-scrollbar { display: none; }
-    .product-nav ul a { display: inline-block; font-size: 14px; white-space: nowrap; padding: 2px 0; }
-    [id] { scroll-margin-top: 100px; }
+    .product-nav ul a { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; white-space: nowrap; }
+    .product-nav.is-compact:not(:focus-within)::before { height: 100%; }
+    .product-nav.is-compact:not(:focus-within) ul { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+    /* anchors: below both rows without JS; with JS a jump hides the link row first (landing.js) */
+    [id] { scroll-margin-top: 104px; }
+    .js [id] { scroll-margin-top: 68px; }
+}
+@media (max-width: 980px) and (prefers-reduced-motion: reduce) {
+    .product-nav::before, .product-nav ul { transition: none; }
 }
 @media (max-width: 400px) { .product-nav .inner { padding-left: 16px; padding-right: 16px; } }
 
@@ -67,11 +80,12 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .link-arrow:hover span { transform: translateX(3px); }
 
 /* ---- Hero ---- */
-.hero { max-width: var(--wrap); margin: 0 auto; padding: 56px 24px 24px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+.hero { max-width: var(--wrap); margin: 0 auto; padding: 56px 24px 24px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 56px; align-items: center; }
 @media (min-width: 1100px) { .hero { padding-left: 40px; padding-right: 40px; } }
 .hero .app-icon { display: block; width: 88px; height: 88px; border-radius: 20px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(0, 60, 160, 0.22); }
 .hero .kicker { font-size: 19px; font-weight: 600; color: var(--text-2); margin-bottom: 10px; max-width: 40ch; }
-.hero h1 { font-size: clamp(40px, 4.6vw, 64px); line-height: 1.04; letter-spacing: -0.035em; margin-bottom: 22px; }
+/* two lines from 1100 to 1728 px, EN and IT: the longer first line (IT "Tutto il tuo patrimonio netto,") is ~11.95 em-units wide */
+.hero h1 { font-size: clamp(40px, 4.2vw, 50px); line-height: 1.04; letter-spacing: -0.035em; margin-bottom: 22px; }
 .hero h1 span { display: block; }
 .hero h1 span + span { background: linear-gradient(90deg, var(--stocks-1), var(--realestate-1) 55%, var(--realestate-2)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
 .hero .subtitle { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; color: var(--text-2); max-width: 560px; margin-bottom: 32px; }
@@ -197,7 +211,7 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 @media (max-width: 900px) {
     .advisor-grid { grid-template-columns: 1fr; gap: 40px; }
     .advisor.flip .advisor-text { order: 0; }
-    .advisor-shots { padding: 28px 20px 48px; gap: 14px; }
+    .advisor-shots { padding: 28px 20px 48px; gap: 14px; width: 100%; max-width: 520px; margin: 0 auto; }
 }
 
 /* ---- What Holdings tracks: category cards with the app's soft gradient + icon chip ---- */
@@ -230,15 +244,11 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .plan h3 { font-family: var(--rounded); font-size: 30px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; margin-bottom: 8px; }
 .plan .price { font-family: var(--rounded); font-size: 15px; font-weight: 600; color: var(--accent-text); margin-bottom: 18px; }
 .plan p { font-size: 15px; line-height: 1.55; color: var(--text-2); }
+.plan ul { list-style: none; display: grid; gap: 6px; }
+.plan li { position: relative; padding-left: 24px; font-size: 15px; line-height: 1.45; color: var(--text); }
+.plan li::before { content: ""; position: absolute; left: 3px; top: .3em; width: 6px; height: 11px; border-right: 2px solid var(--accent-text); border-bottom: 2px solid var(--accent-text); transform: rotate(45deg); }
 .plan.pro { background: linear-gradient(135deg, color-mix(in srgb, var(--stocks-1) 16%, transparent), color-mix(in srgb, var(--realestate-2) 6%, transparent)), var(--surface); border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
 @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
-
-/* ---- Get started ---- */
-.steps ol { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.steps li { counter-increment: step; display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--hairline); font-size: 16px; line-height: 1.5; color: var(--text); }
-.steps li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-fill); color: #fff; font-family: var(--rounded); font-size: 17px; font-weight: 700; }
-@media (max-width: 900px) { .steps ol { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .steps ol { grid-template-columns: 1fr; } .steps li { flex-direction: row; align-items: center; } .steps li::before { flex-shrink: 0; } }
 
 /* ---- FAQ: inset-grouped list ---- */
 .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: start; }
@@ -262,10 +272,11 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 /* ---- About the developer ---- */
 .built { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; padding: 48px; border-radius: 32px; background: var(--surface); border: 1px solid var(--hairline); }
 .built .who { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
-.built .who .mono { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--stocks-1), var(--realestate-2)); color: #fff; font-family: var(--rounded); font-size: 19px; font-weight: 700; }
+.built .who .mono { flex-shrink: 0; display: block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 0.5px rgba(128,128,128,0.45); }
+.built .who .mono img { display: block; width: 100%; height: 100%; }
 .built .who strong { display: block; font-size: 17px; }
 .built .who span { font-size: 14px; color: var(--text-2); }
-.built p { font-size: 17px; line-height: 1.6; color: var(--text-2); }
+.built p:not(.eyebrow) { font-size: 17px; line-height: 1.6; color: var(--text-2); }
 .built p + p { margin-top: 14px; }
 .built .btn { margin-top: 28px; }
 @media (max-width: 900px) { .built { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; border-radius: 24px; } }
@@ -300,31 +311,84 @@ body .hld-consent .hld-accept, body .hld-consent .hld-accept:hover { background:
 }
 @media print { .js [data-reveal] { opacity: 1; translate: none; } .product-nav { position: static; } }
 
-.features, .plans, .steps ol { margin-top: 36px; }
+.features, .plans { margin-top: 36px; }
 @media (min-width: 901px) { .advisor.flip .advisor-grid { grid-template-columns: 1fr 1.15fr; } }
 
-/* ---- Numbers band ([data-count] figures, final value already in the HTML) ---- */
-.stats-band { padding-top: 64px; }
-.stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.stats li { display: flex; flex-direction: column; gap: 6px; padding: 24px 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--hairline); }
-.stat-num { font-family: var(--rounded); font-variant-numeric: tabular-nums; font-size: clamp(36px, 4.4vw, 52px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent-text); white-space: nowrap; }
-.stat-num [data-count] { display: inline-block; text-align: left; }
-.stat-label { font-size: 15px; line-height: 1.4; color: var(--text-2); }
-@media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 400px) { .stats li { padding: 18px; } }
-
-/* ---- Fact sheet and Free/Pro tables ---- */
+/* ---- Fact sheet ---- */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .table-wrap { overflow-x: auto; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--hairline); margin-top: 8px; }
-.spec, .compare { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
-.spec th, .spec td, .compare th, .compare td { padding: 14px 22px; text-align: left; vertical-align: top; }
-.spec tr + tr th, .spec tr + tr td, .compare tbody tr th, .compare tbody tr td { border-top: 1px solid var(--hairline); }
+.spec { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.spec th, .spec td { padding: 14px 22px; text-align: left; vertical-align: top; }
+.spec tr + tr th, .spec tr + tr td { border-top: 1px solid var(--hairline); }
 .spec th { width: 30%; min-width: 130px; font-weight: 600; color: var(--text); }
 .spec td { color: var(--text-2); }
-.compare thead th { font-family: var(--rounded); font-size: 15px; font-weight: 700; color: var(--text); background: var(--surface-2); }
-.compare tbody th { font-weight: 500; color: var(--text); }
-.compare td, .compare thead th + th { text-align: center; width: 22%; color: var(--text-2); }
-.compare .yes { color: var(--accent-text); font-weight: 700; }
-.compare .no { color: var(--text-2); }
-@media (max-width: 560px) { .spec th, .spec td, .compare th, .compare td { padding: 12px 14px; font-size: 15px; } .spec th { width: 38%; min-width: 0; } }
-#pricing .plans { margin-top: 24px; }
+@media (max-width: 560px) { .spec th, .spec td { padding: 12px 14px; font-size: 15px; } .spec th { width: 38%; min-width: 0; } }
+#pricing .plans { margin-top: 0; }
+
+/* ---- iPhone (T-889 P): shorter page, same content ----
+   Cards become compact rows of a grouped list (icon, title, one sentence), tighter section spacing,
+   smaller hero device. */
+@media (max-width: 980px) { .hero { padding-top: calc(var(--hero-top, 56px) + 40px); } }
+@media (max-width: 900px) { .hero { --hero-top: 52px; } }
+@media (max-width: 600px) {
+    section { padding-top: 56px; }
+    main > section:last-of-type { padding-bottom: 56px; }
+    section h2 { font-size: 30px; margin-bottom: 12px; }
+    .section-lead { margin-bottom: 24px; }
+    .hero { --hero-top: 28px; gap: 28px; padding-bottom: 8px; }
+    .hero .app-icon { width: 60px; height: 60px; border-radius: 14px; margin-bottom: 16px; }
+    .hero .subtitle { margin-bottom: 24px; }
+    .facts { margin-top: 24px; }
+    .cat-strip { margin-top: 20px; }
+    .hero-stage { padding: 8px 0 0; }
+    .hero-stage .device-iphone { --dw: 210px; }
+
+    .differentiators, .features, .privacy-grid { gap: 0; border-radius: var(--radius); overflow: hidden; }
+    .differentiators, .features { background: var(--surface); border: 1px solid var(--hairline); }
+    .features { margin-top: 0; }
+    .differentiator, .feature { padding: 14px 16px; border: 0; border-radius: 0; background: none; }
+    .feature { flex-direction: row; align-items: flex-start; gap: 14px; }
+    .differentiator { display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; row-gap: 0; align-content: start; }
+    .differentiator .icon-chip { grid-row: 1 / span 3; }
+    .differentiator + .differentiator, .feature + .feature { border-top: 1px solid var(--hairline); }
+    .differentiator:hover, .feature:hover { transform: none; box-shadow: none; }
+    .differentiator .icon-chip, .feature .icon-chip { width: 32px; height: 32px; border-radius: 9px; margin: 2px 0 0; box-shadow: none; }
+    .differentiator .icon-chip svg, .feature .icon-chip svg { width: 18px; height: 18px; }
+    .feature > div { min-width: 0; }
+    .differentiator .badge { display: block; font-size: 13px; line-height: 1.3; }
+    .differentiator h3, .feature h3 { font-size: 16px; line-height: 1.3; margin: 0 0 2px; }
+    .differentiator p, .feature p { font-size: 14px; line-height: 1.45; }
+
+    .advisor-grid { gap: 28px; }
+    .advisor-text .lead { margin-bottom: 18px; }
+    .advisor-list li { padding: 12px 16px 12px 52px; font-size: 14px; line-height: 1.5; }
+    .advisor-list li::before { left: 16px; top: 14px; width: 22px; height: 22px; border-radius: 6px; }
+    .advisor-list li + li::after { left: 52px; }
+    .advisor-shots { padding: 20px 16px 40px; }
+    .advisor-shots figure:nth-child(2) { transform: translateY(20px); }
+
+    .privacy-block { padding: 36px 18px 18px; }
+    .privacy-block .lead { margin-bottom: 24px; }
+    .privacy-claim { padding: 14px 16px; border-radius: 0; }
+    .privacy-claim + .privacy-claim { border-top: 1px solid rgba(84, 84, 88, 0.48); }
+    .privacy-claim h3 { font-size: 16px; line-height: 1.3; margin-bottom: 4px; }
+    .privacy-claim h3::before { width: 22px; height: 22px; border-radius: 6px; background-size: 13px, auto; }
+    .privacy-claim p { font-size: 14px; line-height: 1.45; padding-left: 34px; }
+
+    .plans { gap: 12px; }
+    .plan { padding: 22px 20px; }
+    .plan h3 { font-size: 26px; }
+    .plan .price { margin-bottom: 12px; }
+
+    .spec th, .spec td { display: block; width: auto; }
+    .spec th { padding: 12px 14px 0; }
+    .spec td { padding: 2px 14px 12px; }
+    .spec tr + tr td { border-top: 0; }
+
+    .faq-item summary { padding: 14px 0; gap: 16px; }
+    .faq-item summary h3 { font-size: 16px; }
+
+    .built { padding: 24px 20px; gap: 16px; }
+    .built p:not(.eyebrow) { font-size: 16px; }
+    .built .btn { margin-top: 20px; }
+}

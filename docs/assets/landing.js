@@ -2,9 +2,8 @@
    - scroll reveals ([data-reveal] → .is-visible) with IntersectionObserver
    - on an iPhone Duo, the Duo device replaces the iPhone (hero and device row)
    - rotating screenshots in each device (.screen[data-rotate]) with crossfade, dots, pause off-screen
-   - count-up figures ([data-count]); the final value is already in the HTML (no JS / reduced motion)
    - light tilt of the hero iPhone (fine pointers only) and scroll parallax of the iPad/iPhone stage
-   prefers-reduced-motion: no auto-rotation, no count-up, no tilt/parallax; content is never hidden. */
+   prefers-reduced-motion: no auto-rotation, no tilt/parallax; content is never hidden. */
 (function () {
     var root = document.documentElement;
     var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -39,38 +38,14 @@
     var hero = document.querySelector('.hero');
     if (hero) requestAnimationFrame(function () { hero.classList.add('is-in'); });
 
-    // ---- count-up ------------------------------------------------------------
-    function countUp(el) {
-        var target = parseFloat(el.getAttribute('data-count'));
-        if (isNaN(target)) return;
-        var decimals = (el.getAttribute('data-count').split('.')[1] || '').length;
-        var fmt = function (v) { return v.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); };
-        var final = el.textContent;
-        el.style.minWidth = el.getBoundingClientRect().width + 'px';
-        var t0 = null, dur = 1100;
-        function step(t) {
-            if (t0 === null) t0 = t;
-            var p = Math.min(1, (t - t0) / dur);
-            var e = 1 - Math.pow(1 - p, 3);
-            el.textContent = p < 1 ? fmt(target * e) : final;
-            if (p < 1) requestAnimationFrame(step);
-        }
-        el.textContent = fmt(0);
-        requestAnimationFrame(step);
-    }
-
-    // ---- scroll reveals (+ count-up when its block shows) ----------------------
+    // ---- scroll reveals ---------------------------------------------------------
     var items = document.querySelectorAll('[data-reveal]');
-    function show(el) {
-        el.classList.add('is-visible');
-        if (!reduce) el.querySelectorAll('[data-count]').forEach(countUp);
-    }
     if (reduce || !hasIO) {
         items.forEach(function (el) { el.classList.add('is-visible'); });
     } else {
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
-                if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+                if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
             });
         }, { rootMargin: '0px 0px -8% 0px' });
         items.forEach(function (el) { io.observe(el); });
@@ -149,18 +124,70 @@
         plan();
     });
 
-    // ---- section bar: mark the section in view (aria-current) -------------------
-    // The current section is the last one whose top has passed under the sticky bar.
-    // On narrow screens the bar scrolls sideways: keep the current link in view.
+    // ---- section bar ------------------------------------------------------------
+    var navBar = document.querySelector('.product-nav');
     var navList = document.querySelector('.product-nav ul');
     var navLinks = navList ? Array.prototype.slice.call(navList.querySelectorAll('a[href^="#"]')) : [];
     var navTargets = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+
+    // ---- section bar on narrow screens: one row while scrolling down -------------
+    // Under 980 px the links hang in a second row under the bar (landing.css). It hides while the page
+    // scrolls down (.is-compact) and comes back on a scroll up, near the top, or when a link gets focus.
+    // An in-page jump hides it first and keeps it hidden until the scroll settles, so the target lands
+    // just below the one-row bar (.js [id] scroll-margin-top). Runs with reduced motion too (no transition).
+    var compact = false;
+    if (navBar && navList) {
+        var NEAR_TOP = 80, STEP = 12;
+        var lastY = window.scrollY, travel = 0, jumping = false, settle = 0;
+        function setCompact(on) {
+            if (on === compact) return;
+            compact = on;
+            navBar.classList.toggle('is-compact', on);
+        }
+        function endJumpLater() {
+            clearTimeout(settle);
+            settle = setTimeout(function () { jumping = false; lastY = window.scrollY; travel = 0; }, 180);
+        }
+        function onBarScroll() {
+            var y = window.scrollY;
+            if (jumping) { lastY = y; endJumpLater(); return; }
+            var d = y - lastY;
+            lastY = y;
+            if (y <= NEAR_TOP) { travel = 0; setCompact(false); return; }
+            travel = (d > 0) === (travel > 0) ? travel + d : d;
+            if (travel > STEP) setCompact(true);
+            else if (travel < -STEP) setCompact(false);
+        }
+        document.addEventListener('click', function (e) {
+            // a click that opens a new tab or that a handler cancelled does not move this page
+            if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+            var id = a ? a.getAttribute('href').slice(1) : '';
+            var t = id && document.getElementById(id);
+            if (!t) return;
+            // Chrome focuses a tapped/clicked link, and :focus-within would then keep the link row
+            // open for the rest of the scroll; keyboard activation (detail 0) keeps its focus.
+            if (e.detail && navList.contains(a)) a.blur();
+            var top = t.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0);
+            if (top <= NEAR_TOP) return;
+            setCompact(true);
+            jumping = true;
+            endJumpLater(); // in case the page does not move at all
+        });
+        if (window.scrollY > NEAR_TOP) setCompact(true);
+        window.addEventListener('scroll', onBarScroll, { passive: true });
+    }
+
+    // ---- section bar: mark the section in view (aria-current) -------------------
+    // The current section is the last one whose top has passed under the sticky bar.
+    // On narrow screens the bar scrolls sideways: keep the current link in view.
     if (navLinks.length) {
         var spyPending = false, current = null;
         function spy() {
             spyPending = false;
-            var bar = document.querySelector('.product-nav');
-            var line = (bar ? bar.getBoundingClientRect().bottom : 0) + 24;
+            // the line under the bar, and under the link row while it shows
+            var line = Math.max(navBar ? navBar.getBoundingClientRect().bottom : 0,
+                compact ? 0 : navList.getBoundingClientRect().bottom) + 24;
             var found = null;
             navTargets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) found = navLinks[i]; });
             if (found === current) return;
