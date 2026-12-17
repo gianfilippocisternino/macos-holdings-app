@@ -19,6 +19,8 @@ ARTICLES = [
     DOCS / "best-private-net-worth-tracker-for-mac.html",
     DOCS / "it" / "come-monitorare-il-patrimonio-netto-senza-excel.html",
     DOCS / "it" / "migliore-app-patrimonio-netto-privata-per-mac.html",
+    DOCS / "import-net-worth-from-excel.html",
+    DOCS / "it" / "importare-patrimonio-da-excel.html",
 ]
 LLMS = [DOCS / "llms.txt", DOCS / "it" / "llms.txt"]
 
@@ -856,3 +858,119 @@ class NavHighlightTests(unittest.TestCase):
         for rel, word in (('index.html', 'sketch'), (os.path.join('it', 'index.html'), 'schizzo')):
             with open(os.path.join(root, rel), encoding='utf-8') as f:
                 self.assertNotIn(word, f.read(), rel)
+
+
+EXCEL_GUIDES = {
+    "en": DOCS / "import-net-worth-from-excel.html",
+    "it": DOCS / "it" / "importare-patrimonio-da-excel.html",
+}
+CSV_HEADER = "Asset Name,Category,Ticker,Currency,Date,Total Value,Quantity,Unit Price,Notes"
+CATEGORIES = ["Cash", "Stocks", "Bonds", "Funds", "Commodities", "Crypto", "Pension", "RealEstate",
+              "EquityStakes", "PhysicalAssets", "Vehicles", "Receivables", "Debts"]
+GUIDE_PAGES = [DOCS / "index.html", DOCS / "it" / "index.html", DOCS / "support.html", DOCS / "it" / "supporto.html",
+               DOCS / "privacy.html", DOCS / "it" / "privacy.html"] + ARTICLES
+
+
+class ExcelGuideTests(unittest.TestCase):
+    """T-891: the "import from Excel" guide, its prompt and the example CSV."""
+
+    def prompt(self, lang):
+        import html as htmllib
+        t = EXCEL_GUIDES[lang].read_text(encoding="utf-8")
+        m = re.search(r'<pre id="prompt-text"[^>]*>(.*?)</pre>', t, re.S)
+        self.assertIsNotNone(m, lang)
+        return htmllib.unescape(m.group(1))
+
+    def test_prompt_has_exact_header_and_all_categories(self):
+        for lang in EXCEL_GUIDES:
+            text = self.prompt(lang)
+            self.assertIn(CSV_HEADER, text, lang)
+            for c in CATEGORIES:
+                self.assertRegex(text, r"(?m)^\s*%s\b" % c, f"{lang}: {c}")
+
+    def test_prompt_has_the_placeholder_the_text_refers_to(self):
+        self.assertIn("[PASTE YOUR SPREADSHEET HERE]", self.prompt("en"))
+        self.assertIn("[INCOLLA QUI IL TUO FOGLIO]", self.prompt("it"))
+
+    def test_copy_button_targets_the_prompt(self):
+        for lang, path in EXCEL_GUIDES.items():
+            t = path.read_text(encoding="utf-8")
+            m = re.search(r'<button[^>]*data-copy="([^"]+)"', t)
+            self.assertIsNotNone(m, lang)
+            self.assertIn('id="%s"' % m.group(1), t, lang)
+            self.assertIn("data-copied=", t, lang)
+            self.assertIn("data-failed=", t, lang)
+        js = (DOCS / "assets" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("button[data-copy]", js)
+        css = (DOCS / "assets" / "article.css").read_text(encoding="utf-8")
+        for sel in (".prompt-box", ".prompt-bar", ".copy-btn", ".privacy-note"):
+            self.assertIn(sel, css)
+
+    def test_example_csv_exists_with_the_right_header(self):
+        csv = DOCS / "assets" / "holdings-import-example.csv"
+        lines = csv.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(lines[0], CSV_HEADER)
+        self.assertEqual(len(lines) - 1, 16)
+        for lang, path in EXCEL_GUIDES.items():
+            self.assertIn("holdings-import-example.csv", path.read_text(encoding="utf-8"), lang)
+
+    def test_example_csv_matches_the_app_test_fixture(self):
+        # The app's CSVExcelGuideTests import this exact text without warnings; skipped when the app checkout is absent.
+        swift = DOCS.parent.parent / "macos-holdings-t891" / "Holdings" / "HoldingsTests" / "CSVExcelGuideTests.swift"
+        if not swift.exists():
+            self.skipTest("app checkout not next to the site checkout")
+        m = re.search(r'exampleCSV = """\n(.*?)\n\s*"""', swift.read_text(encoding="utf-8"), re.S)
+        self.assertIsNotNone(m)
+        fixture = "\n".join(l.strip() for l in m.group(1).splitlines())
+        self.assertEqual((DOCS / "assets" / "holdings-import-example.csv").read_text(encoding="utf-8").strip(), fixture)
+
+    def test_guides_are_in_sitemap_with_reciprocal_hreflang(self):
+        s = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        en, it = BASE + "import-net-worth-from-excel.html", BASE + "it/importare-patrimonio-da-excel.html"
+        for loc in (en, it):
+            m = re.search(r"<url>\s*<loc>%s</loc>(.*?)</url>" % re.escape(loc), s, re.S)
+            self.assertIsNotNone(m, loc)
+            self.assertIn('hreflang="en" href="%s"' % en, m.group(1))
+            self.assertIn('hreflang="it" href="%s"' % it, m.group(1))
+            self.assertIn('hreflang="x-default" href="%s"' % en, m.group(1))
+
+    def test_guides_declare_matching_alternates_and_canonical(self):
+        for lang, path in EXCEL_GUIDES.items():
+            p = parse(path)
+            url = BASE + ("" if lang == "en" else "it/") + path.name
+            self.assertEqual(p.canonical, url)
+            self.assertEqual(p.alternates.get(lang), url)
+            self.assertEqual(set(p.alternates), {"en", "it", "x-default"})
+            self.assertEqual(p.h1, 1)
+            types = {n.get("@type") for n in ld_nodes(p)}
+            self.assertTrue({"HowTo", "Article"} <= types, (lang, types))
+
+    def test_every_page_footer_or_guides_list_links_the_guide(self):
+        for path in GUIDE_PAGES:
+            t = path.read_text(encoding="utf-8")
+            target = "importare-patrimonio-da-excel.html" if "/it/" in str(path) else "import-net-worth-from-excel.html"
+            if path.name in ("index.html",):
+                self.assertIn('href="%s"' % target, t, str(path))
+                continue
+            if path in EXCEL_GUIDES.values():
+                continue
+            footer = t[t.rindex("<footer>"):]
+            self.assertIn('href="%s"' % target, footer, str(path))
+
+    def test_support_faq_and_llms_link_the_guide(self):
+        for path, target in ((DOCS / "support.html", "import-net-worth-from-excel.html"),
+                             (DOCS / "it" / "supporto.html", "importare-patrimonio-da-excel.html")):
+            t = path.read_text(encoding="utf-8")
+            self.assertEqual(t.count('href="%s"' % target), 2, path.name)  # FAQ answer + footer
+            p = parse(path)
+            ld = [n for n in ld_nodes(p) if n.get("@type") == "FAQPage"]
+            question = "Can I import a spreadsheet" if path.name == "support.html" else "Posso importare un foglio"
+            self.assertTrue(any(question in json.dumps(n) for n in ld), path.name)
+        self.assertIn(BASE + "import-net-worth-from-excel.html", (DOCS / "llms.txt").read_text(encoding="utf-8"))
+        self.assertIn(BASE + "it/importare-patrimonio-da-excel.html", (DOCS / "it" / "llms.txt").read_text(encoding="utf-8"))
+
+    def test_guides_do_not_claim_warnings_come_first(self):
+        # In the app's import preview the warnings sit under the summary (ImportPreviewSheet).
+        for lang, path in EXCEL_GUIDES.items():
+            t = visible_text(path)
+            self.assertNotRegex(t, r"(?i)warnings come first|avvisi vengono per primi")

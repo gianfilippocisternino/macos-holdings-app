@@ -81,4 +81,20 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
   </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html"/>
+  </url>
 </urlset>

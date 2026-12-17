@@ -1,0 +1,17 @@
+Asset Name,Category,Ticker,Currency,Date,Total Value,Quantity,Unit Price,Notes
+Checking account,Cash,,EUR,2026-09-30,8200.00,,,
+Checking account,Cash,,EUR,2026-10-31,8650.00,,,
+Checking account,Cash,,EUR,2026-11-30,9100.00,,,
+Apple,Stocks,AAPL,USD,2026-09-30,2100.00,10,210.00,
+Apple,Stocks,AAPL,USD,2026-10-31,2250.00,10,225.00,
+Apple,Stocks,AAPL,USD,2026-11-30,2400.00,10,240.00,
+World ETF,Funds,VWCE.DE,EUR,2026-10-31,12400.00,100,124.00,
+World ETF,Funds,VWCE.DE,EUR,2026-11-30,12900.00,100,129.00,
+Bitcoin,Crypto,BTC-USD,USD,2026-11-30,4500.00,0.05,90000.00,
+Government bond 2030,Bonds,,EUR,2026-11-30,10000.00,,,
+Apartment,RealEstate,,EUR,2026-11-30,250000.00,,,
+Mortgage,Debts,,EUR,2026-09-30,-140000.00,,,
+Mortgage,Debts,,EUR,2026-10-31,-139200.00,,,
+Mortgage,Debts,,EUR,2026-11-30,-138400.00,,,
+Car,Vehicles,,EUR,2026-11-30,9000.00,,,Bought in 2022
+Pension fund,Pension,,EUR,2026-11-30,21000.00,,,

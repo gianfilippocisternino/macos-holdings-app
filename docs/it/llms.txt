@@ -66,6 +66,7 @@ Statistiche d'uso anonime tramite Firebase (schermate aperte, asset aggiunti o r
 - Analisi IA: https://gianfilippocisternino.github.io/macos-holdings-app/it/#ai-analysis
 - Guida — Monitorare il patrimonio netto senza Excel: https://gianfilippocisternino.github.io/macos-holdings-app/it/come-monitorare-il-patrimonio-netto-senza-excel.html
 - Guida — Migliore app privata per il patrimonio netto su Mac: https://gianfilippocisternino.github.io/macos-holdings-app/it/migliore-app-patrimonio-netto-privata-per-mac.html
+- Guida — Importare il patrimonio da Excel: https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html
 - Supporto: https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html
 - Informativa privacy: https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html
 - App Store: https://apps.apple.com/it/app/holdings-net-worth-tracker/id6771145916

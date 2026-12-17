@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Come importare il patrimonio da Excel in Holdings (passo passo)</title>
+    <link rel="icon" href="../favicon.ico?v=20261216" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png?v=20261216">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16.png?v=20261216">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/favicon-180.png?v=20261216">
+    <link rel="manifest" href="../site.webmanifest?v=20261216">
+    <meta name="description" content="Guida passo passo per importare in Holdings un foglio di patrimonio (Excel, Numbers, Fogli Google) con un prompt per l&#x27;AI già pronto, le colonne esatte del CSV e un file d&#x27;esempio.">
+    <link rel="canonical" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html">
+    <link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html">
+    <link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html">
+    <link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html">
+    <meta property="og:title" content="Come importare il patrimonio da Excel in Holdings">
+    <meta property="og:description" content="Converti il tuo foglio nel formato CSV di Holdings con un prompt per l&#x27;AI, controllalo e importalo su iPhone, iPad o Mac.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html">
+    <meta property="og:image" content="https://gianfilippocisternino.github.io/macos-holdings-app/assets/social/og-card-3.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Come importare il patrimonio da Excel in Holdings",
+      "description": "Guida passo passo per importare in Holdings un foglio di patrimonio (Excel, Numbers, Fogli Google) con un prompt per l'AI già pronto, le colonne esatte del CSV e un file d'esempio.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#author",
+        "name": "Gianfilippo Cisternino",
+        "url": "https://gianfilippocisternino.github.io/macos-holdings-app/#about"
+      },
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "mainEntityOfPage": "https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html",
+      "image": "https://gianfilippocisternino.github.io/macos-holdings-app/assets/social/og-card-3.png",
+      "inLanguage": "it"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Come importare un foglio di patrimonio in Holdings",
+      "inLanguage": "it",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Holdings Pro"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "Excel, Numbers o Fogli Google"
+        }
+      ],
+      "supply": [
+        {
+          "@type": "HowToSupply",
+          "name": "holdings-import-example.csv"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Cosa serve",
+          "text": "Holdings Pro (l'importazione CSV è una funzione Pro) e il tuo foglio in Excel, Numbers o Fogli Google. Un chatbot AI aiuta con la conversione, ma è facoltativo: il formato è abbastanza semplice da scriverlo a mano.",
+          "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Scarica il CSV d'esempio",
+          "text": "Salva il file d'esempio e aprilo accanto al tuo foglio. Mostra le colonne esatte.",
+          "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Prepara il foglio",
+          "text": "Decidi cos'è una riga: un asset in un mese. Togli totali, grafici e note che non sono asset.",
+          "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Convertilo con un'AI",
+          "text": "Copia il prompt, incolla il tuo foglio dopo il prompt e invia tutto a un chatbot. Salva la risposta come file .csv.",
+          "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html#step-4"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Controlla il risultato",
+          "text": "Confronta le colonne con la tabella. Correggi gli errori più comuni prima di importare.",
+          "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html#step-5"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importa in Holdings",
+          "text": "Impostazioni, Dati, Importa / Esporta dati, Importa CSV. Scegli il file.",
+          "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html#step-6"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Controlla l'anteprima e salva",
+          "text": "Leggi l'anteprima, correggi le righe con avvisi, poi tocca Salva.",
+          "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html#step-7"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Holdings",
+          "item": "https://gianfilippocisternino.github.io/macos-holdings-app/it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Importare il patrimonio da Excel",
+          "item": "https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html"
+        }
+      ]
+    }
+    </script>
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; color: #1d1d1f; background: #fff; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+        .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 32px; }
+        .crumbs { font-size: 14px; color: #6e6e73; margin-bottom: 24px; }
+        .crumbs a { color: #0071e3; text-decoration: none; }
+        h1 { font-size: 38px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.15; }
+        .lead { font-size: 20px; color: #6e6e73; margin-bottom: 32px; }
+        h2 { font-size: 26px; font-weight: 700; margin: 40px 0 14px; letter-spacing: -0.3px; }
+        h3 { font-size: 19px; font-weight: 600; margin: 28px 0 8px; }
+        p { margin-bottom: 16px; font-size: 17px; }
+        ul, ol { margin: 0 0 16px 24px; }
+        li { margin-bottom: 8px; font-size: 17px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+        th { font-weight: 600; }
+        .callout { background: #f5f5f7; border-radius: 16px; padding: 24px 28px; margin: 32px 0; }
+        .callout h3 { margin-top: 0; }
+        .cta { display: inline-block; background: #0071e3; color: #fff; padding: 12px 28px; border-radius: 980px; text-decoration: none; font-size: 16px; font-weight: 500; margin-top: 8px; }
+        footer { text-align: center; padding: 48px 24px; color: #6e6e73; font-size: 14px; border-top: 1px solid #e0e0e0; margin-top: 48px; }
+        footer a { color: #0071e3; text-decoration: none; }
+    
+    
+        /* T-887 dark theme (generated) */
+        @media (prefers-color-scheme: dark) {
+    body { color: #f5f5f7; background: #000; }
+    .crumbs { color: #a1a1a6; }
+    .crumbs a { color: #2997ff; }
+    .lead { color: #a1a1a6; }
+    th, td { border-bottom: 1px solid #38383a; }
+    .callout { background: #1c1c1e; }
+    footer { color: #a1a1a6; border-top: 1px solid #38383a; }
+    footer a { color: #2997ff; }
+    a[style*="0071e3"] { color: #2997ff !important; }
+    [style*="6e6e73"] { color: #a1a1a6 !important; }
+    .advisor-shots img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.6)); }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/site.css?v=20261217c">
+    <link rel="stylesheet" href="../assets/article.css?v=20261217c">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-inner">
+            <a class="site-brand" href="./"><span class="mono"><img src="../assets/dev/developer-1x.webp" srcset="../assets/dev/developer-2x.webp 2x, ../assets/dev/developer-3x.webp 3x" alt="" width="28" height="28"></span><span class="name">Gianfilippo Cisternino</span></a>
+            <nav class="site-nav" aria-label="Sviluppatore">
+                <ul class="site-links">
+                    <li><a class="apps-toggle" href="./">App<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></a><div class="apps-panel" id="apps-panel" hidden></div></li>
+                    <li><a href="./#about">Chi sono</a></li>
+                    <li><a href="supporto.html">Supporto</a></li>
+                </ul>
+            </nav>
+            <a class="site-lang" href="../import-net-worth-from-excel.html" hreflang="en" lang="en">English</a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14"/></svg></button>
+        </div>
+    </header>
+    <article class="wrap">
+        <nav class="crumbs"><a href="./">Holdings</a> › Importare da Excel</nav>
+        <h1>Come importare il patrimonio da Excel in Holdings</h1>
+        <p class="lead">Se il tuo patrimonio è in un foglio di calcolo, non devi riscriverlo. Holdings importa un file CSV. Questa guida mostra come trasformare il foglio in quel file, con un prompt per l'AI da copiare, e come importarlo su iPhone, iPad e Mac.</p>
+
+        <h2 id="step-1">1. Cosa serve</h2>
+        <ul>
+            <li><strong>Holdings Pro.</strong> Importazione ed esportazione CSV fanno parte di Holdings Pro, un acquisto una tantum. Senza Pro, la riga Importa / Esporta dati nelle Impostazioni apre la schermata Pro.</li>
+            <li><strong>Il tuo foglio</strong> in Excel, Numbers o Fogli Google. Va bene qualsiasi app che esporti un CSV.</li>
+            <li><strong>Facoltativo: un chatbot AI</strong> per convertire il foglio. Puoi anche scrivere il CSV a mano, con l'esempio e la tabella qui sotto.</li>
+        </ul>
+
+        <h2 id="step-2">2. Scarica il CSV d'esempio</h2>
+        <p>Salva <a href="../assets/holdings-import-example.csv" download>holdings-import-example.csv</a> e aprilo nella tua app per fogli di calcolo. Ha 16 righe: un conto corrente, azioni, un fondo, cripto, un'obbligazione, un appartamento, un mutuo, un'auto e una previdenza, su alcuni mesi. Holdings lo importa senza avvisi.</p>
+        <p>Il file ha intestazioni in inglese: l'app le legge così. L'app ha anche un suo modello. Nella schermata di importazione, <em>Scarica modello CSV</em> salva un file con le stesse colonne e una riga di note per ogni tipo di asset.</p>
+
+        <h2 id="step-3">3. Prepara il foglio</h2>
+        <p>Holdings legge una riga per ogni asset e ogni mese. Una riga dice: questo asset valeva tanto in questa data.</p>
+        <ul>
+            <li>Se il tuo foglio ha una colonna per mese, va bene. L'AI trasforma ogni cella in una riga.</li>
+            <li>Se il foglio ha solo i valori di oggi, ottieni una riga per asset e un solo mese. Lo storico si può aggiungere dopo.</li>
+            <li>Elimina le righe di totale, i grafici e tutto ciò che non è un asset o un debito. Altrimenti l'AI li importa come asset.</li>
+            <li>Tieni lo stesso nome per ogni asset in tutti i mesi. Holdings unisce le righe per nome, senza distinguere maiuscole e minuscole.</li>
+        </ul>
+
+        <h2 id="step-4">4. Convertilo con un'AI</h2>
+        <p>Copia il prompt, sostituisci la riga <code>[INCOLLA QUI IL TUO FOGLIO]</code> con il tuo foglio e invia tutto a un chatbot. Per incollare un foglio, seleziona le celle in Excel o Numbers, copiale e incollale. Chiedi la risposta come CSV, poi salvala in un editor di testo come file con estensione <code>.csv</code>, codificato in UTF-8.</p>
+        <div class="callout privacy-note">
+            <h3>Privacy: leggi prima</h3>
+            <p>Quando incolli il foglio in un chatbot, lo invii all'azienda che gestisce quel chatbot. Può contenere saldi, nomi dei conti e nomi delle tue banche. Prima di incollare:</p>
+            <ul>
+                <li>Sostituisci nomi di banche, numeri di conto e nomi di persone con nomi neutri, come «Conto corrente 1».</li>
+                <li>Oppure salta l'AI e scrivi il CSV a mano, seguendo la tabella delle colonne al punto 5.</li>
+            </ul>
+            <p>Holdings non vede ciò che invii a un chatbot. Legge solo il CSV che importi.</p>
+        </div>
+        <div class="prompt-box">
+            <div class="prompt-bar"><span>Prompt per l'AI</span><button class="copy-btn" type="button" data-copy="prompt-text" data-copied="Copiato" data-failed="Seleziona il testo e copialo">Copia</button></div>
+            <pre id="prompt-text" tabindex="0">Voglio portare il mio patrimonio da un foglio di calcolo nell'app Holdings. Converti il foglio che incollo in fondo a questo messaggio in un file CSV nel formato esatto che Holdings importa.
+
+Rispondi solo con il CSV, in un unico blocco di codice. Nessun commento prima o dopo.
+
+FORMATO
+- Prima riga, esattamente: Asset Name,Category,Ticker,Currency,Date,Total Value,Quantity,Unit Price,Notes
+- Le intestazioni restano in inglese, come sopra. Scrivi in inglese anche i nomi delle categorie.
+- Separatore: virgola. Separatore decimale: punto. Nessun separatore delle migliaia e nessun simbolo di valuta. Metti una cella tra virgolette doppie solo se contiene una virgola.
+- Una riga per ogni asset e per ogni mese. Se il mio foglio ha una colonna per mese, scrivi una riga per ogni asset e ogni mese.
+- Lascia vuota la cella quando non c'è un valore. Non scrivere mai 0, n/d, - o null per un valore mancante.
+- Salta le righe di totale e di subtotale, e tutto ciò che non è un asset o un debito.
+- Se l'importo di un mese manca o non è leggibile, lascia fuori quella riga. Non indovinare gli importi.
+
+COLONNE
+- Asset Name (obbligatoria): un nome breve. Scrivilo sempre allo stesso modo su tutte le righe dello stesso asset.
+- Category (obbligatoria): esattamente una di queste parole:
+  Cash (conti correnti, depositi, contanti)
+  Stocks (azioni singole)
+  Bonds (obbligazioni, titoli di Stato)
+  Funds (ETF, fondi comuni, fondi d'investimento)
+  Commodities (oro e altre materie prime detenute come attività finanziarie)
+  Crypto (criptovalute)
+  Pension (fondi pensione, TFR)
+  RealEstate (case, appartamenti, terreni, altri immobili)
+  EquityStakes (quote di società non quotate)
+  PhysicalAssets (arte, oggetti da collezione, gioielli, altri beni di valore)
+  Vehicles (auto, moto, barche)
+  Receivables (denaro che altri mi devono)
+  Debts (mutui, prestiti, saldi di carte di credito)
+- Ticker: solo per Stocks, Bonds, Funds, Commodities e Crypto che si negoziano su un mercato, nel formato di Yahoo Finance (AAPL, ENI.MI, VWCE.DE, BTC-USD). Se non ti ho dato il ticker e non sei sicuro, lascialo vuoto. Non inventarlo.
+- Currency: il codice ISO di 3 lettere degli importi di quella riga (EUR, USD, GBP, CHF). Se il mio foglio non lo dice, usa [LA MIA VALUTA PRINCIPALE].
+- Date (obbligatoria): AAAA-MM-GG, l'ultimo giorno del mese a cui si riferisce il valore (per esempio 2026-11-30). Se il mio foglio non ha date, usa [ULTIMO GIORNO DEL MESE, es. 2026-11-30] su ogni riga.
+- Total Value (obbligatoria, mai vuota): il valore dell'intera posizione a quella data, nella valuta della riga, con il punto come separatore decimale. Se ti do una quantità e un prezzo unitario, è quantità x prezzo unitario.
+- Quantity e Unit Price: solo se il mio foglio ha il numero di unità e il prezzo per unità. Altrimenti lascia vuote entrambe. Unit Price è nella valuta della riga.
+- Notes: vuota, a meno che il mio foglio abbia una nota breve per quella riga.
+
+DEBITI
+- Usa la categoria Debts e scrivi Total Value come numero negativo (-138400.00).
+
+IL FOGLIO
+[INCOLLA QUI IL TUO FOGLIO]
+</pre>
+        </div>
+        <p>Prima di inviarlo, sostituisci le due parti tra parentesi quadre: la tua valuta principale e la data da usare se il foglio non ne ha. Le altre regole sono uguali per tutti.</p>
+
+        <h2 id="step-5">5. Controlla il risultato</h2>
+        <p>Apri il CSV che ti ha dato l'AI nella tua app per fogli di calcolo o in un editor di testo. Queste sono le colonne che Holdings legge.</p>
+        <table>
+            <tr><th>Colonna</th><th>Obbligatoria</th><th>Cosa scrivere</th></tr>
+            <tr><td>Asset Name</td><td>Sì</td><td>Il nome dell'asset. Una riga con il nome vuoto viene ignorata.</td></tr>
+            <tr><td>Category</td><td>Consigliata</td><td>Una tra: Cash, Stocks, Bonds, Funds, Commodities, Crypto, Pension, RealEstate, EquityStakes, PhysicalAssets, Vehicles, Receivables, Debts. Maiuscole e minuscole non contano.</td></tr>
+            <tr><td>Ticker</td><td>No</td><td>Ticker di Yahoo Finance, per Stocks, Bonds, Funds, Commodities e Crypto (AAPL, ENI.MI, BTC-USD). Sulle altre categorie Holdings lo ignora, con un avviso.</td></tr>
+            <tr><td>Currency</td><td>No</td><td>Codice di 3 lettere (EUR, USD, GBP). Se è vuota vale EUR.</td></tr>
+            <tr><td>Date</td><td>Sì</td><td><code>AAAA-MM-GG</code>. Qualsiasi giorno del mese vale per quel mese.</td></tr>
+            <tr><td>Total Value</td><td>Sì</td><td>Il valore della posizione in quella data. Compilala sempre, anche se indichi quantità e prezzo: Holdings non la calcola.</td></tr>
+            <tr><td>Quantity, Unit Price</td><td>No</td><td>Unità possedute e prezzo per unità, per le posizioni con ticker. Altrimenti lasciale vuote entrambe.</td></tr>
+            <tr><td>Notes</td><td>No</td><td>Una nota breve, salvata con la registrazione di quel mese.</td></tr>
+        </table>
+        <p>Regole da conoscere:</p>
+        <ul>
+            <li><strong>Debiti.</strong> Holdings salva un debito come numero negativo, sia che il file lo mostri positivo o negativo.</li>
+            <li><strong>I dati esistenti non vengono mai sovrascritti.</strong> Se un asset ha già una registrazione per un mese, quella riga viene saltata. Importare due volte lo stesso file la seconda volta non aggiunge nulla.</li>
+            <li><strong>Senza la colonna Category,</strong> ogni nuovo asset diventa Cash, a meno che il ticker lo identifichi. Holdings ti avvisa nell'anteprima, perché un debito elencato così verrebbe contato come denaro che possiedi.</li>
+            <li><strong>Importi.</strong> Holdings ti chiede come sono scritti i decimali. Il prompt chiede il punto, quindi scegli <em>Punto: 1,234.56</em>.</li>
+        </ul>
+        <p>Errori comuni:</p>
+        <table>
+            <tr><th>Cosa vedi nell'anteprima</th><th>Cosa correggere</th></tr>
+            <tr><td>Riga N: «Total Value» mancante o non valido, riga saltata</td><td>La cella è vuota o contiene testo. Scrivi solo il numero.</td></tr>
+            <tr><td>Riga N: «Date» non valida (atteso AAAA-MM-GG), riga saltata</td><td>Scrivi la data come 2026-11-30.</td></tr>
+            <tr><td>Riga N: «Quantity» o «Unit Price» non validi, riga saltata</td><td>Una cella compilata non è un numero. Correggila o svuotala.</td></tr>
+            <tr><td>Riga N: duplicato (asset, mese) già presente prima nel file</td><td>Due righe per lo stesso asset e mese. Tienine una.</td></tr>
+            <tr><td>Categoria sconosciuta 'X' per 'Y': verrà impostata su Liquidità</td><td>Usa una delle 13 parole di categoria sopra.</td></tr>
+            <tr><td>Colonna «Category» non trovata</td><td>Aggiungi la colonna, o rinomina quella che contiene le categorie.</td></tr>
+            <tr><td>Ticker 'X' ignorato per 'Y'</td><td>La categoria non ha un prezzo di mercato. Usa la categoria giusta o svuota il ticker.</td></tr>
+            <tr><td>Colonne obbligatorie mancanti: …</td><td>La riga delle intestazioni è sbagliata. Copiala dall'esempio.</td></tr>
+        </table>
+
+        <h2 id="step-6">6. Importa in Holdings</h2>
+        <ol>
+            <li><strong>iPhone e iPad:</strong> apri la scheda Dashboard, tocca l'icona a forma di ingranaggio per aprire le Impostazioni, poi tocca <em>Importa / Esporta dati</em> nella sezione Dati.<br><strong>Mac:</strong> scegli <em>Impostazioni</em> nella barra laterale, poi <em>Importa / Esporta dati</em> nella sezione Dati.</li>
+            <li>Tocca <em>Importa CSV</em> e scegli il file.</li>
+            <li>Holdings chiede <em>Come sono scritti gli importi nel file?</em>. Se hai usato il prompt, scegli <em>Punto: 1,234.56</em>.</li>
+            <li>Si apre l'<em>Anteprima importazione</em>. Non è ancora stato salvato nulla.</li>
+        </ol>
+        <p>La stessa schermata ha anche una breve sezione <em>Come funziona l'importazione</em> e un link a questa guida.</p>
+
+        <h2 id="step-7">7. Controlla l'anteprima e correggi ciò che non va</h2>
+        <p>L'anteprima elenca i nuovi asset, gli asset esistenti, le registrazioni mensili da creare e quelle saltate perché il mese c'è già. Gli avvisi sono sotto il riepilogo, sopra gli asset. Le righe con un problema restano fuori dall'importazione: leggile, poi decidi.</p>
+        <ul>
+            <li><strong>Tutto a posto:</strong> tocca <em>Salva</em>. Holdings mostra quante registrazioni e quanti asset ha creato e quanti duplicati ha saltato.</li>
+            <li><strong>Avvisi che vuoi correggere:</strong> annulla, correggi il CSV e importa di nuovo. Non è stato salvato nulla, quindi non c'è nulla da annullare.</li>
+            <li><strong>Un valore che noti dopo aver salvato:</strong> una nuova importazione non lo sostituisce, perché i mesi esistenti non vengono mai sovrascritti. Modifica il valore nell'app.</li>
+        </ul>
+        <p>Dopo l'importazione, apri la Dashboard e la scheda Storico per confrontare i totali con il tuo foglio. Un mutuo si può collegare all'immobile che finanzia dall'editor degli immobili.</p>
+
+        <div class="callout">
+            <h3>Holdings Pro</h3>
+            <p>Importazione ed esportazione CSV, obiettivi come il FIRE, valutazioni automatiche degli immobili e report PDF fanno parte di Holdings Pro, un acquisto una tantum.</p>
+            <a class="cta" href="./">Scopri Holdings →</a>
+            <p style="margin:14px 0 0;font-size:14px;"><a href="https://apps.apple.com/it/app/holdings-net-worth-tracker/id6771145916" style="color:#0071e3;text-decoration:none;">Disponibile su iPhone, iPad e Mac nell'App Store →</a></p>
+        </div>
+
+        <h2>Domande frequenti</h2>
+        <h3>Mi serve un'AI per importare il foglio?</h3>
+        <p>No. L'AI riscrive solo il foglio nel formato CSV. Puoi costruire il file a mano con l'esempio e la tabella delle colonne.</p>
+        <h3>Il mio foglio viene inviato a Holdings?</h3>
+        <p>No. Holdings legge il file CSV sul tuo dispositivo. Se usi un chatbot per convertire il foglio, ciò che incolli va all'azienda di quel chatbot, quindi togli prima i nomi che non vuoi condividere.</p>
+        <h3>Posso importare lo storico, mese per mese?</h3>
+        <p>Sì. Aggiungi una riga per ogni asset e ogni mese. Holdings tiene una registrazione per ogni asset e mese.</p>
+        <h3>Cosa succede se importo due volte lo stesso file?</h3>
+        <p>La seconda importazione non aggiunge nulla. I mesi che esistono già vengono saltati e Holdings li conta come duplicati.</p>
+    </article>
+
+    <footer>
+        <p><a href="./">Home</a> &middot; <a href="supporto.html">Supporto</a> &middot; <a href="privacy.html">Informativa privacy</a> &middot; <a href="../import-net-worth-from-excel.html" hreflang="en">English</a></p>
+        <p style="margin-top: 8px;">&copy; 2026 Gianfilippo Cisternino</p>
+    </footer>
+    <script src="../assets/site.js?v=20261217c"></script>
+    <script src="../assets/analytics.js" defer></script>
+</body>
+</html>

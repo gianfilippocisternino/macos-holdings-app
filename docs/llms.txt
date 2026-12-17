@@ -66,6 +66,7 @@ Anonymous usage analytics through Firebase (screens opened, assets added or remo
 - AI analysis: https://gianfilippocisternino.github.io/macos-holdings-app/#ai-analysis
 - Guide — Track net worth without a spreadsheet: https://gianfilippocisternino.github.io/macos-holdings-app/how-to-track-net-worth-without-a-spreadsheet.html
 - Guide — Best private net worth tracker for Mac: https://gianfilippocisternino.github.io/macos-holdings-app/best-private-net-worth-tracker-for-mac.html
+- Guide — Import your net worth from Excel: https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html
 - Support: https://gianfilippocisternino.github.io/macos-holdings-app/support.html
 - Privacy Policy: https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html
 - App Store: https://apps.apple.com/us/app/holdings-net-worth-tracker/id6771145916

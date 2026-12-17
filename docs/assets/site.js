@@ -62,4 +62,34 @@ var APPS = [
             menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
     }
+    // ---- copy buttons: button[data-copy="<id>"] copies that element's text (T-891) ----
+    Array.prototype.forEach.call(document.querySelectorAll('button[data-copy]'), function (btn) {
+        var label = btn.textContent;
+        var timer;
+        function flash(text) {
+            btn.textContent = text;
+            clearTimeout(timer);
+            timer = setTimeout(function () { btn.textContent = label; }, 2000);
+        }
+        function fallback(target) {
+            var range = document.createRange();
+            range.selectNodeContents(target);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            if (ok) sel.removeAllRanges();
+            return ok;
+        }
+        btn.addEventListener('click', function () {
+            var target = document.getElementById(btn.getAttribute('data-copy'));
+            if (!target) return;
+            var text = target.textContent;
+            function failed() { if (!fallback(target)) flash(btn.getAttribute('data-failed')); else flash(btn.getAttribute('data-copied')); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () { flash(btn.getAttribute('data-copied')); }, failed);
+            } else { failed(); }
+        });
+    });
 })();
