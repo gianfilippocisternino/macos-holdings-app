@@ -822,6 +822,38 @@ class AboutBlockTests(unittest.TestCase):
             self.assertRegex(path.read_text(encoding="utf-8"), r'<div class="built">\s*<div>\s*<p class="eyebrow">')
 
 
+class TableViewProTests(unittest.TestCase):
+    """T-903: the Pro table view is listed wherever Pro features are listed."""
+
+    def _text(self, path):
+        return path.read_text(encoding="utf-8")
+
+    def test_home_pages_list_table_view_in_pro_surfaces(self):
+        for lang, page in PAGES.items():
+            text = self._text(page)
+            needle = "Table view (Pro)" if lang == "en" else "Vista tabella (Pro)"
+            self.assertIn(needle, text, page)  # featureList
+            self.assertRegex(text, r"<li>(Table view|Vista tabella)[^<]*</li>")  # plans list
+            # "Is Holdings free?" answer: visible copy and FAQPage JSON-LD must both carry it
+            faq = "a table view of your history" if lang == "en" else "vista tabella dello storico"
+            self.assertGreaterEqual(text.count(faq), 2, page)
+            # Pro offer description and the feature card heading
+            offer = "a table view of your monthly history" if lang == "en" else "vista tabella del tuo storico mensile"
+            self.assertIn(offer, text, page)
+            self.assertRegex(text, r"<h3>(Breakdowns, table view|Ripartizioni, vista tabella)[^<]*\(Pro\)</h3>")
+
+    def test_llms_and_support_mention_table_view(self):
+        for path, needle in (
+            (DOCS / "llms.txt", "Table view (Pro)"),
+            (DOCS / "it" / "llms.txt", "Vista tabella (Pro)"),
+            (DOCS / "support.html", "table view"),
+            (DOCS / "it" / "supporto.html", "vista tabella"),
+            (DOCS / "how-to-track-net-worth-without-a-spreadsheet.html", "table view"),
+            (DOCS / "it" / "come-monitorare-il-patrimonio-netto-senza-excel.html", "vista tabella"),
+        ):
+            self.assertIn(needle, self._text(path), path)
+
+
 if __name__ == "__main__":
     unittest.main()
 

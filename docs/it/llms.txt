@@ -25,6 +25,7 @@ Holdings è un'app per il patrimonio netto e il portafoglio sui dispositivi Appl
 
 - **Storico mensile**: un valore per asset al mese; grafico del patrimonio con variazione, massimo e media mensile, mesi migliori e peggiori, rendimento degli investimenti e riepilogo di ogni anno.
 - **Obiettivi (Holdings Pro, novità di Holdings 1.5)**: scegli un obiettivo da una galleria già compilata con i tuoi numeri. Indipendenza finanziaria (FIRE): traguardo dalle spese mensili e dal tasso di prelievo, anni di spese coperti, prelievo mensile sostenibile, data stimata al ritmo attuale. Allocazione obiettivo tra categorie, con come dividere un nuovo versamento senza vendere. Prossimo traguardo di patrimonio, +10% in un anno, fondo di emergenza di 3, 6 o 12 mesi, estinzione dei debiti, crescita degli investimenti o un obiettivo personalizzato. Le stime sono aritmetica sui tuoi dati, non una previsione né consulenza finanziaria.
+- **Vista tabella (Pro)**: una tabella in sola lettura, in stile foglio di calcolo, che si apre dalla Dashboard. Una riga per asset, raggruppati per categoria con subtotale; una colonna per mese su tutta la storia; una riga del patrimonio netto con la variazione mensile in %; valori con il simbolo della valuta. Su iPhone, iPad e Mac.
 - **Ripartizioni e report (Pro)**: patrimonio per paese, società e settori dietro i tuoi fondi, report PDF dell'intero portafoglio, importazione ed esportazione CSV.
 - **Analisi IA del portafoglio (facoltativa, da Holdings 1.4)**: tocchi "Analizza i tuoi dati" e ricevi un report scritto per fascia d'età, orizzonte, tolleranza al rischio e obiettivo indicati in un breve profilo: punteggio di rischio su 100 (da basso 0–25 a molto alto 76–100) con i fattori che lo determinano, allocazione per classe di asset e valuta, avvisi sulle concentrazioni, trend dallo storico mensile, punti di forza e domande da porsi.
 - **Sicurezza**: blocco facoltativo con Face ID / Touch ID.
@@ -45,7 +46,7 @@ Statistiche d'uso anonime tramite Firebase (schermate aperte, asset aggiunti o r
 ## Prezzi
 
 - **Gratis**: asset illimitati in ogni categoria, prezzi aggiornati, cambi, storico mensile e sincronizzazione iCloud.
-- **Holdings Pro**: acquisto una tantum da 19,99 €, con condivisione in famiglia, non un abbonamento. Aggiunge obiettivi (incluso FIRE), valutazioni automatiche degli immobili, ripartizioni per paese, società e settore, report PDF, importazione ed esportazione CSV, più un'analisi IA per chi lo acquista.
+- **Holdings Pro**: acquisto una tantum da 19,99 €, con condivisione in famiglia, non un abbonamento. Aggiunge obiettivi (incluso FIRE), valutazioni automatiche degli immobili, ripartizioni per paese, società e settore, vista tabella, report PDF, importazione ed esportazione CSV, più un'analisi IA per chi lo acquista.
 - **Analisi IA**: la prima è gratuita (una per account iCloud). Pacchetti che non scadono: 1 a 2,99 €, 3 a 7,99 €, 5 a 11,99 €, 10 a 19,99 €. Abbonamento: 5 analisi al mese a 4,99 € al mese o 49,99 € all'anno. Prezzi in Italia; l'app mostra il prezzo del tuo paese.
 
 ## Domande frequenti

@@ -25,6 +25,7 @@ Holdings is a net worth tracker and portfolio tracker for Apple devices. You ent
 
 - **Monthly history**: one value per asset per month; net-worth chart with change, peak and monthly average, best and worst months, investment performance and a recap of each year.
 - **Goals (Holdings Pro, new in Holdings 1.5)**: pick a goal from a gallery filled with your own numbers. Financial independence (FIRE): target from monthly expenses and withdrawal rate, years of expenses covered, sustainable monthly withdrawal, estimated date at your current pace. Target allocation across categories, with how to split a new contribution without selling. Next net-worth milestone, +10% in a year, emergency fund of 3, 6 or 12 months, paying off debts, growing investments, or a custom target. Estimates are arithmetic on your own data, not a forecast or financial advice.
+- **Table view (Pro)**: a read-only, spreadsheet-style table opened from the Dashboard. One row per asset, grouped by category with a subtotal; one column per month across the whole history; a net worth row with the monthly change in %; values shown with the currency symbol. On iPhone, iPad and Mac.
 - **Breakdowns and reports (Pro)**: wealth by country, the companies and sectors behind your funds, a PDF report of the whole portfolio, CSV import and export.
 - **AI portfolio analysis (optional, since Holdings 1.4)**: tap "Analyze your data" for a report written for the age band, horizon, risk tolerance and goal set in a short profile: a risk score out of 100 (low 0–25 to very high 76–100) with its drivers, allocation by asset class and currency, alerts on concentrations, trends from monthly history, strengths and questions worth asking.
 - **Security**: optional Face ID / Touch ID lock.
@@ -45,7 +46,7 @@ Anonymous usage analytics through Firebase (screens opened, assets added or remo
 ## Pricing
 
 - **Free**: unlimited assets in every category, live prices, exchange rates, monthly history and iCloud sync.
-- **Holdings Pro**: $19.99 one-time purchase, Family Sharing supported, not a subscription. Adds goals (including FIRE), automatic home values, breakdowns by country, company and sector, PDF reports, CSV import and export, plus one AI analysis for the buyer.
+- **Holdings Pro**: $19.99 one-time purchase, Family Sharing supported, not a subscription. Adds goals (including FIRE), automatic home values, breakdowns by country, company and sector, the table view, PDF reports, CSV import and export, plus one AI analysis for the buyer.
 - **AI analysis**: first one free (one per iCloud account). Packs that never expire: 1 for $3.99, 3 for $7.99, 5 for $10.99, 10 for $18.99. Subscription: 5 analyses a month for $4.99/month or $45.99/year. US prices; the app shows the price in your country.
 
 ## Common questions
