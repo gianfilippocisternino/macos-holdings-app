@@ -33,6 +33,39 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .section-lead { margin-bottom: 44px; }
 .new-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 600; }
 
+/* ---- Promo video (T-919): one <video>, source chosen by JS; the poster <picture> reserves the box ---- */
+.promo { padding-top: 48px; }
+@media (max-width: 768px) { .promo { padding-top: 40px; } }
+.promo .section-lead { margin-bottom: 28px; }
+.promo-frame { --pw: 1040px; position: relative; width: min(100%, var(--pw)); margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #05060a; border: 1px solid var(--hairline); box-shadow: var(--shadow-lift); isolation: isolate; }
+.promo-poster, .promo-poster img, .promo-video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.promo-poster img, .promo-video { object-fit: cover; }
+.promo-video { opacity: 0; transition: opacity .3s var(--ease-out); background: #05060a; }
+.promo-frame.is-shown .promo-video { opacity: 1; }
+.promo-nojs { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 14px 18px; background: rgba(0, 0, 0, .6); color: #fff; font-size: 15px; }
+.promo-nojs a { color: #fff; text-decoration: underline; }
+.promo-btn { position: absolute; bottom: 14px; z-index: 2; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background .2s var(--ease-out), transform .2s var(--ease-out); }
+.promo-btn:hover { background: rgba(0, 0, 0, .75); }
+.promo-btn:active { transform: scale(.94); }
+.promo-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px var(--accent, #0a84ff); }
+.promo-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.promo-play { left: 14px; }
+.promo-sound { right: 14px; }
+.promo-btn .i-alt { display: none; }
+.promo-btn[data-alt] .i-main { display: none; }
+.promo-btn[data-alt] .i-alt { display: block; }
+.promo-frame:not(.is-started) .promo-btn { display: none; }
+/* the big play button shows only before the first start (reduced motion, no autoplay, or blocked autoplay) */
+.promo-big { position: absolute; z-index: 2; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.promo-big svg { width: 34px; height: 34px; margin-left: 4px; fill: currentColor; }
+.promo-big:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px var(--accent, #0a84ff); }
+.promo-frame.is-started .promo-big { display: none; }
+/* narrow portrait screens get the 9:16 Reel: height capped so it fits a phone screen */
+@media (orientation: portrait) and (max-width: 900px) {
+    .promo-frame { width: min(100%, 400px); width: min(100%, calc(78svh * 9 / 16), 400px); aspect-ratio: 9 / 16; }   /* first width is the fallback for browsers without svh */
+}
+@media (prefers-reduced-motion: reduce) { .promo-video, .promo-btn { transition: none; } }
+
 /* ---- Product bar (Holdings, under the developer header): translucent material, sticky ---- */
 .product-nav { position: sticky; top: 0; z-index: 50; background: var(--material); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--hairline); }
 .product-nav .inner { display: flex; align-items: center; gap: 24px; height: 52px; }

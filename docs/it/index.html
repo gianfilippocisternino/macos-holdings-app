@@ -55,13 +55,28 @@
           "name": "Holdings: app per il patrimonio netto su iPhone, iPad e Mac",
           "description": "Holdings calcola il patrimonio netto su iPhone, iPad e Mac: prezzi in tempo reale, 41 valute, immobili con quotazioni OMI, obiettivi FIRE e analisi IA.",
           "inLanguage": "it",
-          "dateModified": "2026-12-18",
+          "dateModified": "2026-12-19",
           "isPartOf": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#website" },
           "about": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#app" },
           "mainEntity": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#app" },
           "primaryImageOfPage": "https://gianfilippocisternino.github.io/macos-holdings-app/assets/screenshots/mac-1-it.webp",
           "breadcrumb": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/it/#breadcrumb" },
           "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["#what .answer", "#faq .faq-item p"] }
+        },
+        {
+          "@type": "VideoObject",
+          "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/it/#video",
+          "name": "Holdings in 36 secondi",
+          "description": "Un giro di 36 secondi di Holdings, l'app per il patrimonio netto su iPhone, iPad e Mac: prezzi in tempo reale, storico mensile, importazione di un foglio di calcolo e aggiornamento mensile. Video in inglese. Musica: Product Video di BLESKSOUND.",
+          "thumbnailUrl": ["https://gianfilippocisternino.github.io/macos-holdings-app/assets/video/holdings-promo-poster.jpg"],
+          "contentUrl": "https://gianfilippocisternino.github.io/macos-holdings-app/assets/video/holdings-promo.mp4",
+          "encodingFormat": "video/mp4",
+          "uploadDate": "2026-12-19",
+          "duration": "PT36S",
+          "width": 1920,
+          "height": 1080,
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/it/#webpage" }
         },
         {
           "@type": "BreadcrumbList",
@@ -133,8 +148,8 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
-    <link rel="stylesheet" href="../assets/site.css?v=20261217c">
-    <link rel="stylesheet" href="../assets/landing.css?v=20261217c">
+    <link rel="stylesheet" href="../assets/site.css?v=20261219a">
+    <link rel="stylesheet" href="../assets/landing.css?v=20261219a">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -217,6 +232,16 @@
     </header>
 
     <main id="main">
+    <section class="wide promo" id="video">
+        <p class="eyebrow">Guardalo in azione</p>
+        <h2>Holdings in 36 secondi</h2>
+        <p class="section-lead">Un giro veloce dell'app: prezzi in tempo reale, storico mensile, importazione del tuo foglio di calcolo e aggiornamento mensile. Il video è in inglese.</p>
+        <div class="promo-frame" data-promo data-mq="(orientation: portrait) and (max-width: 900px)" data-src-land="../assets/video/holdings-promo.mp4" data-src-reel="../assets/video/holdings-promo-reel.mp4" data-label-play="Riproduci il video" data-label-video="Video di presentazione di Holdings, 36 secondi, con musica" data-label-pause="Metti in pausa il video" data-label-sound-on="Attiva l'audio" data-label-sound-off="Disattiva l'audio" data-reveal>
+            <picture class="promo-poster"><source media="(orientation: portrait) and (max-width: 900px)" srcset="../assets/video/holdings-promo-reel-poster.jpg" width="720" height="1280"><img src="../assets/video/holdings-promo-poster.jpg" width="1280" height="720" loading="lazy" alt="Video di presentazione di Holdings: «Still tracking your net worth in a spreadsheet?»"></picture>
+            <noscript><p class="promo-nojs"><a href="../assets/video/holdings-promo.mp4">Guarda il video di 36 secondi</a> &middot; <a href="../assets/video/holdings-promo-reel.mp4">Guarda la versione verticale</a></p></noscript>
+        </div>
+    </section>
+
     <section class="wide" id="what">
         <p class="eyebrow">Patrimonio netto</p>
         <h2>Che cos'è Holdings?</h2>
@@ -714,12 +739,13 @@
                     </ul>
                 </nav>
             </div>
-            <p class="legal"><span>&copy; 2026 Gianfilippo Cisternino</span> <span class="updated">Aggiornato il 18 dicembre 2026</span></p>
+            <p class="legal"><span>&copy; 2026 Gianfilippo Cisternino</span> <span class="updated">Aggiornato il 19 dicembre 2026</span></p>
         </div>
     </footer>
-    <script src="../assets/landing.js?v=20261217c" defer></script>
-    <script src="../assets/prices.js?v=20261217c" defer></script>
-    <script src="../assets/site.js?v=20261217c"></script>
+    <script src="../assets/landing.js?v=20261219a" defer></script>
+    <script src="../assets/promo.js?v=20261219a" defer></script>
+    <script src="../assets/prices.js?v=20261219a" defer></script>
+    <script src="../assets/site.js?v=20261219a"></script>
     <script src="../assets/analytics.js" defer></script>
 </body>
 </html>

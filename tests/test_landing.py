@@ -615,7 +615,7 @@ def body_outside_reference(path):
 class LeanPageTests(unittest.TestCase):
     """T-889 N: less content, no repetitions, the useful facts first."""
 
-    ORDER = ["what", "screens", "features", "goals", "ai-analysis", "privacy", "pricing", "glance", "faq", "about"]
+    ORDER = ["video", "what", "screens", "features", "goals", "ai-analysis", "privacy", "pricing", "glance", "faq", "about"]
     FACTS = {  # each fact at most twice in the visible body outside the fact sheet and the FAQ
         "pro price": r'data-price="pro"',
         "41 currencies": r"\b41 (?:currenc|valut)",
@@ -1006,3 +1006,191 @@ class ExcelGuideTests(unittest.TestCase):
         for lang, path in EXCEL_GUIDES.items():
             t = visible_text(path)
             self.assertNotRegex(t, r"(?i)warnings come first|avvisi vengono per primi")
+
+
+class PromoVideoTests(unittest.TestCase):
+    """T-919: promo video on the home pages: right file per device, never both downloaded, valid VideoObject."""
+
+    VIDEO = DOCS / "assets" / "video"
+    FILES = {"land": ("holdings-promo.mp4", 1920, 1080), "reel": ("holdings-promo-reel.mp4", 1080, 1920)}
+
+    def test_both_files_and_posters_exist_and_are_web_sized(self):
+        for kind, (name, _, _) in self.FILES.items():
+            f = self.VIDEO / name
+            self.assertTrue(f.is_file(), name)
+            self.assertLess(f.stat().st_size, 6_000_000, name)
+            head = f.read_bytes()[:200_000]
+            self.assertTrue(0 <= head.find(b"moov") < 200_000, f"{name}: not faststart")  # moov up front
+            if head.find(b"mdat") >= 0:
+                self.assertLess(head.find(b"moov"), head.find(b"mdat"), f"{name}: moov after mdat")
+        for name in ("holdings-promo-poster.jpg", "holdings-promo-reel-poster.jpg"):
+            f = self.VIDEO / name
+            self.assertTrue(f.is_file(), name)
+            self.assertLess(f.stat().st_size, 120_000, name)
+
+    @unittest.skipUnless(shutil.which("ffprobe"), "ffprobe not installed")
+    def test_files_are_h264_aac_at_the_agreed_sizes(self):
+        for kind, (name, w, h) in self.FILES.items():
+            out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,pix_fmt",
+                                  "-of", "json", str(self.VIDEO / name)], capture_output=True, text=True, check=True).stdout
+            streams = json.loads(out)["streams"]
+            v = next(x for x in streams if x["codec_name"] == "h264")
+            self.assertEqual((v["width"], v["height"], v["pix_fmt"]), (w, h, "yuv420p"), name)
+            self.assertIn("aac", [x["codec_name"] for x in streams], f"{name}: audio dropped")
+
+    def test_pages_reference_both_files_but_never_load_one_statically(self):
+        for lang, path in PAGES.items():
+            html = path.read_text(encoding="utf-8")
+            pre = "" if lang == "en" else "../"
+            m = re.search(r'<div class="promo-frame"[^>]*>', html)
+            self.assertTrue(m, lang)
+            tag = m.group(0)
+            self.assertIn(f'data-src-land="{pre}assets/video/holdings-promo.mp4"', tag)
+            self.assertIn(f'data-src-reel="{pre}assets/video/holdings-promo-reel.mp4"', tag)
+            self.assertIn('data-mq="(orientation: portrait) and (max-width: 900px)"', tag)
+            for attr in ("data-label-play", "data-label-pause", "data-label-sound-on", "data-label-sound-off", "data-label-video"):
+                self.assertRegex(tag, attr + r'="[^"]+"', f"{lang} {attr}")
+            # no static <video>, <source src=mp4> or preload: the only mp4 URLs are data attributes and the noscript links
+            self.assertNotRegex(html, r"<video\b", lang)
+            self.assertNotRegex(html, r"<source[^>]+\.mp4", lang)
+            self.assertIn(f'<script src="{pre}assets/promo.js?v=', html, lang)
+            self.assertIn("promo-poster", html)
+            self.assertRegex(html, r"<noscript><p class=\"promo-nojs\"><a href=\"[^\"]+holdings-promo\.mp4", lang)
+            for name in ("holdings-promo.mp4", "holdings-promo-reel.mp4", "holdings-promo-poster.jpg", "holdings-promo-reel-poster.jpg"):
+                self.assertTrue((self.VIDEO / name).is_file())
+        en = re.search(r'data-label-play="([^"]+)"', PAGES["en"].read_text(encoding="utf-8")).group(1)
+        it = re.search(r'data-label-play="([^"]+)"', PAGES["it"].read_text(encoding="utf-8")).group(1)
+        self.assertNotEqual(en, it)
+
+    def test_poster_picture_follows_the_same_query_as_the_script(self):
+        css = (DOCS / "assets" / "landing.css").read_text(encoding="utf-8")
+        js = (DOCS / "assets" / "promo.js").read_text(encoding="utf-8")
+        q = "(orientation: portrait) and (max-width: 900px)"
+        self.assertIn(q, js)
+        for lang, path in PAGES.items():
+            html = path.read_text(encoding="utf-8")
+            self.assertIn(f'<source media="{q}" srcset=', html, lang)
+        self.assertIn("@media " + q, css)
+        self.assertRegex(css, r"\.promo-frame \{[^}]*aspect-ratio: 16 / 9")   # box reserved before anything loads
+        self.assertRegex(css, r"\.promo-frame \{[^}]*aspect-ratio: 9 / 16")
+
+    def test_videoobject_is_valid_and_matches_the_files(self):
+        for lang, path in PAGES.items():
+            p = parse(path)
+            nodes = [n for n in ld_nodes(p) if n.get("@type") == "VideoObject"]
+            self.assertEqual(len(nodes), 1, lang)
+            v = nodes[0]
+            for key in ("name", "description", "thumbnailUrl", "contentUrl", "uploadDate", "duration"):
+                self.assertTrue(v.get(key), f"{lang} {key}")
+            self.assertEqual(v["uploadDate"], "2026-12-19")
+            self.assertEqual(v["duration"], "PT36S")
+            self.assertEqual(v["contentUrl"], BASE + "assets/video/holdings-promo.mp4")
+            for url in v["thumbnailUrl"] if isinstance(v["thumbnailUrl"], list) else [v["thumbnailUrl"]]:
+                self.assertTrue(url.startswith(BASE + "assets/video/"))
+                self.assertTrue((DOCS / url[len(BASE):]).is_file(), url)
+            self.assertTrue((DOCS / v["contentUrl"][len(BASE):]).is_file())
+
+    def test_script_never_autoplays_with_reduced_motion_and_keeps_an_audio_toggle(self):
+        js = (DOCS / "assets" / "promo.js").read_text(encoding="utf-8")
+        self.assertIn("prefers-reduced-motion: reduce", js)
+        self.assertRegex(js, r"autoplay = !reduce && !saveData && 'IntersectionObserver' in window")
+        self.assertIn("video.muted = true", js)
+        self.assertIn("playsinline", js)
+        self.assertIn("labelSoundOn", js)
+
+    HARNESS = r"""
+    const fs = require('fs'), vm = require('vm');
+    const cfg = JSON.parse(process.argv[2]);
+    const log = [];
+    function el(tag) {
+      const e = { tag, children: [], attrs: {}, listeners: {}, classes: new Set(), paused: true, muted: false, duration: 36, currentTime: 0,
+        dataset: {}, set src(v) { log.push(['src', v]); this._src = v; }, get src() { return this._src; },
+        appendChild(c) { this.children.push(c); }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; },
+        getAttribute(k) { return this.attrs[k]; },
+        addEventListener(t, f) { (this.listeners[t] = this.listeners[t] || []).push(f); },
+        removeEventListener(t, f) { this.listeners[t] = (this.listeners[t] || []).filter(x => x !== f); },
+        fire(t) { (this.listeners[t] || []).slice().forEach(f => f()); },
+        play() { this.paused = false; log.push(['play', this._src]); this.fire('playing'); return Promise.resolve(); },
+        pause() { this.paused = true; log.push(['pause']); this.fire('pause'); },
+        classList: { add: (...c) => c.forEach(x => e.classes.add(x)), remove: (...c) => c.forEach(x => e.classes.delete(x)) } };
+      return e;
+    }
+    const frame = el('div');
+    frame.dataset = { mq: '(orientation: portrait) and (max-width: 900px)', srcLand: 'land.mp4', srcReel: 'reel.mp4',
+      labelPlay: 'Play', labelPause: 'Pause', labelSoundOn: 'Sound on', labelSoundOff: 'Sound off', labelVideo: 'Promo' };
+    const mqs = {};
+    function matchMedia(q) {
+      if (/reduced-motion/.test(q)) return { matches: cfg.reduce };
+      return (mqs[q] = mqs[q] || { matches: cfg.portrait, listeners: [], addEventListener(t, f) { this.listeners.push(f); } });
+    }
+    let io = null;
+    function IntersectionObserver(cb) { io = cb; this.observe = () => {}; }
+    const created = [];
+    const document = { querySelector: (q) => q === '[data-promo]' ? frame : { alt: 'poster' },
+      createElement: (t) => { const e = el(t); created.push(e); return e; } };
+    const sandbox = { document, window: null, navigator: {}, matchMedia, IntersectionObserver };
+    sandbox.window = sandbox; vm.createContext(sandbox);
+    vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), sandbox);
+    const video = created.find(e => e.tag === 'video');
+    const out = { pick: [sandbox.HoldingsPromo.pickVariant(true), sandbox.HoldingsPromo.pickVariant(false)] };
+    out.initialLog = log.slice();                       // nothing may be requested before the frame is in view
+    out.muted = video.muted; out.loop = video.loop; out.inline = video.attrs.playsinline === '';
+    if (cfg.scenario === 'view' && io) { io([{ isIntersecting: true }]); }
+    out.afterView = log.slice();
+    if (cfg.scenario === 'view' && cfg.rotate) {
+      video.currentTime = 9;
+      const q = mqs['(orientation: portrait) and (max-width: 900px)'];
+      q.matches = !q.matches; q.listeners.forEach(f => f());
+    }
+    if (cfg.scenario === 'error' && io) {
+      io([{ isIntersecting: true }]);
+      video.paused = true; video.fire('error');                  // file failed to load (network drop)
+      video.fire('click');                                       // the visitor taps play again
+    }
+    out.final = log.slice(); out.hasIO = !!io;
+    console.log(JSON.stringify(out));
+    """
+
+    def run_harness(self, **cfg):
+        out = subprocess.run(["node", "-e", self.HARNESS, str(DOCS / "assets" / "promo.js"), json.dumps(cfg)],
+                             capture_output=True, text=True, check=True).stdout
+        return json.loads(out)
+
+    def test_variant_selection_in_node(self):
+        r = self.run_harness(portrait=False, reduce=False, scenario="none")
+        self.assertEqual(r["pick"], ["reel", "land"])
+
+    def test_desktop_loads_only_the_landscape_file_and_phone_only_the_reel(self):
+        d = self.run_harness(portrait=False, reduce=False, scenario="view")
+        self.assertEqual(d["initialLog"], [])                       # lazy: no source before the frame is in view
+        self.assertEqual([x for x in d["afterView"] if x[0] == "src"], [["src", "land.mp4"]])
+        p = self.run_harness(portrait=True, reduce=False, scenario="view")
+        self.assertEqual([x for x in p["afterView"] if x[0] == "src"], [["src", "reel.mp4"]])
+        for r in (d, p):
+            self.assertTrue(r["muted"] and r["loop"] and r["inline"])
+
+    def test_rotation_swaps_the_source_without_loading_both_at_once(self):
+        r = self.run_harness(portrait=False, reduce=False, scenario="view", rotate=True)
+        srcs = [x[1] for x in r["final"] if x[0] == "src"]
+        self.assertEqual(srcs, ["land.mp4", "reel.mp4"])
+        self.assertEqual(r["final"][-1], ["play", "reel.mp4"])      # keeps playing on the new file
+
+    def test_rotating_before_the_first_start_requests_nothing(self):
+        # poster-only until the frame is in view: a query change must not download either file
+        r = self.run_harness(portrait=False, reduce=False, scenario="none", rotate=True)
+        self.assertEqual(r["final"], [])
+
+    def test_a_failed_load_is_retried_on_the_next_play(self):
+        # regression: after an 'error' the source stayed marked as loaded, so play never requested the file again
+        r = self.run_harness(portrait=False, reduce=False, scenario="error")
+        self.assertEqual([x[1] for x in r["final"] if x[0] == "src"], ["land.mp4", "land.mp4"])
+
+    def test_play_rejection_from_our_own_pause_keeps_the_controls(self):
+        # regression: AbortError (pause() while loading) used to hide the controls as if autoplay had been blocked
+        js = (DOCS / "assets" / "promo.js").read_text(encoding="utf-8")
+        self.assertRegex(js, r"e\.name === 'AbortError'\) return")
+
+    def test_reduced_motion_never_autoplays(self):
+        r = self.run_harness(portrait=False, reduce=True, scenario="view")
+        self.assertFalse(r["hasIO"])                                # no observer, so nothing can start by itself
+        self.assertEqual(r["final"], [])

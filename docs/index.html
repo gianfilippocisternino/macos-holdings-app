@@ -55,13 +55,28 @@
           "name": "Holdings: Private Net Worth Tracker for iPhone, iPad and Mac",
           "description": "Holdings is a net worth tracker for iPhone, iPad and Mac: live prices, 41 currencies, home values from official data, FIRE goals and AI portfolio analysis.",
           "inLanguage": "en",
-          "dateModified": "2026-12-18",
+          "dateModified": "2026-12-19",
           "isPartOf": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#website" },
           "about": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#app" },
           "mainEntity": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#app" },
           "primaryImageOfPage": "https://gianfilippocisternino.github.io/macos-holdings-app/assets/screenshots/mac-1.webp",
           "breadcrumb": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#breadcrumb" },
           "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["#what .answer", "#faq .faq-item p"] }
+        },
+        {
+          "@type": "VideoObject",
+          "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#video",
+          "name": "Holdings in 36 seconds",
+          "description": "A 36-second tour of Holdings, the net worth tracker for iPhone, iPad and Mac: live prices, monthly history, importing a spreadsheet and the monthly update. Music: Product Video by BLESKSOUND.",
+          "thumbnailUrl": ["https://gianfilippocisternino.github.io/macos-holdings-app/assets/video/holdings-promo-poster.jpg"],
+          "contentUrl": "https://gianfilippocisternino.github.io/macos-holdings-app/assets/video/holdings-promo.mp4",
+          "encodingFormat": "video/mp4",
+          "uploadDate": "2026-12-19",
+          "duration": "PT36S",
+          "width": 1920,
+          "height": 1080,
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#webpage" }
         },
         {
           "@type": "BreadcrumbList",
@@ -133,8 +148,8 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
-    <link rel="stylesheet" href="assets/site.css?v=20261217c">
-    <link rel="stylesheet" href="assets/landing.css?v=20261217c">
+    <link rel="stylesheet" href="assets/site.css?v=20261219a">
+    <link rel="stylesheet" href="assets/landing.css?v=20261219a">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -217,6 +232,16 @@
     </header>
 
     <main id="main">
+    <section class="wide promo" id="video">
+        <p class="eyebrow">See it in action</p>
+        <h2>Holdings in 36 seconds</h2>
+        <p class="section-lead">A quick tour of the app: live prices, monthly history, importing your spreadsheet and the monthly update.</p>
+        <div class="promo-frame" data-promo data-mq="(orientation: portrait) and (max-width: 900px)" data-src-land="assets/video/holdings-promo.mp4" data-src-reel="assets/video/holdings-promo-reel.mp4" data-label-play="Play video" data-label-video="Holdings promo video, 36 seconds, with music" data-label-pause="Pause video" data-label-sound-on="Turn sound on" data-label-sound-off="Turn sound off" data-reveal>
+            <picture class="promo-poster"><source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/video/holdings-promo-reel-poster.jpg" width="720" height="1280"><img src="assets/video/holdings-promo-poster.jpg" width="1280" height="720" loading="lazy" alt="Holdings promo video: “Still tracking your net worth in a spreadsheet?”"></picture>
+            <noscript><p class="promo-nojs"><a href="assets/video/holdings-promo.mp4">Watch the 36-second video</a> &middot; <a href="assets/video/holdings-promo-reel.mp4">Watch the vertical version</a></p></noscript>
+        </div>
+    </section>
+
     <section class="wide" id="what">
         <p class="eyebrow">Net worth tracker</p>
         <h2>What is Holdings?</h2>
@@ -714,12 +739,13 @@
                     </ul>
                 </nav>
             </div>
-            <p class="legal"><span>&copy; 2026 Gianfilippo Cisternino</span> <span class="updated">Updated 18 December 2026</span></p>
+            <p class="legal"><span>&copy; 2026 Gianfilippo Cisternino</span> <span class="updated">Updated 19 December 2026</span></p>
         </div>
     </footer>
-    <script src="assets/landing.js?v=20261217c" defer></script>
-    <script src="assets/prices.js?v=20261217c" defer></script>
-    <script src="assets/site.js?v=20261217c"></script>
+    <script src="assets/landing.js?v=20261219a" defer></script>
+    <script src="assets/promo.js?v=20261219a" defer></script>
+    <script src="assets/prices.js?v=20261219a" defer></script>
+    <script src="assets/site.js?v=20261219a"></script>
     <script src="assets/analytics.js" defer></script>
 </body>
 </html>
