@@ -19,6 +19,10 @@ a, .crumbs a, footer a, a[style*="0071e3"] { color: var(--accent-text) !importan
 .callout, .contact { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius) !important; }
 th, td, .faq-item, footer { border-color: var(--hairline) !important; }
 table { background: var(--surface); border-radius: var(--radius-sm); overflow: hidden; }
+/* Comparison tables on a phone: long words ("Automatisierung", "descontinuada") made them wider than the screen (T-942). */
+@media (max-width: 600px) {
+    th, td { padding: 8px 6px !important; font-size: 13px; hyphens: auto; -webkit-hyphens: auto; }
+}
 code { background: var(--surface-2); border-radius: 6px; }
 
 .cta, .contact a { background: var(--accent-fill); color: #fff !important; border-radius: 999px; }

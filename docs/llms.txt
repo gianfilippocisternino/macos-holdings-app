@@ -61,13 +61,19 @@ Anonymous usage analytics through Firebase (screens opened, assets added or remo
 
 - Homepage (English): https://gianfilippocisternino.github.io/macos-holdings-app/
 - Homepage (Italian): https://gianfilippocisternino.github.io/macos-holdings-app/it/
+- Homepage (Spanish): https://gianfilippocisternino.github.io/macos-holdings-app/es/
+- Homepage (French): https://gianfilippocisternino.github.io/macos-holdings-app/fr/
+- Homepage (German): https://gianfilippocisternino.github.io/macos-holdings-app/de/
 - FAQ: https://gianfilippocisternino.github.io/macos-holdings-app/#faq
 - Pricing: https://gianfilippocisternino.github.io/macos-holdings-app/#pricing
 - Goals and FIRE: https://gianfilippocisternino.github.io/macos-holdings-app/#goals
 - AI analysis: https://gianfilippocisternino.github.io/macos-holdings-app/#ai-analysis
 - Guide — Track net worth without a spreadsheet: https://gianfilippocisternino.github.io/macos-holdings-app/how-to-track-net-worth-without-a-spreadsheet.html
+  - In other languages: Italian https://gianfilippocisternino.github.io/macos-holdings-app/it/come-monitorare-il-patrimonio-netto-senza-excel.html, Spanish https://gianfilippocisternino.github.io/macos-holdings-app/es/controlar-patrimonio-neto-sin-excel.html, French https://gianfilippocisternino.github.io/macos-holdings-app/fr/suivre-patrimoine-net-sans-excel.html, German https://gianfilippocisternino.github.io/macos-holdings-app/de/nettovermoegen-ohne-excel-verfolgen.html
 - Guide — Best private net worth tracker for Mac: https://gianfilippocisternino.github.io/macos-holdings-app/best-private-net-worth-tracker-for-mac.html
+  - In other languages: Italian https://gianfilippocisternino.github.io/macos-holdings-app/it/migliore-app-patrimonio-netto-privata-per-mac.html, Spanish https://gianfilippocisternino.github.io/macos-holdings-app/es/mejor-app-privada-patrimonio-neto-para-mac.html, French https://gianfilippocisternino.github.io/macos-holdings-app/fr/meilleure-app-privee-patrimoine-net-pour-mac.html, German https://gianfilippocisternino.github.io/macos-holdings-app/de/beste-private-nettovermoegen-app-fuer-mac.html
 - Guide — Import your net worth from Excel: https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html
+  - In other languages: Italian https://gianfilippocisternino.github.io/macos-holdings-app/it/importare-patrimonio-da-excel.html, Spanish https://gianfilippocisternino.github.io/macos-holdings-app/es/importar-patrimonio-neto-desde-excel.html, French https://gianfilippocisternino.github.io/macos-holdings-app/fr/importer-patrimoine-net-depuis-excel.html, German https://gianfilippocisternino.github.io/macos-holdings-app/de/nettovermoegen-aus-excel-importieren.html
 - Support: https://gianfilippocisternino.github.io/macos-holdings-app/support.html
 - Privacy Policy: https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html
 - App Store: https://apps.apple.com/us/app/holdings-net-worth-tracker/id6771145916

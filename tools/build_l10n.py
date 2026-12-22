@@ -49,7 +49,7 @@ PAGES = {
                     "es": "importar-patrimonio-neto-desde-excel.html", "fr": "importer-patrimoine-net-depuis-excel.html",
                     "de": "nettovermoegen-aus-excel-importieren.html"},
 }
-PENDING = {"guide-spreadsheet", "guide-mac", "guide-excel"}
+PENDING = set()
 US_PRICES = {"$19.99": "pro", "$3.99": "c1", "$7.99": "c3", "$10.99": "c5", "$18.99": "c10", "$4.99": "monthly", "$45.99": "yearly"}
 # Screenshots that exist only in English: the iPad ones in landscape, the iPhone Duo ones and the AI report.
 ENGLISH_ONLY_SHOTS = re.compile(r"(ipad-landscape-|duo-|advisor-)")

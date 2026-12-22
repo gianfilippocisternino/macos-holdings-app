@@ -909,8 +909,9 @@ class TranslatedPageTests(unittest.TestCase):
             "iPhone (iOS 18.6+), iPad (iPadOS 18.6+), Mac (macOS 15.6+)",
             # The guides: product names, file names and the CSV columns the app reads.
             "Empower (Personal Capital)", "Monarch Money", "Kubera", "Web", "Holdings Pro", "holdings-import-example.csv", ".csv",
-            "YYYY-MM-DD", "Quantity, Unit Price"} | set(gen.CSV_COLUMNS)
-    SAME_IN = {"es": {"Gratis", "Gratis; Holdings Pro"}, "fr": {"FAQ", "Guides", "Menu", "Questions", "Contact", "Diagnostics"},
+            "YYYY-MM-DD", "Quantity, Unit Price", "OMI", "Excel / Google Sheets", "Excel/Sheets", "App",
+            "Holdings Pro.", "Mac:", "Punto: 1,234.56"} | set(gen.CSV_COLUMNS)
+    SAME_IN = {"es": {"Gratis", "Gratis; Holdings Pro", "Manual"}, "fr": {"FAQ", "Guides", "Menu", "Questions", "Contact", "Diagnostics"},
                "de": {"FAQ", "Support", "Support & FAQ"}}
 
     def each(self):
@@ -1018,6 +1019,28 @@ class TranslatedPageTests(unittest.TestCase):
                 self.assertIn(label.format(name), s, (lang, name))
             self.assertNotIn("Biometric lock.", s, lang)
 
+    def test_closed_app_is_not_listed_among_the_current_ones(self):
+        # Regression: an answer named Mint with the apps in use, while the comparison table says it was discontinued.
+        for lang in SITE_LANGS:
+            self.assertNotIn("Mint", gen.out_path(lang, "guide-spreadsheet").read_text(encoding="utf-8"), lang)
+            self.assertEqual(gen.out_path(lang, "guide-mac").read_text(encoding="utf-8").count("Mint ("), 1, lang)
+
+    def test_tables_can_shrink_on_a_phone(self):
+        # Regression: long words made the comparison tables up to 508 px wide on a 390 px screen, cutting the last column.
+        css = (DOCS / "assets" / "article.css").read_text(encoding="utf-8")
+        phone = re.search(r"@media \(max-width: 600px\) \{\s*th, td \{([^}]*)\}", css)
+        self.assertIsNotNone(phone)
+        self.assertRegex(phone.group(1), r"(?<!-)hyphens: auto")
+        self.assertRegex(phone.group(1), r"padding: 8px 6px !important")
+
+    def test_guides_are_not_announced_as_english(self):
+        # Until T-942 the es, fr and de links led to the English guides and said so. The video is still in English.
+        for page, lang, path in self.each():
+            if lang in gen.BUILT:
+                for href, label in re.findall(r'<a href="([^"]*)"[^>]*>(.*?)</a>', path.read_text(encoding="utf-8"), re.S):
+                    if "/video/" not in href:
+                        self.assertNotRegex(label, r"\((?:en inglés|en anglais|auf Englisch)\)", path)
+
     def test_sitemap_lists_every_page_once_with_alternates(self):
         entries = re.findall(r"<url>.*?</url>", (DOCS / "sitemap.xml").read_text(encoding="utf-8"), re.S)
         for page, lang, path in self.each():
@@ -1105,6 +1128,42 @@ class ExcelGuideTests(unittest.TestCase):
     def test_prompt_has_the_placeholder_the_text_refers_to(self):
         self.assertIn("[PASTE YOUR SPREADSHEET HERE]", self.prompt("en"))
         self.assertIn("[INCOLLA QUI IL TUO FOGLIO]", self.prompt("it"))
+
+    def test_samples_are_the_english_ones(self):
+        # The generator does not check tickers and currency codes: a translator could change them unnoticed.
+        for sample in (r"\b(?:AAPL|ENI\.MI|VWCE\.DE|BTC-USD)", r"\b(?:EUR|USD|GBP|CHF)\b", r"-?\d[\d.,-]*\d", CSV_HEADER,
+                       r"\b(?:" + "|".join(CATEGORIES) + r") \("):
+            english = re.findall(sample, self.prompt("en"))
+            self.assertTrue(english, sample)
+            for lang in EXCEL_GUIDES:
+                self.assertEqual(re.findall(sample, self.prompt(lang)), english, (lang, sample))
+        for lang, path in EXCEL_GUIDES.items():
+            table = re.search(r"<table.*?</table>", path.read_text(encoding="utf-8"), re.S).group(0)
+            for sample in ("AAPL, ENI.MI, BTC-USD", "EUR, USD, GBP", ", ".join(CATEGORIES)):
+                self.assertIn(sample, table, lang)
+
+    # The app's own labels (Localizable.xcstrings): settings.data.manage, settings.import.csv, settings.data.template.download,
+    # settings.import.format.title, settings.import.format.dot, settings.import.preview.title, common.save, settings.import.excelGuide.
+    APP_LABELS = {
+        "en": ["Import / Export data", "Import CSV", "Download CSV template", "How are amounts written in this file?",
+               "Dot: 1,234.56", "Import preview", "Save", "How to import from Excel"],
+        "it": ["Importa / Esporta dati", "Importa CSV", "Scarica modello CSV", "Come sono scritti gli importi nel file?",
+               "Punto: 1,234.56", "Anteprima importazione", "Salva", "Come importare da Excel"],
+        "es": ["Importar / exportar datos", "Importar CSV", "Descargar plantilla CSV", "¿Cómo están escritos los importes en este archivo?",
+               "Punto: 1,234.56", "Vista previa de la importación", "Guardar", "Cómo importar desde Excel"],
+        "fr": ["Importer / Exporter", "Importer un CSV", "Télécharger le modèle CSV", "Comment les montants sont-ils écrits dans ce fichier ?",
+               "Point : 1,234.56", "Aperçu de l’importation", "Enregistrer", "Importer depuis Excel"],
+        "de": ["Daten importieren / exportieren", "CSV importieren", "CSV-Vorlage laden", "Wie sind die Beträge in dieser Datei geschrieben?",
+               "Punkt: 1,234.56", "Importvorschau", "Sichern", "So importierst du aus Excel"],
+    }
+
+    def test_steps_name_the_controls_as_the_app_does(self):
+        # Regression: the guide sent people to a "How import works" section that the app does not have.
+        for lang, path in EXCEL_GUIDES.items():
+            named = {html.unescape(e).replace("\u00a0", " ").replace("\u202f", " ")
+                     for e in re.findall(r"<em>(.*?)</em>", path.read_text(encoding="utf-8"))}
+            self.assertEqual(set(self.APP_LABELS[lang]) - named, set(), lang)
+            self.assertLessEqual(len(named - set(self.APP_LABELS[lang])), 1, (lang, named))  # "Settings" in the Mac sidebar
 
     def test_the_line_to_replace_is_the_one_in_the_prompt(self):
         for lang, path in EXCEL_GUIDES.items():
@@ -1560,7 +1619,9 @@ class L10nGeneratorTests(unittest.TestCase):
         for page in (p for p in gen.PAGES if p.startswith("guide-")):
             alternates = {l: gen.url(l, page) for l in SITE_LANGS} | {"x-default": gen.url("en", page)}
             for lang in SITE_LANGS:
-                s = written[gen.out_path(lang, page)]
+                path = gen.out_path(lang, page)
+                # Only what changes is written: the English and Italian pages are already up to date.
+                s = written[path] if lang in gen.BUILT else written.get(path) or path.read_text(encoding="utf-8")
                 p = PageParser()
                 p.feed(s)
                 self.assertEqual((p.alternates, p.canonical), (alternates, gen.url(lang, page)), (lang, page))
@@ -1583,7 +1644,7 @@ class L10nGeneratorTests(unittest.TestCase):
                         self.assertTrue(value.startswith("§"), (lang, page, key, value))
                     if key in ("item", "mainEntityOfPage") or key == "url" and "#step" in value:
                         self.assertIn(value.partition("#")[0], (gen.url(lang, page), gen.url(lang, "home")))
-        sitemap = written[DOCS / "sitemap.xml"]
+        sitemap = written.get(DOCS / "sitemap.xml") or (DOCS / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
         self.assertEqual(sorted(locs), sorted(gen.url(l, p) for p in gen.PAGES for l in SITE_LANGS))
 

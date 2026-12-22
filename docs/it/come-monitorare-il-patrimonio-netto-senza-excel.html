@@ -11,8 +11,11 @@
     <link rel="manifest" href="../site.webmanifest?v=20261216">
     <meta name="description" content="Come monitorare il patrimonio netto senza Excel o Google Fogli: cosa includere, valori sempre aggiornati, immobili valutati con dati OMI e privacy.">
     <link rel="canonical" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/come-monitorare-il-patrimonio-netto-senza-excel.html">
-    <link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/come-monitorare-il-patrimonio-netto-senza-excel.html">
     <link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/how-to-track-net-worth-without-a-spreadsheet.html">
+    <link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/come-monitorare-il-patrimonio-netto-senza-excel.html">
+    <link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/controlar-patrimonio-neto-sin-excel.html">
+    <link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/suivre-patrimoine-net-sans-excel.html">
+    <link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/nettovermoegen-ohne-excel-verfolgen.html">
     <link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/how-to-track-net-worth-without-a-spreadsheet.html">
     <meta property="og:title" content="Come monitorare il patrimonio netto senza Excel">
     <meta property="og:description" content="Cosa monitorare, come tenere i valori aggiornati in automatico, come includere gli immobili e come restare privati, senza Excel e senza accesso alla banca.">
@@ -30,7 +33,7 @@
       "inLanguage": "it",
       "author": { "@type": "Person", "@id": "https://gianfilippocisternino.github.io/macos-holdings-app/#author", "name": "Gianfilippo Cisternino", "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/#about" },
       "datePublished": "2026-10-23",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-22",
       "mainEntityOfPage": "https://gianfilippocisternino.github.io/macos-holdings-app/it/come-monitorare-il-patrimonio-netto-senza-excel.html",
       "image": "https://gianfilippocisternino.github.io/macos-holdings-app/assets/social/og-card-3.png"
     }
@@ -111,8 +114,8 @@
     .advisor-shots img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.6)); }
         }
     </style>
-    <link rel="stylesheet" href="../assets/site.css?v=20261222a">
-    <link rel="stylesheet" href="../assets/article.css?v=20261222a">
+    <link rel="stylesheet" href="../assets/site.css?v=20261222b">
+    <link rel="stylesheet" href="../assets/article.css?v=20261222b">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -126,7 +129,7 @@
                     <li><a href="supporto.html">Supporto</a></li>
                 </ul>
             </nav>
-            <a class="site-lang" href="../how-to-track-net-worth-without-a-spreadsheet.html" hreflang="en" lang="en">English</a>
+            <details class="site-lang"><summary aria-label="Lingua: Italiano">Italiano<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></summary><ul><li><a href="../how-to-track-net-worth-without-a-spreadsheet.html" hreflang="en" lang="en">English</a></li><li><a href="../it/come-monitorare-il-patrimonio-netto-senza-excel.html" hreflang="it" lang="it" aria-current="true">Italiano</a></li><li><a href="../es/controlar-patrimonio-neto-sin-excel.html" hreflang="es" lang="es">Español</a></li><li><a href="../fr/suivre-patrimoine-net-sans-excel.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../de/nettovermoegen-ohne-excel-verfolgen.html" hreflang="de" lang="de">Deutsch</a></li></ul></details>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14"/></svg></button>
         </div>
     </header>
@@ -184,7 +187,7 @@
         </ul>
 
         <h2>Serve collegare il conto in banca?</h2>
-        <p>No, e potresti non volerlo fare. Molte app per il patrimonio netto (Mint, Empower, Monarch) si basano sull'aggregazione bancaria tramite servizi come Plaid, il che significa consegnare le credenziali della banca. Un foglio di calcolo lo evita ma non automatizza niente. La via di mezzo è un'app che automatizza i <em>dati di mercato</em> (prezzi e cambi, che sono pubblici) senza mai toccare la tua banca.</p>
+        <p>No, e potresti non volerlo fare. Molte app per il patrimonio netto (Empower, Monarch) si basano sull'aggregazione bancaria tramite servizi come Plaid, il che significa consegnare le credenziali della banca. Un foglio di calcolo lo evita ma non automatizza niente. La via di mezzo è un'app che automatizza i <em>dati di mercato</em> (prezzi e cambi, che sono pubblici) senza mai toccare la tua banca.</p>
 
         <div class="callout">
             <h3>Holdings fa tutti e cinque i passaggi al posto tuo</h3>
@@ -203,10 +206,10 @@
     </article>
 
     <footer>
-        <p><a href="./">Home</a> &middot; <a href="supporto.html">Supporto</a> &middot; <a href="privacy.html">Informativa privacy</a> &middot; <a href="importare-patrimonio-da-excel.html">Importare da Excel</a> &middot; <a href="../how-to-track-net-worth-without-a-spreadsheet.html" hreflang="en">English</a></p>
+        <p><a href="./">Home</a> &middot; <a href="supporto.html">Supporto</a> &middot; <a href="privacy.html">Informativa privacy</a> &middot; <a href="importare-patrimonio-da-excel.html">Importare da Excel</a> &middot; <a href="../how-to-track-net-worth-without-a-spreadsheet.html" hreflang="en" lang="en">English</a> &middot; <a href="../es/controlar-patrimonio-neto-sin-excel.html" hreflang="es" lang="es">Español</a> &middot; <a href="../fr/suivre-patrimoine-net-sans-excel.html" hreflang="fr" lang="fr">Français</a> &middot; <a href="../de/nettovermoegen-ohne-excel-verfolgen.html" hreflang="de" lang="de">Deutsch</a></p>
         <p style="margin-top: 8px;">&copy; 2026 Gianfilippo Cisternino</p>
     </footer>
-    <script src="../assets/site.js?v=20261222a"></script>
+    <script src="../assets/site.js?v=20261222b"></script>
     <script src="../assets/analytics.js" defer></script>
 </body>
 </html>
