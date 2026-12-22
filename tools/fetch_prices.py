@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets", "prices.json")
 ZONEINFO = "/usr/share/zoneinfo"
 
-# App Store display names (EN and IT localizations) → product key.
+# App Store display names (EN, IT, ES, FR and DE localizations) → product key.
 PRODUCTS = {
     "Holdings Pro": "pro",
     "1 AI analysis": "c1", "1 analisi IA": "c1",
@@ -35,6 +35,12 @@ PRODUCTS = {
     "10 AI analyses": "c10", "10 analisi IA": "c10",
     "AI Analysis Monthly": "monthly", "Analisi IA mensile": "monthly",
     "AI Analysis Yearly": "yearly", "Analisi IA annuale": "yearly",
+    "1 análisis IA": "c1", "3 análisis IA": "c3", "5 análisis IA": "c5", "10 análisis IA": "c10",
+    "Análisis IA mensual": "monthly", "Análisis IA anual": "yearly",
+    "1 analyse IA": "c1", "3 analyses IA": "c3", "5 analyses IA": "c5", "10 analyses IA": "c10",
+    "Analyse IA mensuelle": "monthly", "Analyse IA annuelle": "yearly",
+    "1 KI-Analyse": "c1", "3 KI-Analysen": "c3", "5 KI-Analysen": "c5", "10 KI-Analysen": "c10",
+    "KI-Analyse monatlich": "monthly", "KI-Analyse jährlich": "yearly",
 }
 # Territories without their own App Store, billed by the storefront they belong to.
 ALIASES = {
@@ -170,7 +176,7 @@ def main():
                 countries[cc.upper()] = {"cur": currency, "p": prices}
     if failed:
         sys.exit(f"error: {', '.join(failed)} not fetched, refusing to write a partial table (run again)")
-    for must in ("IT", "US", "CH"):
+    for must in ("IT", "US", "CH", "ES", "FR", "DE"):  # ES, FR and DE: tools/build_l10n.py needs them
         if must not in countries:
             sys.exit(f"error: {must} missing, refusing to write a partial table")
     data = {

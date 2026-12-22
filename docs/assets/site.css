@@ -118,6 +118,18 @@
 .site-header .apps-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .site-header .site-lang { font-size: 14px; color: var(--text-2); padding: 6px 4px; }
 .site-header .site-lang:hover { color: var(--text); }
+/* Language menu (T-941): a native <details>, so it works without JS */
+.site-header details.site-lang { position: relative; margin: 0; padding: 0; }
+.site-header .site-lang summary { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; list-style: none; cursor: pointer; white-space: nowrap; }
+.site-header .site-lang summary::-webkit-details-marker { display: none; }
+.site-header .site-lang summary svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s var(--ease-out); }
+.site-header .site-lang[open] summary svg { transform: rotate(180deg); }
+.site-header .site-lang ul { position: absolute; top: calc(100% + 8px); right: 0; min-width: 170px; list-style: none; margin: 0; padding: 6px; border-radius: 14px; background: var(--surface); border: 1px solid var(--hairline); box-shadow: var(--shadow-lift); }
+.site-header .site-lang li { margin: 0; padding: 0; font-size: 15px; }
+.site-header .site-lang li a { display: block; padding: 9px 12px; border-radius: 9px; color: var(--text); line-height: 1.4; }
+.site-header .site-lang li a:hover { background: var(--surface-2); }
+/* !important: article.css forces the text colour on every header link */
+.site-header .site-lang a[aria-current="true"] { color: var(--accent-text) !important; font-weight: 600; }
 .site-header :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
 
 /* Apps menu (filled from the APPS list in site.js) */
@@ -138,7 +150,7 @@
     .site-header .site-inner { height: auto; min-height: 52px; flex-wrap: wrap; gap: 0 12px; padding: 0 16px; }
     .site-header .site-brand { min-height: 52px; }
     .site-header .site-nav { order: 3; width: 100%; margin: 0; padding-bottom: 8px; }
-    .site-header .site-lang { margin-left: auto; }
+    .site-header .site-lang, .site-header details.site-lang { margin-left: auto; }
     .js .site-header .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 0; background: none; color: var(--text); cursor: pointer; }
     .js .site-header .menu-toggle:hover { background: var(--surface-2); }
     .site-header .menu-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }

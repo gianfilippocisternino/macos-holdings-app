@@ -38,6 +38,11 @@ magick <raw>/mac/<name>.png -resize 1292x792 -background none -gravity center \
 
 Keep new files under ~300 KB each.
 
+**Spanish, French, German (T-941).** `iphone-1..7-<lang>.webp`, `mac-1..5-<lang>.webp`,
+`goal-fire-iphone-<lang>.webp` and `goals-gallery-iphone-<lang>.webp`, same recipes, from the App Store
+captures `screenshots/<lang>/{iphone,mac}`. **Dark only**: `tools/build_l10n.py` uses one file for both themes.
+iPad landscape, iPhone Duo and the AI report stay in English.
+
 ## AI analysis section (separate from the device rotators)
 
 Static iPhone captures of the Advisor report, shown in the `#ai-analysis` section of

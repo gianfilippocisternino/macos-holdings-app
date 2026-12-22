@@ -58,24 +58,50 @@
   }
 
   function renderBanner() {
-    var isItalian = (document.documentElement.lang || '').toLowerCase().indexOf('it') === 0;
-    var t = isItalian ? {
-      text: 'Usiamo analytics anonimi (Google Analytics) per capire quali pagine sono utili. Nessun dato personale, nessuna pubblicità.',
-      accept: 'Accetta',
-      decline: 'Rifiuta',
-      privacy: 'Privacy',
-      privacyHref: 'privacy.html'
-    } : {
-      text: 'We use anonymous analytics (Google Analytics) to see which pages are useful. No personal data, no advertising.',
-      accept: 'Accept',
-      decline: 'Decline',
-      privacy: 'Privacy',
-      privacyHref: 'privacy.html'
+    // One entry per site language; privacyHref is relative: each page sits next to its privacy page.
+    var TEXTS = {
+      en: {
+        text: 'We use anonymous analytics (Google Analytics) to see which pages are useful. No personal data, no advertising.',
+        accept: 'Accept',
+        decline: 'Decline',
+        privacy: 'Privacy',
+        privacyHref: 'privacy.html',
+        label: 'Cookie consent'
+      },
+      it: {
+        text: 'Usiamo analytics anonimi (Google Analytics) per capire quali pagine sono utili. Nessun dato personale, nessuna pubblicità.',
+        accept: 'Accetta',
+        decline: 'Rifiuta',
+        privacy: 'Privacy',
+        privacyHref: 'privacy.html',
+        label: 'Consenso cookie'
+      },
+      es: {
+        text: 'Usamos analíticas anónimas (Google Analytics) para saber qué páginas son útiles. Sin datos personales y sin publicidad.',
+        accept: 'Aceptar',
+        decline: 'Rechazar',
+        privacy: 'Privacidad',
+        privacyHref: 'privacidad.html',
+        label: 'Consentimiento de cookies'
+      },
+      fr: {
+        text: 'Nous utilisons des statistiques anonymes (Google Analytics) pour savoir quelles pages sont utiles. Aucune donnée personnelle, aucune publicité.',
+        accept: 'Accepter',
+        decline: 'Refuser',
+        privacy: 'Confidentialité',
+        privacyHref: 'confidentialite.html',
+        label: 'Consentement aux cookies'
+      },
+      de: {
+        text: 'Wir nutzen anonyme Statistiken (Google Analytics), um zu sehen, welche Seiten hilfreich sind. Keine personenbezogenen Daten, keine Werbung.',
+        accept: 'Akzeptieren',
+        decline: 'Ablehnen',
+        privacy: 'Datenschutz',
+        privacyHref: 'datenschutz.html',
+        label: 'Cookie-Einwilligung'
+      }
     };
-    // /it/ pages live one level deep — point the link back up.
-    if (isItalian && location.pathname.indexOf('/it/') !== -1) {
-      t.privacyHref = '../privacy.html';
-    }
+    var t = TEXTS[(document.documentElement.lang || '').slice(0, 2).toLowerCase()] || TEXTS.en;
 
     var style = document.createElement('style');
     style.textContent =
@@ -109,7 +135,7 @@
     banner.className = 'hld-consent';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-live', 'polite');
-    banner.setAttribute('aria-label', isItalian ? 'Consenso cookie' : 'Cookie consent');
+    banner.setAttribute('aria-label', t.label);
 
     var p = document.createElement('p');
     p.appendChild(document.createTextNode(t.text + ' '));

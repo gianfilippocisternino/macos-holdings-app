@@ -1,5 +1,5 @@
 /* Holdings — in-app prices in the visitor's country.
-   The HTML already carries the default prices (US on English pages, Italy on Italian pages),
+   The HTML already carries the default prices (US on English pages, the page language's country on the others),
    so without JS, or when the country is unknown, nothing changes.
    The country is guessed on the device only, never by asking a server:
      1. the time zone (Intl.DateTimeFormat().resolvedOptions().timeZone) → country, via prices.json "zones"
@@ -10,14 +10,19 @@
    every [data-price-note] explains that these are the prices in your country, final price on the App Store. */
 (function () {
     var doc = document.documentElement;
-    var lang = (doc.lang || 'en').slice(0, 2) === 'it' ? 'it' : 'en';
+    var lang = (doc.lang || 'en').slice(0, 2);
     var script = document.currentScript || document.querySelector('script[src*="assets/prices.js"]');
     if (!script || !window.fetch || !window.Intl || !Intl.NumberFormat) return;
 
     var NOTE = {
         en: 'Prices in your country ({country}); the final price is the one shown on the App Store.',
-        it: 'Prezzi nel tuo paese ({country}); il prezzo finale è quello indicato sull\u2019App Store.'
+        it: 'Prezzi nel tuo paese ({country}); il prezzo finale è quello indicato sull\u2019App Store.',
+        es: 'Precios en tu país ({country}); el precio final es el que se muestra en el App Store.',
+        fr: 'Prix dans votre pays ({country}) ; le prix final est celui affiché sur l\u2019App Store.',
+        de: 'Preise in deinem Land ({country}); es gilt der im App Store angezeigte Endpreis.'
     };
+
+    if (!NOTE[lang]) lang = 'en';
 
     function regionOf(tag) {
         // Only an explicit region counts ("de-CH" → CH); a bare "de" says nothing about the country.

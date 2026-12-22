@@ -1,20 +1,26 @@
 /* Gianfilippo Cisternino — shared site script.
    APPS is the single list of apps: the header Apps menu is built from it.
-   To add an app, add one entry (paths are relative to the site root; `it` falls back to `en`). */
+   To add an app, add one entry (paths are relative to the site root; a missing language falls back to `en`). */
 var APPS = [
     {
         id: 'holdings',
         name: 'Holdings',
         icon: 'assets/logo/logo-160.webp',
-        url: { en: '', it: 'it/' },
-        tagline: { en: 'Private net-worth tracker', it: 'Patrimonio netto, in privato' }
+        url: { en: '', it: 'it/', es: 'es/', fr: 'fr/', de: 'de/' },
+        tagline: {
+            en: 'Private net-worth tracker',
+            it: 'Patrimonio netto, in privato',
+            es: 'Tu patrimonio neto, en privado',
+            fr: 'Votre patrimoine net, en privé',
+            de: 'Dein Nettovermögen, ganz privat'
+        }
     }
 ];
 
 (function () {
     var doc = document.documentElement;
     doc.classList.add('js');
-    var lang = (doc.lang || 'en').slice(0, 2) === 'it' ? 'it' : 'en';
+    var lang = (doc.lang || 'en').slice(0, 2); // pick() falls back to en
 
     var script = document.currentScript || document.querySelector('script[src*="assets/site.js"]');
     var root = new URL('..', script.src).href; // .../assets/site.js → site root
@@ -61,6 +67,15 @@ var APPS = [
             var open = header.classList.toggle('open');
             menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
+    }
+    // ---- language menu: a native <details>, closed by an outside click, Escape or tabbing away ----
+    var langs = header && header.querySelector('details.site-lang');
+    if (langs) {
+        document.addEventListener('click', function (e) { if (!langs.contains(e.target)) langs.open = false; });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && langs.open) { langs.open = false; langs.querySelector('summary').focus(); }
+        });
+        langs.addEventListener('focusout', function (e) { if (e.relatedTarget && !langs.contains(e.relatedTarget)) langs.open = false; });
     }
     // ---- copy buttons: button[data-copy="<id>"] copies that element's text (T-891) ----
     Array.prototype.forEach.call(document.querySelectorAll('button[data-copy]'), function (btn) {

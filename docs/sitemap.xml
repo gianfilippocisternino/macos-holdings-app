@@ -7,6 +7,9 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
   </url>
   <url>
@@ -15,7 +18,153 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/es/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/de/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/support.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/soporte.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/assistance.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/soporte.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/assistance.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/es/soporte.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/soporte.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/assistance.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/fr/assistance.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/soporte.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/assistance.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/de/support.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/soporte.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/assistance.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/es/privacidad.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/fr/confidentialite.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/de/datenschutz.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gianfilippocisternino.github.io/macos-holdings-app/es/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gianfilippocisternino.github.io/macos-holdings-app/fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
   </url>
   <url>
     <loc>https://gianfilippocisternino.github.io/macos-holdings-app/how-to-track-net-worth-without-a-spreadsheet.html</loc>
@@ -34,22 +183,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/best-private-net-worth-tracker-for-mac.html"/>
   </url>
   <url>
-    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/support.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
-  </url>
-  <url>
-    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
-  </url>
-  <url>
     <loc>https://gianfilippocisternino.github.io/macos-holdings-app/it/come-monitorare-il-patrimonio-netto-senza-excel.html</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
@@ -64,22 +197,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/best-private-net-worth-tracker-for-mac.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/migliore-app-patrimonio-netto-privata-per-mac.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/best-private-net-worth-tracker-for-mac.html"/>
-  </url>
-  <url>
-    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/supporto.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/support.html"/>
-  </url>
-  <url>
-    <loc>https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html"/>
   </url>
   <url>
     <loc>https://gianfilippocisternino.github.io/macos-holdings-app/import-net-worth-from-excel.html</loc>

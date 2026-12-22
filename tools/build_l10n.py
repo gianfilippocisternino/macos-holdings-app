@@ -80,7 +80,7 @@ class Translator:
         self.lang = lang
         path = ROOT / "tools" / "l10n" / f"{lang}.json"
         self.table = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        self.plain = {self.fill_us(plain(k)): plain(v) for k, v in self.table.items()}
+        self.plain = {self.fill_us(plain(k)): k for k in self.table}  # tag-less English → key
         self.used, self.missing = set(), []
         entry = json.loads((DOCS / "assets" / "prices.json").read_text(encoding="utf-8"))["countries"][STOREFRONT[lang]]
         self.currency, self.amounts = entry["cur"], entry["p"]
@@ -165,7 +165,7 @@ class Translator:
         if SAME.match(s) or s.startswith(("http", "#", "PT")) or re.fullmatch(r"[\w./+-]+", s) and s.lower() == s:
             return self.ld_url(s)
         if s in self.plain:
-            return norm(self.fill(self.plain[s]))
+            return norm(self.fill(plain(self.lookup(self.plain[s]))))
         value = self.lookup(us_keys(s))
         return s if value is None else self.fill(value)
 
@@ -190,7 +190,9 @@ class Translator:
                 node = dict(node, price=f"{self.amounts[US_PRICES['$' + node['price']]]:.2f}")
             if node.get("@type") == "VideoObject":
                 return {k: (v if k == "inLanguage" else self.ld(v, k)) for k, v in node.items()}
-            return {k: self.ld(v, k) for k, v in node.items()}
+            # The site and the author are one entity for all languages: same @id, so same url.
+            one = node.get("@type") == "WebSite" or node.get("@id") == BASE + "#author"
+            return {k: (v if one and k == "url" else self.ld(v, k)) for k, v in node.items()}
         if isinstance(node, list):
             return node if key in ("inLanguage",) else [self.ld(x, key) for x in node]
         if not isinstance(node, str):

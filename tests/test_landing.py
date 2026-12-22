@@ -2,6 +2,9 @@
 
 Run: python3 -m unittest discover -s tests
 """
+import contextlib
+import html
+import io
 import json
 import re
 import shutil
@@ -10,6 +13,8 @@ import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
+from urllib.parse import unquote
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 BASE = "https://gianfilippocisternino.github.io/macos-holdings-app/"
@@ -135,7 +140,7 @@ class LandingTests(unittest.TestCase):
         self.assertEqual(it.h1, 1)
 
     def test_canonical_and_reciprocal_hreflang(self):
-        expected = {"en": BASE, "it": BASE + "it/", "x-default": BASE}
+        expected = {"en": BASE, "x-default": BASE, **{l: f"{BASE}{l}/" for l in ("it", "es", "fr", "de")}}
         for lang, p in self.p.items():
             self.assertEqual(p.alternates, expected, lang)
             self.assertEqual(p.canonical, expected[lang], lang)
@@ -441,6 +446,31 @@ class FetchPricesFetchTests(unittest.TestCase):
                 self.fp.main()
         self.assertIn("DE", str(ctx.exception.code))
 
+    def test_page_with_localized_purchase_names_is_read(self):
+        # Regression: only the English and Italian names were known, so a store page listing the purchases
+        # in Spanish, French or German passed for a country without the app.
+        names = {
+            "es": ["1 análisis IA", "3 análisis IA", "5 análisis IA", "10 análisis IA", "Análisis IA mensual", "Análisis IA anual"],
+            "fr": ["1 analyse IA", "3 analyses IA", "5 analyses IA", "10 analyses IA", "Analyse IA mensuelle", "Analyse IA annuelle"],
+            "de": ["1 KI-Analyse", "3 KI-Analysen", "5 KI-Analysen", "10 KI-Analysen", "KI-Analyse monatlich", "KI-Analyse jährlich"]}
+        amounts = [22.99, 2.99, 7.99, 11.99, 19.99, 4.99, 49.99]
+        for lang, products in names.items():
+            page = '"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}' + "".join(
+                '{"$kind":"textPair","leadingText":"%s","trailingText":"%s €"}' % (n, f"{a:.2f}".replace(".", ","))
+                for n, a in zip(["Holdings Pro"] + products, amounts))
+            self.assertEqual(self.fp.parse_page(page), ("EUR", dict(zip(self.fp.KEYS, amounts))), lang)
+
+    def test_main_refuses_a_table_without_the_countries_of_the_built_pages(self):
+        # Regression: without ES, FR or DE the table was written and tools/build_l10n.py then stopped with a KeyError.
+        for missing in ("es", "fr", "de"):
+            def fake(cc):
+                return cc, None if cc == missing else ("EUR", {"pro": 1}), True
+            with mock.patch.object(self.fp, "fetch", side_effect=fake), \
+                    mock.patch.object(self.fp, "OUT", "/nonexistent/should-not-be-written.json"):
+                with self.assertRaises(SystemExit) as ctx:
+                    self.fp.main()
+            self.assertIn(missing.upper() + " missing", str(ctx.exception.code))
+
     def test_zone_table_covers_unsold_countries(self):
         zones = self.fp.zone_table()
         self.assertEqual(zones.get("Asia/Shanghai"), "CN")
@@ -533,8 +563,8 @@ class DeveloperAvatarTests(unittest.TestCase):
     def test_every_page_header_uses_the_logo_as_a_decorative_image(self):
         # Regression: alt="Gianfilippo Cisternino" next to the visible name made screen readers
         # announce the link as "Gianfilippo Cisternino Gianfilippo Cisternino".
-        pages = list(DOCS.glob("*.html")) + list((DOCS / "it").glob("*.html"))
-        self.assertGreaterEqual(len(pages), 10)
+        pages = [p for d in ("", "it", "es", "fr", "de") for p in (DOCS / d).glob("*.html")]
+        self.assertGreaterEqual(len(pages), 21)
         for path in pages:
             html = path.read_text(encoding="utf-8")
             m = re.search(r'<a class="site-brand"[^>]*>(.*?)</a>', html, flags=re.S)
@@ -556,7 +586,7 @@ class AssetCacheBustTests(unittest.TestCase):
         self.assertNotIn("fetch(new URL('prices.json', script.src).href", js)
 
     def test_all_pages_share_one_asset_version(self):
-        pages = list(DOCS.glob("*.html")) + list((DOCS / "it").glob("*.html"))
+        pages = [p for d in ("", "it", "es", "fr", "de") for p in (DOCS / d).glob("*.html")]
         versions = set()
         for path in pages:
             versions |= set(re.findall(r'assets/[\w.-]+\.(?:js|css)\?v=(\w+)', path.read_text(encoding="utf-8")))
@@ -590,8 +620,8 @@ class TagBalanceParser(HTMLParser):
 class TagBalanceTests(unittest.TestCase):
     def test_every_page_has_balanced_tags(self):
         # Regression (T-889 N): docs/index.html closed the hero with two </header>.
-        pages = list(DOCS.glob("*.html")) + list((DOCS / "it").glob("*.html"))
-        self.assertGreaterEqual(len(pages), 10)
+        pages = [p for d in ("", "it", "es", "fr", "de") for p in (DOCS / d).glob("*.html")]
+        self.assertGreaterEqual(len(pages), 21)
         for path in pages:
             t = TagBalanceParser()
             t.feed(path.read_text(encoding="utf-8"))
@@ -852,6 +882,145 @@ class TableViewProTests(unittest.TestCase):
             (DOCS / "it" / "come-monitorare-il-patrimonio-netto-senza-excel.html", "vista tabella"),
         ):
             self.assertIn(needle, self._text(path), path)
+
+
+def page_texts(path):
+    """Text runs and text attributes of a page, one entry per run."""
+    s = re.sub(r"<(script|style|svg)\b.*?</\1>|<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
+    runs = re.split(r"<[^>]+>", s)
+    runs += re.findall(r'\b(?:alt|aria-label|title|data-chip|data-label-[a-z-]+)="([^"]*)"', s)
+    runs += re.findall(r'<meta (?:name|property)="(?:description|keywords|(?:og|twitter):(?:title|description|image:alt))" content="([^"]*)"', s)
+    return {" ".join(html.unescape(r).split()) for r in runs}
+
+
+class TranslatedPageTests(unittest.TestCase):
+    """Home, support and privacy in the five languages, as published (T-941)."""
+
+    # Names, plus words that are the same in the two languages.
+    SAME = {"App Store", "Apps", "Deutsch", "English", "Español", "Français", "Italiano", "Gianfilippo Cisternino", "GitHub",
+            "Holdings", "LLMs.txt", "Pro", "Yahoo Finance", "Anthropic, PBC", "iCloud.it.cisternino.Holdings",
+            "gianfilippo.cisternino@gmail.com", "© 2026 Gianfilippo Cisternino", "iOS/iPadOS 18.6+ · macOS 15.6+",
+            "iPhone (iOS 18.6+), iPad (iPadOS 18.6+), Mac (macOS 15.6+)"}
+    SAME_IN = {"es": {"Gratis", "Gratis; Holdings Pro"}, "fr": {"FAQ", "Guides", "Menu", "Questions", "Contact", "Diagnostics"},
+               "de": {"FAQ", "Support", "Support & FAQ"}}
+
+    def each(self):
+        for page in gen.PAGES:
+            for lang in SITE_LANGS:
+                yield page, lang, gen.out_path(lang, page)
+
+    def test_every_page_declares_its_language_and_url(self):
+        for page, lang, path in self.each():
+            s = path.read_text(encoding="utf-8")
+            self.assertIn(f'<html lang="{lang}">', s, path)
+            self.assertEqual(parse(path).canonical, gen.url(lang, page), path)
+            self.assertIn(f'<meta property="og:url" content="{gen.url(lang, page)}">', s, path)
+
+    def test_hreflang_is_reciprocal_on_the_three_pages(self):
+        for page, lang, path in self.each():
+            expected = {l: gen.url(l, page) for l in SITE_LANGS} | {"x-default": gen.url("en", page)}
+            self.assertEqual(parse(path).alternates, expected, path)
+
+    def test_language_menu_links_the_same_page_in_every_language(self):
+        for page, lang, path in self.each():
+            menu = re.search(r'<details class="site-lang">.*?</details>', path.read_text(encoding="utf-8"), re.S).group(0)
+            links = dict(re.findall(r'<a href="([^"]*)" hreflang="([a-z]+)"', menu))
+            targets = {l: (path.parent / h / ("index.html" if h.endswith("/") else "")).resolve() for h, l in links.items()}
+            self.assertEqual(targets, {l: gen.out_path(l, page).resolve() for l in SITE_LANGS}, path)
+            self.assertEqual(re.findall(r'hreflang="([a-z]+)"[^>]*aria-current', menu), [lang], path)
+
+    def test_no_english_or_italian_text_is_left(self):
+        for page in gen.PAGES:
+            others = page_texts(gen.out_path("en", page)) | page_texts(gen.out_path("it", page))
+            for lang in gen.BUILT:
+                left = {t for t in page_texts(gen.out_path(lang, page)) & others if re.search(r"[A-Za-z]{3}", t)}
+                self.assertEqual(left - self.SAME - self.SAME_IN[lang], set(), f"{lang} {page}")
+
+    def test_every_local_link_and_file_exists(self):
+        pages = [p for d in ("", "it", "es", "fr", "de") for p in (DOCS / d).glob("*.html")]
+        for path in pages:
+            s = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
+            refs = re.findall(r'(?<![\w-])(?:href|src|poster|data-src-land|data-src-reel)="([^"]*)"', s)
+            for srcset in re.findall(r'srcset="([^"]*)"', s):
+                refs += [c.split()[0] for c in srcset.split(",")]
+            refs += re.findall(re.escape(BASE) + r"[^\s\"'<]*", s)
+            for ref in set(refs):
+                if ref.startswith(BASE):
+                    target, base = "/" + ref[len(BASE):], DOCS
+                elif re.match(r"[a-z]+:|//", ref):
+                    continue
+                else:
+                    target, base = ref, path.parent
+                name, _, anchor = target.partition("#")
+                name = unquote(name.split("?")[0])
+                file = (base / name.lstrip("/")).resolve() if name else path
+                if file.is_dir():
+                    file /= "index.html"
+                self.assertTrue(file.is_file(), f"{path.relative_to(DOCS)}: {ref}")
+                if anchor and file.suffix == ".html" and not ref.startswith(BASE):  # JSON-LD @id anchors are only names
+                    self.assertRegex(file.read_text(encoding="utf-8"), rf'\bid="{re.escape(anchor)}"', f"{path.relative_to(DOCS)}: {ref}")
+
+    def test_home_uses_screenshots_in_its_language(self):
+        for lang in gen.BUILT:
+            shots = set(re.findall(r"screenshots/([\w-]+)\.webp", gen.out_path(lang, "home").read_text(encoding="utf-8")))
+            foreign = {n for n in shots if not n.endswith("-" + lang) and not gen.ENGLISH_ONLY_SHOTS.match(n)}
+            self.assertEqual(foreign, set(), lang)
+            self.assertGreaterEqual(len([n for n in shots if n.endswith("-" + lang)]), 10, lang)
+
+    def test_static_and_jsonld_prices_are_those_of_the_storefront(self):
+        table = json.loads((ASSETS / "prices.json").read_text(encoding="utf-8"))["countries"]
+        for lang, cc in gen.STOREFRONT.items():
+            for page in ("home", "support"):
+                path = gen.out_path(lang, page)
+                body = body_without_scripts(path)
+                self.assertNotRegex(re.sub(r"<[^>]+>", " ", body), r"\$\d", path)
+                found = re.findall(r'data-price="([a-z0-9]+)">([^<]+)<', body)
+                self.assertTrue(found, path)
+                for key, text in found:
+                    if key != "free":
+                        self.assertEqual(text, f"{table[cc]['p'][key]:.2f}".replace(".", ",") + "\u00a0€", (path, key))
+            app = next(n for n in ld_nodes(parse(gen.out_path(lang, "home"))) if n.get("offers"))
+            offers = {(float(o["price"]), o["priceCurrency"]) for o in app["offers"]}
+            self.assertTrue({(table[cc]["p"][k], "EUR") for k in ("pro", "c1", "monthly")} <= offers, lang)
+
+    def test_faq_jsonld_matches_the_visible_faq(self):
+        for lang in gen.BUILT:
+            p = parse(gen.out_path(lang, "home"))
+            faq = next(n for n in ld_nodes(p) if n.get("@type") == "FAQPage")
+            norm = lambda s: " ".join(s.split())
+            self.assertEqual([(norm(q["name"]), norm(q["acceptedAnswer"]["text"])) for q in faq["mainEntity"]],
+                             [(norm(q), norm(a)) for q, a in p.faq], lang)
+
+    def test_site_and_author_have_one_url_in_every_language(self):
+        # Regression: the es, fr and de pages gave the shared #website and #author entities their own url,
+        # so one @id had several addresses. Italian already used the English ones.
+        for lang in SITE_LANGS:
+            nodes = {n.get("@id"): n for n in ld_nodes(parse(gen.out_path(lang, "home")))}
+            self.assertEqual(nodes[BASE + "#website"]["url"], BASE, lang)
+            self.assertEqual(nodes[BASE + "#author"]["url"], BASE + "#about", lang)
+
+    def test_face_id_answer_names_the_switch_as_the_app_does(self):
+        # Regression: es and fr sent people to "Biometric lock", a label the app shows only without biometrics.
+        labels = {"es": "Bloquear con {}", "fr": "Verrouiller avec {}", "de": "Mit {} sperren"}
+        for lang, label in labels.items():
+            s = gen.out_path(lang, "support").read_text(encoding="utf-8")
+            for name in ("Face ID", "Touch ID"):
+                self.assertIn(label.format(name), s, (lang, name))
+
+    def test_sitemap_lists_the_fifteen_pages_once_with_alternates(self):
+        entries = re.findall(r"<url>.*?</url>", (DOCS / "sitemap.xml").read_text(encoding="utf-8"), re.S)
+        for page, lang, path in self.each():
+            mine = [e for e in entries if f"<loc>{gen.url(lang, page)}</loc>" in e]
+            self.assertEqual(len(mine), 1, path)
+            self.assertEqual(dict(re.findall(r'hreflang="([\w-]+)" href="([^"]+)"', mine[0])), parse(path).alternates, path)
+
+    def test_third_party_sharing_point_names_the_data_sources(self):
+        # Regression: the point said data goes to nobody but Firebase, Cloudflare and Anthropic,
+        # while the section below lists Yahoo Finance, the fund issuers and the ECB.
+        for lang in SITE_LANGS:
+            s = gen.out_path(lang, "privacy").read_text(encoding="utf-8")
+            point = next(li for li in re.findall(r"<li>.*?</li>", s, re.S) if "Cloudflare" in li and "Anthropic" in li and "Firebase" in li)
+            self.assertEqual(re.findall(r'href="#([\w-]+)"', point), ["data-sources", "ai-analysis"], lang)
 
 
 if __name__ == "__main__":
@@ -1194,3 +1363,155 @@ class PromoVideoTests(unittest.TestCase):
         r = self.run_harness(portrait=False, reduce=True, scenario="view")
         self.assertFalse(r["hasIO"])                                # no observer, so nothing can start by itself
         self.assertEqual(r["final"], [])
+
+
+SITE_LANGS = ["en", "it", "es", "fr", "de"]
+PRIVACY_PAGE = {"en": "privacy.html", "it": "privacy.html", "es": "privacidad.html",
+                "fr": "confidentialite.html", "de": "datenschutz.html"}
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class CookieBannerTests(unittest.TestCase):
+    """The banner speaks the page's language and links to the privacy page next to that page."""
+
+    HARNESS = r"""
+    const fs = require('fs'), vm = require('vm');
+    const [file, lang, path] = process.argv.slice(1);
+    const made = [];
+    const el = () => { const n = { children: [], setAttribute(k, v) { this[k] = v; }, addEventListener() {},
+                                   appendChild(c) { this.children.push(c); return c; } }; made.push(n); return n; };
+    const sandbox = { location: { pathname: path }, localStorage: { getItem: () => null, setItem() {} },
+      document: { documentElement: { lang }, readyState: 'complete', head: el(), body: el(),
+                  createElement: (tag) => Object.assign(el(), { tag }), createTextNode: (text) => ({ text }) } };
+    sandbox.window = sandbox; vm.createContext(sandbox);
+    vm.runInContext(fs.readFileSync(file, 'utf8'), sandbox);
+    const link = made.find((n) => n.tag === 'a');
+    console.log(JSON.stringify([link.href, link.textContent, made.find((n) => n.role === 'dialog')['aria-label']]));
+    """
+
+    def banner(self, lang, path):
+        out = subprocess.run(["node", "-e", self.HARNESS, str(ASSETS / "analytics.js"), lang, path],
+                             capture_output=True, text=True, check=True).stdout
+        return json.loads(out)
+
+    def test_italian_pages_link_to_the_italian_privacy_page(self):
+        # Regression: under /it/ the banner linked to ../privacy.html, the English policy.
+        self.assertEqual(self.banner("it", "/macos-holdings-app/it/supporto.html")[0], "privacy.html")
+
+    def test_every_language_has_its_own_banner(self):
+        labels = set()
+        for lang in SITE_LANGS:
+            href, _, label = self.banner(lang, f"/macos-holdings-app/{lang}/")
+            self.assertEqual(href, PRIVACY_PAGE[lang], lang)
+            labels.add(label)
+        self.assertEqual(len(labels), len(SITE_LANGS))
+
+
+class NewLanguageAssetTests(unittest.TestCase):
+    """es, fr, de: scripts, language menu style and screenshots (T-941)."""
+
+    def test_scripts_know_every_language(self):
+        prices = (ASSETS / "prices.js").read_text(encoding="utf-8")
+        site = (ASSETS / "site.js").read_text(encoding="utf-8")
+        landing = (ASSETS / "landing.js").read_text(encoding="utf-8")
+        for lang in ("es", "fr", "de"):
+            self.assertRegex(prices, rf"\n        {lang}: '[^\n]*\{{country\}}", lang)
+            self.assertIn(f"{lang}: '{lang}/'", site, lang)
+            self.assertRegex(landing, rf"dotLabel = \(\{{.*\b{lang}: '", lang)
+
+    def test_language_menu_is_styled(self):
+        css = (ASSETS / "site.css").read_text(encoding="utf-8")
+        self.assertIn(".site-header .site-lang ul", css)
+        self.assertIn(".site-header .site-lang summary::-webkit-details-marker", css)
+
+    def test_language_menu_stays_on_the_right_on_small_screens(self):
+        # Regression: `details.site-lang { margin: 0 }` outranked the mobile `.site-lang { margin-left: auto }`,
+        # so under 700 px the menu and the menu button sat next to the name instead of at the right edge.
+        css = (ASSETS / "site.css").read_text(encoding="utf-8")
+        mobile = css.split("@media (max-width: 700px)", 1)[1]
+        self.assertRegex(mobile, r"\.site-header details\.site-lang\s*\{[^}]*margin-left:\s*auto")
+
+    def test_long_german_title_fits_a_phone(self):
+        # Regression: "Datenschutzerklärung" at 40px made the German privacy page 414px wide on a 390px screen.
+        css = (ASSETS / "article.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.header h1 \{ overflow-wrap: break-word")
+        vw = float(re.search(r":lang\(de\) \.header h1 \{ font-size: min\(40px, ([\d.]+)vw\)", css).group(1))
+        for width in (320, 375, 390, 430):  # the word is 9.75 times as wide as its font size; 24px side padding
+            self.assertLessEqual(9.75 * vw * width / 100, width - 48, width)
+
+    def test_every_translated_shot_exists_and_stays_light(self):
+        names = [f"iphone-{i}" for i in range(1, 8)] + [f"mac-{i}" for i in range(1, 6)]
+        names += ["goal-fire-iphone", "goals-gallery-iphone"]
+        for lang in ("es", "fr", "de"):
+            for name in names:
+                path = ASSETS / "screenshots" / f"{name}-{lang}.webp"
+                self.assertTrue(path.exists(), path.name)
+                self.assertLess(path.stat().st_size, 60_000, path.name)
+
+
+sys.path.insert(0, str(DOCS.parent / "tools"))
+try:
+    import build_l10n as gen
+finally:
+    sys.path.pop(0)
+
+
+class L10nGeneratorTests(unittest.TestCase):
+    """tools/build_l10n.py, run in memory: nothing is written."""
+
+    @staticmethod
+    def translator(table, lang="de"):
+        t = gen.Translator(lang)
+        t.table = table
+        t.plain = {t.fill_us(gen.plain(k)): k for k in table}
+        return t
+
+    def run_main(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(sys, "argv", ["build_l10n.py", *args]), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            return gen.main(), out.getvalue(), err.getvalue()
+
+    def test_pages_on_disk_are_up_to_date(self):
+        code, out, err = self.run_main("--check")
+        self.assertEqual((code, out, err), (0, "", ""))
+
+    def test_missing_translation_stops_the_build_before_writing(self):
+        original = gen.Translator.__init__
+
+        def without_one(t, lang):
+            original(t, lang)
+            t.table.pop("Privacy Policy")
+
+        with mock.patch.object(gen.Translator, "__init__", without_one), \
+                mock.patch.object(Path, "write_text") as write:
+            code, _, err = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("de: no translation for: Privacy Policy", err)
+        write.assert_not_called()
+
+    def test_changed_tags_or_prices_in_a_translation_are_refused(self):
+        source = '<p>Read <a href="x.html">this</a> now</p>'
+        ok = self.translator({"Read <a1>this</a1> now": "Lies jetzt <a1>das</a1>"})
+        self.assertEqual(ok.body(source), '<p>Lies jetzt <a href="x.html">das</a></p>')
+        with self.assertRaises(SystemExit):
+            self.translator({"Read <a1>this</a1> now": "Lies das jetzt"}).body(source)
+        with self.assertRaises(SystemExit):
+            self.translator({"Only {pro} once": "Nur einmal"}).body('<p>Only <span data-price="pro">$19.99</span> once</p>')
+
+    def test_jsonld_string_with_a_price_uses_the_storefront_and_is_marked_used(self):
+        t = self.translator({"Pro costs {pro}, once.": "Pro kostet einmalig {pro}."})
+        self.assertEqual(gen.norm(t.ld_string("Pro costs $19.99, once.")), "Pro kostet einmalig 22,99 €.")
+        self.assertEqual(t.used, set(t.table))
+        self.assertEqual(t.missing, [])
+
+    def test_no_translation_is_missing_or_reported_unused(self):
+        # Regression: strings found only in the JSON-LD were translated but not marked as used,
+        # so the generator reported them as unused and refused to write any page.
+        for lang in gen.BUILT:
+            t = gen.Translator(lang)
+            for page in gen.PAGES:
+                english = gen.out_path("en", page).read_text(encoding="utf-8")
+                gen.build(gen.shared(english, "en", page), lang, page, t)
+            self.assertEqual(t.missing, [], lang)
+            self.assertEqual([k for k in t.table if k not in t.used], [], lang)

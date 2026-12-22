@@ -54,7 +54,7 @@
 
     // ---- rotating screenshots -------------------------------------------------
     var chip = document.querySelector('.hero-chip span');
-    var dotLabel = lang === 'it' ? 'Mostra schermata ' : 'Show screen ';
+    var dotLabel = ({ it: 'Mostra schermata ', es: 'Mostrar pantalla ', fr: 'Afficher l’écran ', de: 'Bildschirm anzeigen ' })[lang] || 'Show screen ';
     document.querySelectorAll('.screen[data-rotate]').forEach(function (screen, gi) {
         var shots = Array.prototype.slice.call(screen.querySelectorAll('.shot'));
         if (shots.length < 2) return;
