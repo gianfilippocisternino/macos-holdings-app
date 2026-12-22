@@ -18,6 +18,12 @@ from urllib.parse import unquote
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 BASE = "https://gianfilippocisternino.github.io/macos-holdings-app/"
+sys.path.insert(0, str(DOCS.parent / "tools"))
+try:
+    import build_l10n as gen
+finally:
+    sys.path.pop(0)
+
 PAGES = {"en": DOCS / "index.html", "it": DOCS / "it" / "index.html"}
 ARTICLES = [
     DOCS / "how-to-track-net-worth-without-a-spreadsheet.html",
@@ -894,18 +900,21 @@ def page_texts(path):
 
 
 class TranslatedPageTests(unittest.TestCase):
-    """Home, support and privacy in the five languages, as published (T-941)."""
+    """The pages published in the five languages (T-941; the guides once out of gen.PENDING, T-942)."""
 
     # Names, plus words that are the same in the two languages.
     SAME = {"App Store", "Apps", "Deutsch", "English", "Español", "Français", "Italiano", "Gianfilippo Cisternino", "GitHub",
             "Holdings", "LLMs.txt", "Pro", "Yahoo Finance", "Anthropic, PBC", "iCloud.it.cisternino.Holdings",
             "gianfilippo.cisternino@gmail.com", "© 2026 Gianfilippo Cisternino", "iOS/iPadOS 18.6+ · macOS 15.6+",
-            "iPhone (iOS 18.6+), iPad (iPadOS 18.6+), Mac (macOS 15.6+)"}
+            "iPhone (iOS 18.6+), iPad (iPadOS 18.6+), Mac (macOS 15.6+)",
+            # The guides: product names, file names and the CSV columns the app reads.
+            "Empower (Personal Capital)", "Monarch Money", "Kubera", "Web", "Holdings Pro", "holdings-import-example.csv", ".csv",
+            "YYYY-MM-DD", "Quantity, Unit Price"} | set(gen.CSV_COLUMNS)
     SAME_IN = {"es": {"Gratis", "Gratis; Holdings Pro"}, "fr": {"FAQ", "Guides", "Menu", "Questions", "Contact", "Diagnostics"},
                "de": {"FAQ", "Support", "Support & FAQ"}}
 
     def each(self):
-        for page in gen.PAGES:
+        for page in gen.live():
             for lang in SITE_LANGS:
                 yield page, lang, gen.out_path(lang, page)
 
@@ -916,7 +925,7 @@ class TranslatedPageTests(unittest.TestCase):
             self.assertEqual(parse(path).canonical, gen.url(lang, page), path)
             self.assertIn(f'<meta property="og:url" content="{gen.url(lang, page)}">', s, path)
 
-    def test_hreflang_is_reciprocal_on_the_three_pages(self):
+    def test_hreflang_is_reciprocal(self):
         for page, lang, path in self.each():
             expected = {l: gen.url(l, page) for l in SITE_LANGS} | {"x-default": gen.url("en", page)}
             self.assertEqual(parse(path).alternates, expected, path)
@@ -930,7 +939,7 @@ class TranslatedPageTests(unittest.TestCase):
             self.assertEqual(re.findall(r'hreflang="([a-z]+)"[^>]*aria-current', menu), [lang], path)
 
     def test_no_english_or_italian_text_is_left(self):
-        for page in gen.PAGES:
+        for page in gen.live():
             others = page_texts(gen.out_path("en", page)) | page_texts(gen.out_path("it", page))
             for lang in gen.BUILT:
                 left = {t for t in page_texts(gen.out_path(lang, page)) & others if re.search(r"[A-Za-z]{3}", t)}
@@ -1001,13 +1010,15 @@ class TranslatedPageTests(unittest.TestCase):
 
     def test_face_id_answer_names_the_switch_as_the_app_does(self):
         # Regression: es and fr sent people to "Biometric lock", a label the app shows only without biometrics.
-        labels = {"es": "Bloquear con {}", "fr": "Verrouiller avec {}", "de": "Mit {} sperren"}
+        # English said it too, until T-942.
+        labels = {"en": "Lock with {}", "it": "Blocca con Face ID / Touch ID", "es": "Bloquear con {}", "fr": "Verrouiller avec {}", "de": "Mit {} sperren"}
         for lang, label in labels.items():
             s = gen.out_path(lang, "support").read_text(encoding="utf-8")
             for name in ("Face ID", "Touch ID"):
                 self.assertIn(label.format(name), s, (lang, name))
+            self.assertNotIn("Biometric lock.", s, lang)
 
-    def test_sitemap_lists_the_fifteen_pages_once_with_alternates(self):
+    def test_sitemap_lists_every_page_once_with_alternates(self):
         entries = re.findall(r"<url>.*?</url>", (DOCS / "sitemap.xml").read_text(encoding="utf-8"), re.S)
         for page, lang, path in self.each():
             mine = [e for e in entries if f"<loc>{gen.url(lang, page)}</loc>" in e]
@@ -1065,6 +1076,8 @@ EXCEL_GUIDES = {
     "en": DOCS / "import-net-worth-from-excel.html",
     "it": DOCS / "it" / "importare-patrimonio-da-excel.html",
 }
+if "guide-excel" in gen.live():
+    EXCEL_GUIDES |= {l: gen.out_path(l, "guide-excel") for l in gen.BUILT}
 CSV_HEADER = "Asset Name,Category,Ticker,Currency,Date,Total Value,Quantity,Unit Price,Notes"
 CATEGORIES = ["Cash", "Stocks", "Bonds", "Funds", "Commodities", "Crypto", "Pension", "RealEstate",
               "EquityStakes", "PhysicalAssets", "Vehicles", "Receivables", "Debts"]
@@ -1092,6 +1105,11 @@ class ExcelGuideTests(unittest.TestCase):
     def test_prompt_has_the_placeholder_the_text_refers_to(self):
         self.assertIn("[PASTE YOUR SPREADSHEET HERE]", self.prompt("en"))
         self.assertIn("[INCOLLA QUI IL TUO FOGLIO]", self.prompt("it"))
+
+    def test_the_line_to_replace_is_the_one_in_the_prompt(self):
+        for lang, path in EXCEL_GUIDES.items():
+            named = re.findall(r"<code>(\[[^<]*\])</code>", path.read_text(encoding="utf-8"))
+            self.assertEqual(named, [self.prompt(lang).strip().splitlines()[-1]], lang)
 
     def test_copy_button_targets_the_prompt(self):
         for lang, path in EXCEL_GUIDES.items():
@@ -1138,10 +1156,10 @@ class ExcelGuideTests(unittest.TestCase):
     def test_guides_declare_matching_alternates_and_canonical(self):
         for lang, path in EXCEL_GUIDES.items():
             p = parse(path)
-            url = BASE + ("" if lang == "en" else "it/") + path.name
+            url = gen.url(lang, "guide-excel")
             self.assertEqual(p.canonical, url)
             self.assertEqual(p.alternates.get(lang), url)
-            self.assertEqual(set(p.alternates), {"en", "it", "x-default"})
+            self.assertEqual(set(p.alternates), set(EXCEL_GUIDES) | {"x-default"})
             self.assertEqual(p.h1, 1)
             types = {n.get("@type") for n in ld_nodes(p)}
             self.assertTrue({"HowTo", "Article"} <= types, (lang, types))
@@ -1449,12 +1467,6 @@ class NewLanguageAssetTests(unittest.TestCase):
                 self.assertLess(path.stat().st_size, 60_000, path.name)
 
 
-sys.path.insert(0, str(DOCS.parent / "tools"))
-try:
-    import build_l10n as gen
-finally:
-    sys.path.pop(0)
-
 
 class L10nGeneratorTests(unittest.TestCase):
     """tools/build_l10n.py, run in memory: nothing is written."""
@@ -1510,8 +1522,114 @@ class L10nGeneratorTests(unittest.TestCase):
         # so the generator reported them as unused and refused to write any page.
         for lang in gen.BUILT:
             t = gen.Translator(lang)
-            for page in gen.PAGES:
+            for page in gen.live():
                 english = gen.out_path("en", page).read_text(encoding="utf-8")
                 gen.build(gen.shared(english, "en", page), lang, page, t)
             self.assertEqual(t.missing, [], lang)
             self.assertEqual([k for k in t.table if k not in t.used], [], lang)
+
+    def fake_build(self, pending=frozenset()):
+        """Runs the generator with the guides live and every string "translated" to § + English: {path: text}."""
+        with mock.patch.object(gen, "PENDING", pending):
+            original, written = gen.Translator.__init__, {}
+            def seen(table):
+                t = self.translator(table, "es")
+                for page in gen.PAGES:
+                    gen.build(gen.shared(gen.out_path("en", page).read_text(encoding="utf-8"), "en", page), "es", page, t)
+                return t
+
+            table = {k: "§" + k for k in seen({}).missing}
+            used = seen(table).used  # a JSON-LD answer takes the translation of the visible one
+            table = {k: v for k, v in table.items() if k in used}
+
+            def fake(t, lang):
+                original(t, lang)
+                t.table = table
+                t.plain = {t.fill_us(gen.plain(k)): k for k in table}
+
+            with mock.patch.object(gen.Translator, "__init__", fake), mock.patch.object(Path, "mkdir"), \
+                    mock.patch.object(Path, "write_text", autospec=True, side_effect=lambda p, s, **_: written.update({p: s})):
+                code, _, err = self.run_main()
+            self.assertEqual((code, err), (0, ""))
+        return written
+
+    def test_guides_are_complete_in_every_language_once_live(self):
+        # Every visible text, text attribute, meta and JSON-LD string of the guides goes through the translations.
+        written = self.fake_build()
+        same = TranslatedPageTests.SAME
+        for page in (p for p in gen.PAGES if p.startswith("guide-")):
+            alternates = {l: gen.url(l, page) for l in SITE_LANGS} | {"x-default": gen.url("en", page)}
+            for lang in SITE_LANGS:
+                s = written[gen.out_path(lang, page)]
+                p = PageParser()
+                p.feed(s)
+                self.assertEqual((p.alternates, p.canonical), (alternates, gen.url(lang, page)), (lang, page))
+                self.assertEqual(len(re.findall(r'<li><a href="[^"]*" hreflang="[a-z]+"', s)), 5, (lang, page))
+                if lang not in gen.BUILT:
+                    continue
+                self.assertNotIn('hreflang="en">', re.sub(r'<link [^>]*>', "", s).replace(' lang="en">', ""), (lang, page))
+                for other in gen.PAGES:
+                    if other != "home":
+                        self.assertNotIn(f'"../{gen.PAGES[other]["en"]}"', s.replace(f'"{gen.rel(lang, "en", other)}" hreflang', ""))
+                text = re.sub(r"<(script|style|svg)\b.*?</\1>", "", s, flags=re.S)
+                attrs = re.findall(r'\b(?:alt|aria-label|data-copied|data-failed)="([^"]*)"', text)
+                attrs += re.findall(r'<meta (?:name|property)="(?:description|og:title|og:description)" content="([^"]*)"', text)
+                blocks = [html.unescape(b) for b in re.split(r"</?(?!(?:a|span|strong|em|code|br)\b)[a-z][^>]*>", text.split("<body>")[1])]
+                for run in attrs + [gen.plain(b).strip() for b in blocks]:
+                    if re.search(r"[A-Za-z]{2}", run) and run not in same | {f"{gen.MENU_LABEL[lang]}: {gen.NAMES[lang]}"}:
+                        self.assertIn("§", run, (lang, page))
+                for key, value in self.ld_strings(p.jsonld):
+                    if key in ("headline", "description", "text", "name") and value not in same:
+                        self.assertTrue(value.startswith("§"), (lang, page, key, value))
+                    if key in ("item", "mainEntityOfPage") or key == "url" and "#step" in value:
+                        self.assertIn(value.partition("#")[0], (gen.url(lang, page), gen.url(lang, "home")))
+        sitemap = written[DOCS / "sitemap.xml"]
+        locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
+        self.assertEqual(sorted(locs), sorted(gen.url(l, p) for p in gen.PAGES for l in SITE_LANGS))
+
+    def ld_strings(self, node, key=None):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                yield from self.ld_strings(v, k)
+        elif isinstance(node, list):
+            for v in node:
+                yield from self.ld_strings(v, key)
+        elif isinstance(node, str):
+            yield key, node
+
+    def test_prompt_keeps_its_lines_indent_and_bullets(self):
+        written = self.fake_build()
+        prompt = lambda s: re.search(r'<pre id="prompt-text"[^>]*>(.*?)</pre>', s, re.S).group(1)
+        english = prompt(EXCEL_GUIDES["en"].read_text(encoding="utf-8"))
+        for lang in gen.BUILT:
+            translated = prompt(written[gen.out_path(lang, "guide-excel")])
+            self.assertNotEqual(translated, english)
+            self.assertEqual(translated.replace("§", ""), english, lang)
+
+    def test_words_the_importer_reads_cannot_be_translated(self):
+        line = "<pre>\n  RealEstate (houses)\n- First line, exactly: %s\n</pre>" % CSV_HEADER
+        first = "First line, exactly: " + CSV_HEADER
+        good = {"RealEstate (houses)": "RealEstate (Häuser)", first: "Erste Zeile, genau: " + CSV_HEADER}
+        self.assertEqual(self.translator(good).body(line), "<pre>\n  RealEstate (Häuser)\n- Erste Zeile, genau: %s\n</pre>" % CSV_HEADER)
+        for bad in ({"RealEstate (houses)": "Immobilien (Häuser)"}, {first: "Erste Zeile: " + CSV_HEADER.replace(",", ", ")}):
+            with self.assertRaises(SystemExit):
+                self.translator(good | bad).body(line)
+        with self.assertRaises(SystemExit):
+            self.translator({"“Date” is wrong": "„Datum“ ist falsch"}).body("<p>“Date” is wrong</p>")
+
+    def test_pending_pages_are_listed_but_never_written(self):
+        guides = {p for p in gen.PAGES if p.startswith("guide-")}
+        written = self.fake_build(pending=guides)
+        self.assertEqual([str(p) for p in written for g in guides for l in SITE_LANGS if p == gen.out_path(l, g)], [])
+        self.assertIn('href="../import-net-worth-from-excel.html" hreflang="en"', written[gen.out_path("es", "support")])
+        # A string missing only from a pending page is listed and does not stop the build of the others.
+        with mock.patch.object(gen, "PENDING", guides), mock.patch.object(Path, "write_text"):
+            original = gen.Translator.__init__
+
+            def without_one(t, lang):
+                original(t, lang)
+                t.table.pop("The five steps", None)
+
+            with mock.patch.object(gen.Translator, "__init__", without_one):
+                self.assertIn("\nThe five steps\n", self.run_main("--missing")[1])
+                self.assertEqual(self.run_main()[0], 0)

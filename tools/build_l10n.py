@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Builds the Spanish, French and German pages (home, support, privacy) from the English ones.
+"""Builds the Spanish, French and German pages (home, support, privacy, guides) from the English ones.
 
     python3 tools/build_l10n.py            write docs/{es,fr,de}/ and refresh the shared blocks
     python3 tools/build_l10n.py --check    exit 1 if anything on disk is not up to date
     python3 tools/build_l10n.py --missing  list the English strings without a translation
 
-The English page is the template: edit docs/index.html, support.html or privacy.html, add the
+The English page is the template: edit it (docs/index.html, support.html, a guide…), add the
 new strings to tools/l10n/<lang>.json, run this script. A missing or unused string is an error, so a
 page can never be published half translated. The Italian pages are written by hand.
 
@@ -14,7 +14,10 @@ shortened to <a1>, <span2>… and in-app prices to {pro}, {c1}, {c3}, {c5}, {c10
 {yearly}: the amounts come from docs/assets/prices.json for the language's own storefront.
 
 In all five languages the script also owns the hreflang links, the og:locale tags, the language
-menu, the footer language links and the sitemap entries of the three pages.
+menu, the footer language links and the sitemap entries of every page.
+
+A page in PENDING is not translated yet: it stays as it is on disk, in English and Italian only.
+Its strings are listed by --missing. Once they are all translated, take it out of PENDING.
 """
 import argparse
 import html
@@ -36,19 +39,37 @@ PAGES = {
     "home": {"en": "index.html", "it": "index.html", "es": "index.html", "fr": "index.html", "de": "index.html"},
     "support": {"en": "support.html", "it": "supporto.html", "es": "soporte.html", "fr": "assistance.html", "de": "support.html"},
     "privacy": {"en": "privacy.html", "it": "privacy.html", "es": "privacidad.html", "fr": "confidentialite.html", "de": "datenschutz.html"},
+    "guide-spreadsheet": {"en": "how-to-track-net-worth-without-a-spreadsheet.html", "it": "come-monitorare-il-patrimonio-netto-senza-excel.html",
+                          "es": "controlar-patrimonio-neto-sin-excel.html", "fr": "suivre-patrimoine-net-sans-excel.html",
+                          "de": "nettovermoegen-ohne-excel-verfolgen.html"},
+    "guide-mac": {"en": "best-private-net-worth-tracker-for-mac.html", "it": "migliore-app-patrimonio-netto-privata-per-mac.html",
+                  "es": "mejor-app-privada-patrimonio-neto-para-mac.html", "fr": "meilleure-app-privee-patrimoine-net-pour-mac.html",
+                  "de": "beste-private-nettovermoegen-app-fuer-mac.html"},
+    "guide-excel": {"en": "import-net-worth-from-excel.html", "it": "importare-patrimonio-da-excel.html",
+                    "es": "importar-patrimonio-neto-desde-excel.html", "fr": "importer-patrimoine-net-depuis-excel.html",
+                    "de": "nettovermoegen-aus-excel-importieren.html"},
 }
+PENDING = {"guide-spreadsheet", "guide-mac", "guide-excel"}
 US_PRICES = {"$19.99": "pro", "$3.99": "c1", "$7.99": "c3", "$10.99": "c5", "$18.99": "c10", "$4.99": "monthly", "$45.99": "yearly"}
 # Screenshots that exist only in English: the iPad ones in landscape, the iPhone Duo ones and the AI report.
 ENGLISH_ONLY_SHOTS = re.compile(r"(ipad-landscape-|duo-|advisor-)")
 
 INLINE = {"a", "span", "strong", "em", "code", "br"}
 TAG = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b((?:[^>\"']|\"[^\"]*\"|'[^']*')*)>")
-TEXT_ATTRS = re.compile(r'\b(alt|aria-label|data-chip|data-label-[a-z-]+)="([^"]*)"')
+TEXT_ATTRS = re.compile(r'\b(alt|aria-label|data-chip|data-copied|data-failed|data-label-[a-z-]+)="([^"]*)"')
 TEXT_METAS = re.compile(r'(<meta (?:name|property)="(?:description|keywords|(?:og|twitter):(?:title|description|image:alt))" content=")([^"]*)(")')
 LD_SCRIPT = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 RAW = re.compile(r"<(script|style|svg)\b.*?</\1>|<!--.*?-->", re.S)
+PRE = re.compile(r"(<pre\b[^>]*>)(.*?)(</pre>)", re.S)
+# What the app's CSVImporter reads: the English words work in every app language, translated ones do not.
+CSV_COLUMNS = ["Asset Name", "Category", "Ticker", "Currency", "Date", "Total Value", "Quantity", "Unit Price", "Notes"]
+CSV_CATEGORIES = ["Cash", "Stocks", "Bonds", "Funds", "Commodities", "Crypto", "Pension", "RealEstate", "EquityStakes",
+                  "PhysicalAssets", "Vehicles", "Receivables", "Debts"]
+# Kept in any translation; the words that are also plain English only when quoted or in the prompt to copy.
+CSV_NAMES = re.compile(",".join(CSV_COLUMNS) + r"|(?<=“)(?:Category|Date|Quantity)(?=”)|\b(?:Asset Name|Total Value|Unit Price|RealEstate|EquityStakes|PhysicalAssets)\b")
+CSV_WORDS = re.compile(r"\b(?:" + "|".join(CSV_COLUMNS + CSV_CATEGORIES) + r")\b|-?\d[\d.-]*\d")
 # Text that is the same in every language.
-SAME = re.compile(r"^(Holdings|Gianfilippo Cisternino|GitHub|App Store|→|[\W\d]*)$")
+SAME = re.compile(r"^(Holdings|Gianfilippo Cisternino|GitHub|App Store|→|[\W\d]*|(?:(?:" + "|".join(CSV_COLUMNS) + r")(?:, |$))+)$")
 
 
 def out_path(lang, page):
@@ -58,6 +79,11 @@ def out_path(lang, page):
 def url(lang, page):
     name = PAGES[page][lang]
     return BASE + ("" if lang == "en" else lang + "/") + ("" if name == "index.html" else name)
+
+
+def live():
+    """The pages published in all five languages."""
+    return [p for p in PAGES if p not in PENDING]
 
 
 def rel(src, dst, page):
@@ -106,6 +132,11 @@ class Translator:
             self.missing.append(key)
         return None
 
+    def keeps(self, words, key, value):
+        lost = {w for w in words.findall(key) if w not in value}
+        if lost:
+            raise SystemExit(f"{self.lang}: {sorted(lost)} must stay as they are, the app reads them: {key[:90]}")
+
     # ---- blocks of visible text ----
     def block(self, run):
         """Translates a run of text and inline tags."""
@@ -124,6 +155,7 @@ class Translator:
         found, wanted = (sorted(re.findall(r"</?[a-z]+\d*>|\{[a-z0-9]+\}", x)) for x in (value, key))
         if found != wanted:
             raise SystemExit(f"{self.lang}: tags differ from the English string: {key[:90]}")
+        self.keeps(CSV_NAMES, key, value)
         def price(m):
             return tags[m.group(0)][0] + self.prices[tags[m.group(0)][1]] + "</span>"
         value = re.sub(r"\{[a-z0-9]+\}", lambda m: price(m) if m.group(0) in tags else m.group(0), value)
@@ -136,6 +168,18 @@ class Translator:
         value = self.lookup(us_keys(html.unescape(s)))
         return s if value is None else html.escape(self.fill(value), quote=True).replace("&#x27;", "'")
 
+    def pre(self, m):
+        """Preformatted text (the prompt to copy): one key per line, without its indent and bullet."""
+        def line(l):
+            key = l.group(2)
+            value = None if SAME.match(html.unescape(key)) else self.lookup(key)
+            if value is None:
+                return l.group(0)
+            self.keeps(CSV_NAMES, key, value)
+            self.keeps(CSV_WORDS, key, value)
+            return l.group(1) + value + l.group(3)
+        return m.group(1) + re.sub(r"(?m)^([ \t]*(?:- )?)(\S.*?)([ \t]*)$", line, m.group(2)) + m.group(3)
+
     def body(self, s):
         out, pos, run = [], 0, ""
         def flush():
@@ -147,6 +191,9 @@ class Translator:
             raw = RAW.match(s, pos)
             if raw:
                 flush(); out.append(raw.group(0)); pos = raw.end(); continue
+            pre = PRE.match(s, pos)
+            if pre:
+                flush(); out.append(self.pre(pre)); pos = pre.end(); continue
             m = TAG.match(s, pos)
             if m:
                 if m.group(2).lower() in INLINE:
@@ -320,14 +367,14 @@ def shared(s, lang, page):
 
 
 def sitemap(s):
-    """Rewrites the entries of the three pages, keeping each lastmod; guides stay as they are."""
+    """Rewrites the entries of the live pages, keeping each lastmod; pending ones stay as they are."""
     entries = re.findall(r"  <url>\n.*?  </url>\n", s, flags=re.S)
-    ours = {url(l, p) for p in PAGES for l in LANGS}
+    ours = {url(l, p) for p in live() for l in LANGS}
     loc = lambda e: re.search(r"<loc>(.*?)</loc>", e).group(1)
     lastmod = {loc(e): re.search(r"<lastmod>(.*?)</lastmod>", e).group(1) for e in entries}
     priority = {loc(e): re.search(r"<priority>(.*?)</priority>", e).group(1) for e in entries}
     out = []
-    for page in PAGES:
+    for page in live():
         alts = "".join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>\n'
                        for l, u in [(l, url(l, page)) for l in LANGS] + [("x-default", url("en", page))])
         for l in LANGS:
@@ -345,8 +392,8 @@ def build(source, lang, page, t):
     head = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{t.text(m.group(1))}</title>", head)
     head = TEXT_METAS.sub(lambda m: m.group(1) + t.text(m.group(2)) + m.group(3), head)
     head = re.sub(r'(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url(lang, page), head)
-    # Links: assets and guides are one level up, the three pages have their own name.
-    names = {PAGES[p]["en"]: PAGES[p][lang] for p in ("support", "privacy")}
+    # Links: assets and pending pages (in English) are one level up, live pages have their own name.
+    names = {PAGES[p]["en"]: PAGES[p][lang] for p in live() if p != "home"}
     def link(m):
         attr, target = m.group(1), m.group(2)
         name, sep, anchor = target.partition("#")
@@ -382,18 +429,24 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--missing", action="store_true")
     args = ap.parse_args()
-    files, problems = {}, []
-    for page in PAGES:
+    files, problems, waiting = {}, [], []
+    for page in live():
         for lang in ("en", "it"):
             path = out_path(lang, page)
             files[path] = shared(path.read_text(encoding="utf-8"), lang, page)
     for lang in BUILT:
         t = Translator(lang)
-        for page in PAGES:
+        for page in live():
             files[out_path(lang, page)] = build(files[out_path("en", page)], lang, page, t)
+        published = list(t.missing)
+        # Pending pages are built only to know their strings: nothing of them is written.
+        for page in PAGES:
+            if page in PENDING:
+                build(shared(out_path("en", page).read_text(encoding="utf-8"), "en", page), lang, page, t)
+        waiting.append(f"{lang} {len(t.missing) - len(published)}")
         if args.missing:
             print(f"== {lang}", *t.missing, sep="\n")
-        problems += [f"{lang}: no translation for: {k[:100]}" for k in t.missing]
+        problems += [f"{lang}: no translation for: {k[:100]}" for k in published]
         problems += [f"{lang}: not used by any page: {k[:100]}" for k in t.table if k not in t.used]
     if args.missing:
         return 0
@@ -401,6 +454,8 @@ def main():
         print(*problems, sep="\n", file=sys.stderr)
         return 1
     files[DOCS / "sitemap.xml"] = sitemap((DOCS / "sitemap.xml").read_text(encoding="utf-8"))
+    if PENDING and not args.check:
+        print(f"not written, still in PENDING: {', '.join(sorted(PENDING))} (strings to translate: {', '.join(waiting)})")
     stale = [p for p, s in files.items() if not p.exists() or p.read_text(encoding="utf-8") != s]
     for p in stale:
         print(("not up to date: " if args.check else "written: ") + str(p.relative_to(ROOT)))
