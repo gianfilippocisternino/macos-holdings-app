@@ -19,7 +19,7 @@ Holdings è un'app per il patrimonio netto e il portafoglio sui dispositivi Appl
 - **Valute**: 41, con conversione automatica nella valuta di visualizzazione.
 - **Dove sono i dati**: sul dispositivo e nel database iCloud privato del tuo Apple ID, sincronizzati da Apple CloudKit e cifrati da Apple in transito e a riposo. Non esiste un database Holdings di saldi o ticker.
 - **Collegamento alla banca**: nessuno. Holdings non chiede credenziali bancarie e non usa aggregatori come Plaid. Gli asset si aggiungono a mano, o da CSV con Pro.
-- **Lingue**: italiano e inglese.
+- **Lingue**: italiano, inglese, spagnolo, francese e tedesco.
 
 ## Funzioni
 

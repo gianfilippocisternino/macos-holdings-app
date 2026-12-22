@@ -33,7 +33,7 @@
       "name": "Holdings Privacy Policy",
       "url": "https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html",
       "inLanguage": "en",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-22",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Holdings",
@@ -154,7 +154,7 @@
     <div class="header">
         <img src="assets/logo/logo-160.webp" alt="Holdings app icon" width="64" height="64" style="border-radius: 14px; margin-bottom: 16px;">
         <h1>Privacy Policy</h1>
-        <p>Last updated: November 26, 2026</p>
+        <p>Last updated: December 22, 2026</p>
     </div>
 
     <section>
@@ -189,16 +189,18 @@
         <h2>What we do not collect</h2>
         <ul>
             <li>We do not collect your name, email, Apple ID, or any contact information.</li>
-            <li>We do not collect or transmit the contents of your portfolio — asset names, tickers, values, real-estate addresses, or any financial figures — except the anonymous summary of the optional AI analysis, only if you start it and only as described in <a href="#ai-analysis">AI Analysis</a> below (no asset names, tickers, institutions, notes or addresses).</li>
+            <li>We do not collect the contents of your portfolio. To fetch prices and fund data, the App sends only security codes (ticker or fund code) to the sites listed in <a href="#data-sources">Third-party data sources</a>, with no quantities or values. The one exception is the anonymous summary of the optional AI analysis, only if you start it and only as described in <a href="#ai-analysis">AI Analysis</a> below (no asset names, tickers, institutions, notes or addresses).</li>
             <li>We do not use Apple's advertising identifier (IDFA).</li>
             <li>We do not sell, share, or transfer data to third parties beyond the Firebase Analytics service described above and, if you use the optional AI analysis, the providers described in <a href="#ai-analysis">AI Analysis</a> (Cloudflare and Anthropic).</li>
             <li>We do not run cross-app tracking, retargeting, or advertising SDKs.</li>
         </ul>
 
-        <h2>Third-party data sources</h2>
+        <h2 id="data-sources">Third-party data sources</h2>
         <p>To populate live prices and valuations, the App makes outbound requests to:</p>
         <ul>
             <li><strong>Yahoo Finance</strong> — for stock, ETF, bond, crypto, and FX rate lookups. Requests include the ticker symbol you searched for. Yahoo's own privacy policy applies to those requests.</li>
+            <li><strong>Fund issuers</strong> (for example iShares, Vanguard, SPDR, Amundi, DWS (Xtrackers), J.P. Morgan, Franklin Templeton, VanEck, HSBC, Deka, Global X, Avantis, Ossiam) — to show which countries a fund invests in, the App requests data from the issuer's website. The request contains the fund's code (ticker, ISIN or the issuer's identifier), never quantities, values or your name. As with any website, the issuer sees your IP address. Its own privacy policy applies.</li>
+            <li><strong>European Central Bank</strong> — for reference exchange rates when Yahoo Finance does not provide them. The request contains no portfolio data.</li>
             <li><strong>Italian Agenzia delle Entrate (OMI dataset)</strong> — a bundled CSV updated annually; lookups are entirely local, no network request is made.</li>
             <li><strong>Eurostat and FRED house-price indexes</strong> — bundled annual data, also entirely local.</li>
         </ul>

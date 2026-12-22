@@ -19,7 +19,7 @@ Holdings is a net worth tracker and portfolio tracker for Apple devices. You ent
 - **Currencies**: 41, with automatic conversion into your display currency.
 - **Where data is stored**: on your device and in the private iCloud database of your Apple ID, synced by Apple CloudKit and encrypted by Apple in transit and at rest. There is no Holdings database of balances or tickers.
 - **Bank connection**: none. Holdings never asks for bank credentials and uses no aggregator such as Plaid. You add assets by hand, or import them from CSV with Pro.
-- **Languages**: English and Italian.
+- **Languages**: English, Italian, Spanish, French and German.
 
 ## Features
 
