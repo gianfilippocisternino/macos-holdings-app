@@ -910,7 +910,7 @@ class TranslatedPageTests(unittest.TestCase):
             # The guides: product names, file names and the CSV columns the app reads.
             "Empower (Personal Capital)", "Monarch Money", "Kubera", "Web", "Holdings Pro", "holdings-import-example.csv", ".csv",
             "YYYY-MM-DD", "Quantity, Unit Price", "OMI", "Excel / Google Sheets", "Excel/Sheets", "App",
-            "Holdings Pro.", "Mac:", "Punto: 1,234.56"} | set(gen.CSV_COLUMNS)
+            "Holdings Pro.", "Mac:", "Punto: 1,234.56"}
     SAME_IN = {"es": {"Gratis", "Gratis; Holdings Pro", "Manual"}, "fr": {"FAQ", "Guides", "Menu", "Questions", "Contact", "Diagnostics"},
                "de": {"FAQ", "Support", "Support & FAQ"}}
 
@@ -944,7 +944,8 @@ class TranslatedPageTests(unittest.TestCase):
             others = page_texts(gen.out_path("en", page)) | page_texts(gen.out_path("it", page))
             for lang in gen.BUILT:
                 left = {t for t in page_texts(gen.out_path(lang, page)) & others if re.search(r"[A-Za-z]{3}", t)}
-                self.assertEqual(left - self.SAME - self.SAME_IN[lang], set(), f"{lang} {page}")
+                columns = set(gen.CSV_COLUMNS) if page == "guide-excel" else set()
+                self.assertEqual(left - self.SAME - self.SAME_IN[lang] - columns, set(), f"{lang} {page}")
 
     def test_every_local_link_and_file_exists(self):
         pages = [p for d in ("", "it", "es", "fr", "de") for p in (DOCS / d).glob("*.html")]
@@ -1032,6 +1033,14 @@ class TranslatedPageTests(unittest.TestCase):
         self.assertIsNotNone(phone)
         self.assertRegex(phone.group(1), r"(?<!-)hyphens: auto")
         self.assertRegex(phone.group(1), r"padding: 8px 6px !important")
+
+    def test_csv_names_are_not_hyphenated_on_a_phone(self):
+        # Regression: the rule above split "Cate-gory" and "Physical-Assets" in the table of the names to type.
+        css = (DOCS / "assets" / "article.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"th, td \{[^}]*\}\s*(?:/\*.*?\*/\s*)?#step-5 ~ table td \{ hyphens: manual; -webkit-hyphens: manual; \}")
+        for lang in SITE_LANGS:
+            s = gen.out_path(lang, "guide-excel").read_text(encoding="utf-8")
+            self.assertLess(s.index('id="step-5"'), s.index("<table>"), lang)
 
     def test_guides_are_not_announced_as_english(self):
         # Until T-942 the es, fr and de links led to the English guides and said so. The video is still in English.
@@ -1615,7 +1624,7 @@ class L10nGeneratorTests(unittest.TestCase):
     def test_guides_are_complete_in_every_language_once_live(self):
         # Every visible text, text attribute, meta and JSON-LD string of the guides goes through the translations.
         written = self.fake_build()
-        same = TranslatedPageTests.SAME
+        same = TranslatedPageTests.SAME | set(gen.CSV_COLUMNS)
         for page in (p for p in gen.PAGES if p.startswith("guide-")):
             alternates = {l: gen.url(l, page) for l in SITE_LANGS} | {"x-default": gen.url("en", page)}
             for lang in SITE_LANGS:
@@ -1677,6 +1686,30 @@ class L10nGeneratorTests(unittest.TestCase):
                 self.translator(good | bad).body(line)
         with self.assertRaises(SystemExit):
             self.translator({"“Date” is wrong": "„Datum“ ist falsch"}).body("<p>“Date” is wrong</p>")
+
+    def test_a_longer_word_does_not_count_as_the_name_the_importer_reads(self):
+        # Regression: "Date" was found inside "Datei", so a translated column name went through.
+        key = "invalid “Date” in the file"
+        with self.assertRaises(SystemExit):
+            self.translator({key: "ungültiges „Datum“ in der Datei"}).body(f"<p>{key}</p>")
+        self.assertEqual(self.translator({key: "ungültiges „Date“ in der Datei"}).body(f"<p>{key}</p>"), "<p>ungültiges „Date“ in der Datei</p>")
+        with self.assertRaises(SystemExit):
+            self.translator({"Date (required)": "Datum (in der Datei erforderlich)"}).body("<pre>- Date (required)</pre>")
+
+    def test_column_names_are_left_in_english_only_in_the_csv_guide(self):
+        # Regression: a "Notes" or "Date" heading on any page stayed in English, and was not reported as missing.
+        for page, missing in (("home", ["Notes", "Date"]), ("guide-excel", [])):
+            t = self.translator({})
+            t.page = page
+            t.body('<h3>Notes</h3><p>Date</p>')
+            self.assertEqual(t.missing, missing, page)
+
+    def test_json_ld_links_a_pending_page_in_english(self):
+        # Regression: the JSON-LD of a live page named the translated URL of a page not published yet.
+        guide = gen.url("en", "guide-excel")
+        self.assertEqual(self.translator({}).ld({"url": guide + "#step-1"})["url"], gen.url("de", "guide-excel") + "#step-1")
+        with mock.patch.object(gen, "PENDING", {"guide-excel"}):
+            self.assertEqual(self.translator({}).ld({"url": guide + "#step-1"})["url"], guide + "#step-1")
 
     def test_pending_pages_are_listed_but_never_written(self):
         guides = {p for p in gen.PAGES if p.startswith("guide-")}

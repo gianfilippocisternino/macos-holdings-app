@@ -22,6 +22,8 @@ table { background: var(--surface); border-radius: var(--radius-sm); overflow: h
 /* Comparison tables on a phone: long words ("Automatisierung", "descontinuada") made them wider than the screen (T-942). */
 @media (max-width: 600px) {
     th, td { padding: 8px 6px !important; font-size: 13px; hyphens: auto; -webkit-hyphens: auto; }
+    /* The CSV guide: "Cate-gory" or "Physical-Assets" would be read as the name to type. */
+    #step-5 ~ table td { hyphens: manual; -webkit-hyphens: manual; }
 }
 code { background: var(--surface-2); border-radius: 6px; }
 

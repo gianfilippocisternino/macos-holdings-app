@@ -69,7 +69,9 @@ CSV_CATEGORIES = ["Cash", "Stocks", "Bonds", "Funds", "Commodities", "Crypto", "
 CSV_NAMES = re.compile(",".join(CSV_COLUMNS) + r"|(?<=“)(?:Category|Date|Quantity)(?=”)|\b(?:Asset Name|Total Value|Unit Price|RealEstate|EquityStakes|PhysicalAssets)\b")
 CSV_WORDS = re.compile(r"\b(?:" + "|".join(CSV_COLUMNS + CSV_CATEGORIES) + r")\b|-?\d[\d.-]*\d")
 # Text that is the same in every language.
-SAME = re.compile(r"^(Holdings|Gianfilippo Cisternino|GitHub|App Store|→|[\W\d]*|(?:(?:" + "|".join(CSV_COLUMNS) + r")(?:, |$))+)$")
+SAME = re.compile(r"^(Holdings|Gianfilippo Cisternino|GitHub|App Store|→|[\W\d]*)$")
+# The same too, but only in the guide to the CSV: on any other page "Date" or "Notes" is a word to translate.
+SAME_CSV = re.compile(r"^(?:(?:" + "|".join(CSV_COLUMNS) + r")(?:, |$))+$")
 
 
 def out_path(lang, page):
@@ -103,7 +105,7 @@ def norm(s):
 
 class Translator:
     def __init__(self, lang):
-        self.lang = lang
+        self.lang, self.page = lang, None
         path = ROOT / "tools" / "l10n" / f"{lang}.json"
         self.table = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         self.plain = {self.fill_us(plain(k)): k for k in self.table}  # tag-less English → key
@@ -132,8 +134,12 @@ class Translator:
             self.missing.append(key)
         return None
 
+    def same(self, s):
+        return SAME.match(s) or self.page == "guide-excel" and SAME_CSV.match(s)
+
     def keeps(self, words, key, value):
-        lost = {w for w in words.findall(key) if w not in value}
+        # Whole words: "Date" is not kept by a translation that says "Datei".
+        lost = {w for w in words.findall(key) if not re.search(rf"(?<!\w){re.escape(w)}(?!\w)", value)}
         if lost:
             raise SystemExit(f"{self.lang}: {sorted(lost)} must stay as they are, the app reads them: {key[:90]}")
 
@@ -143,7 +149,7 @@ class Translator:
         lead, tail = re.match(r"\s*", run).group(0), re.search(r"\s*$", run).group(0)
         core = run[len(lead):len(run) - len(tail)]
         pre, core, post = unwrap(core)
-        if SAME.match(html.unescape(re.sub(r"<[^>]+>", "", core)).strip()):
+        if self.same(html.unescape(re.sub(r"<[^>]+>", "", core)).strip()):
             return run
         key, tags = shorten(core)
         value = self.lookup(key)
@@ -163,7 +169,7 @@ class Translator:
 
     def text(self, s):
         """Translates an attribute value (HTML-escaped)."""
-        if SAME.match(html.unescape(s)):
+        if self.same(html.unescape(s)):
             return s
         value = self.lookup(us_keys(html.unescape(s)))
         return s if value is None else html.escape(self.fill(value), quote=True).replace("&#x27;", "'")
@@ -172,7 +178,7 @@ class Translator:
         """Preformatted text (the prompt to copy): one key per line, without its indent and bullet."""
         def line(l):
             key = l.group(2)
-            value = None if SAME.match(html.unescape(key)) else self.lookup(key)
+            value = None if self.same(html.unescape(key)) else self.lookup(key)
             if value is None:
                 return l.group(0)
             self.keeps(CSV_NAMES, key, value)
@@ -209,7 +215,7 @@ class Translator:
 
     # ---- JSON-LD ----
     def ld_string(self, s):
-        if SAME.match(s) or s.startswith(("http", "#", "PT")) or re.fullmatch(r"[\w./+-]+", s) and s.lower() == s:
+        if self.same(s) or s.startswith(("http", "#", "PT")) or re.fullmatch(r"[\w./+-]+", s) and s.lower() == s:
             return self.ld_url(s)
         if s in self.plain:
             return norm(self.fill(plain(self.lookup(self.plain[s]))))
@@ -226,7 +232,7 @@ class Translator:
             return BASE + shot(rest, self.lang)
         name, _, anchor = rest.partition("#")
         page = next(p for p in PAGES if name == ("" if p == "home" else PAGES[p]["en"]))
-        return url(self.lang, page) + ("#" + anchor if "#" in rest else "")
+        return url("en" if page in PENDING else self.lang, page) + ("#" + anchor if "#" in rest else "")
 
     KEEP = {"@context", "@type", "@id", "price", "priceCurrency", "applicationCategory", "operatingSystem", "softwareVersion",
             "availableOnDevice", "cssSelector", "encodingFormat", "dateModified", "uploadDate", "duration", "knowsAbout"}
@@ -387,6 +393,7 @@ def sitemap(s):
 
 
 def build(source, lang, page, t):
+    t.page = page
     head, body = source.split("<body>")
     head = head.replace('<html lang="en">', f'<html lang="{lang}">')
     head = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{t.text(m.group(1))}</title>", head)
