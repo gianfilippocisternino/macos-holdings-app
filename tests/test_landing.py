@@ -1761,6 +1761,13 @@ class AnalysisWordingTests(unittest.TestCase):
                 with self.subTest(f"{lang}: {words}"):
                     self.assertIn(words, self.privacy(lang))
 
+    def test_third_party_point_names_apple_for_the_notification(self):
+        # Regression: the push token goes to Apple's service, but the closed list of recipients had only Cloudflare and Anthropic.
+        for lang in SITE_LANGS:
+            with self.subTest(lang):
+                point = next(li for li in re.findall(r"<li>.*?</li>", self.privacy(lang)) if "Firebase Analytics" in li and "Cloudflare" in li)
+                self.assertRegex(point, r"\(Cloudflare, Anthropic [^()]*\bApple\)")
+
     def test_analysis_is_not_presented_as_tailored_to_the_person(self):
         # Regression: the homes and llms.txt said the report is written for the reader's age and profile.
         tailored = (r"your age\b|age band|fits your profile|points to consider"
