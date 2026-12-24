@@ -1727,3 +1727,47 @@ class L10nGeneratorTests(unittest.TestCase):
             with mock.patch.object(gen.Translator, "__init__", without_one):
                 self.assertIn("\nThe five steps\n", self.run_main("--missing")[1])
                 self.assertEqual(self.run_main()[0], 0)
+
+
+class AnalysisWordingTests(unittest.TestCase):
+    """What the site says about the AI analysis (T-1003, T-974, T-980), in the five languages."""
+
+    HOMES = [gen.out_path(l, "home") for l in SITE_LANGS]
+
+    def privacy(self, lang):
+        return " ".join(html.unescape(gen.out_path(lang, "privacy").read_text(encoding="utf-8")).split())
+
+    def test_result_is_deleted_24_hours_after_the_start_downloaded_or_not(self):
+        # Regression: the policies said 5 minutes after the first download; the server keeps the result 24 hours.
+        said = {"en": "<strong>24 hours after you started the analysis</strong>, whether it was downloaded or not",
+                "it": "<strong>24 ore dopo l'avvio dell'analisi</strong>, che sia stato scaricato o no",
+                "es": "<strong>24 horas después de que iniciaras el análisis</strong>, se haya descargado o no",
+                "fr": "<strong>24 heures après le lancement de l’analyse</strong>, qu’il ait été téléchargé ou non",
+                "de": "<strong>24 Stunden nach dem Start der Analyse</strong> gelöscht, unabhängig davon, ob es heruntergeladen wurde"}
+        for lang in SITE_LANGS:
+            with self.subTest(lang):
+                self.assertIn(said[lang], self.privacy(lang))
+                self.assertNotRegex(self.privacy(lang), r"\b5 [Mm]inut")
+
+    def test_policy_lists_income_residence_and_push_token(self):
+        # Regression: the app sent them and the policies did not say it.
+        said = {"en": ("monthly net income", "primary residence", "push token"),
+                "it": ("reddito netto mensile", "abitazione principale", "token di notifica"),
+                "es": ("ingresos netos mensuales", "vivienda habitual", "token de notificaciones"),
+                "fr": ("revenu net mensuel", "résidence principale", "jeton de notification"),
+                "de": ("monatliches Nettoeinkommen", "Hauptwohnsitz", "Push-Token")}
+        for lang in SITE_LANGS:
+            for words in said[lang]:
+                with self.subTest(f"{lang}: {words}"):
+                    self.assertIn(words, self.privacy(lang))
+
+    def test_analysis_is_not_presented_as_tailored_to_the_person(self):
+        # Regression: the homes and llms.txt said the report is written for the reader's age and profile.
+        tailored = (r"your age\b|age band|fits your profile|points to consider"
+                    r"|tua età|fascia d'età|in linea con il tuo profilo|aspetti da considerare"
+                    r"|tu edad|tramo de edad|encaja con tu perfil|puntos que valorar"
+                    r"|votre âge|tranche d’âge|convient à votre profil|points à examiner"
+                    r"|\bAlter\b|Altersgruppe|zu deinem Profil passt|nachdenken kannst")
+        for path in self.HOMES + LLMS:
+            with self.subTest(str(path.relative_to(DOCS))):
+                self.assertNotRegex(html.unescape(path.read_text(encoding="utf-8")), tailored)
