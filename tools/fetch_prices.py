@@ -16,6 +16,7 @@ import http.client
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -163,6 +164,42 @@ def zone_table():
     return dict(sorted(zones.items()))
 
 
+def previous_countries(countries):
+    """The newest committed table with another Italian Pro price (the base price) than the new one,
+    so that a run after the change has been committed still compares with the prices before it.
+    Without one, the committed table; the file on disk if git cannot tell."""
+    path = os.path.relpath(OUT, ROOT)
+
+    def git(*args):
+        return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, check=True).stdout
+
+    try:
+        for commit in git("log", "--format=%H", "--", path).split():
+            table = json.loads(git("show", f"{commit}:{path}"))["countries"]
+            if table["IT"]["p"]["pro"] != countries["IT"]["p"]["pro"]:
+                return table
+        return json.loads(git("show", "HEAD:" + path))["countries"]
+    except (OSError, subprocess.CalledProcessError):
+        try:
+            with open(OUT, encoding="utf-8") as f:
+                return json.load(f)["countries"]
+        except OSError:
+            return {}
+
+
+def report_pro(previous, countries):
+    """After a price change the store pages update at different times: names the countries left behind."""
+    both = sorted(set(previous) & set(countries))
+    old = [cc for cc in both if countries[cc]["p"]["pro"] == previous[cc]["p"]["pro"]]
+    if len(old) == len(both):
+        print("Pro price: unchanged in every country")
+    elif old:
+        print(f"warning: {len(old)} countries still have the previous Pro price: "
+              + ", ".join(f"{cc} {countries[cc]['p']['pro']}" for cc in old), file=sys.stderr)
+    else:
+        print("Pro price: changed in every country")
+
+
 def main():
     with open(os.path.join(ZONEINFO, "iso3166.tab")) as f:
         codes = sorted({l.split("\t")[0].lower() for l in f if l.strip() and not l.startswith("#")})
@@ -187,10 +224,12 @@ def main():
         "aliases": {a: t for a, t in sorted(ALIASES.items()) if t in countries},
         "zones": zone_table(),
     }
+    previous = previous_countries(data["countries"])
     with open(OUT, "w") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
     print(f"{len(countries)} countries, {len(data['zones'])} zones → {OUT}")
+    report_pro(previous, data["countries"])
 
 
 if __name__ == "__main__":

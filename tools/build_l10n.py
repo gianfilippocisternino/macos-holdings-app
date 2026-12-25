@@ -50,7 +50,11 @@ PAGES = {
                     "de": "nettovermoegen-aus-excel-importieren.html"},
 }
 PENDING = set()
-US_PRICES = {"$19.99": "pro", "$3.99": "c1", "$7.99": "c3", "$10.99": "c5", "$18.99": "c10", "$4.99": "monthly", "$45.99": "yearly"}
+# The amounts the English pages show → product (tools/apply_prices.py keeps them those of prices.json).
+_US = json.loads((DOCS / "assets" / "prices.json").read_text(encoding="utf-8"))["countries"]["US"]["p"]
+US_PRICES = {f"${v:.2f}": k for k, v in _US.items()}
+if len(US_PRICES) != len(_US):
+    raise SystemExit(f"two US products cost the same in prices.json, the English amounts cannot be told apart: {_US}")
 # Screenshots that exist only in English: the iPad ones in landscape, the iPhone Duo ones and the AI report.
 ENGLISH_ONLY_SHOTS = re.compile(r"(ipad-landscape-|duo-|advisor-)")
 
@@ -163,7 +167,8 @@ class Translator:
             raise SystemExit(f"{self.lang}: tags differ from the English string: {key[:90]}")
         self.keeps(CSV_NAMES, key, value)
         def price(m):
-            return tags[m.group(0)][0] + self.prices[tags[m.group(0)][1]] + "</span>"
+            opening, product, closing = tags[m.group(0)]
+            return opening + self.prices[product] + closing
         value = re.sub(r"\{[a-z0-9]+\}", lambda m: price(m) if m.group(0) in tags else m.group(0), value)
         return re.sub(r"<([a-z]+\d+)>", lambda m: tags[m.group(1)], re.sub(r"</([a-z]+)\d+>", r"</\1>", value))
 
@@ -240,6 +245,8 @@ class Translator:
     def ld(self, node, key=None):
         if isinstance(node, dict):
             if node.get("@type") == "Offer" and node["price"] != "0":
+                if "$" + node["price"] not in US_PRICES:
+                    raise SystemExit(f"{self.lang}: offer of ${node['price']} is not a US price of prices.json: run tools/apply_prices.py")
                 node = dict(node, price=f"{self.amounts[US_PRICES['$' + node['price']]]:.2f}")
             if node.get("@type") == "VideoObject":
                 return {k: (v if k == "inLanguage" else self.ld(v, k)) for k, v in node.items()}
@@ -299,9 +306,9 @@ def shorten(core):
     """English block → (key, {short tag: original tag})."""
     tags, n = {}, 0
     def price(m):
-        tags["{%s}" % m.group(2)] = (m.group(1), m.group(2))
-        return "{%s}" % m.group(2)
-    core = re.sub(r'(<span data-price="([a-z0-9]+)">)[^<]*</span>', price, core)
+        tags["{%s}" % m.group(3)] = (m.group(1), m.group(3), f"</{m.group(2)}>")
+        return "{%s}" % m.group(3)
+    core = re.sub(r'(<(span|strong) data-price="([a-z0-9]+)">)[^<]*</\2>', price, core)
     stack, out, pos = [], [], 0
     for m in TAG.finditer(core):
         out.append(core[pos:m.start()]); pos = m.end()

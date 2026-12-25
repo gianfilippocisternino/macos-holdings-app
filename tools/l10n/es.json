@@ -45,7 +45,7 @@
   "Holdings adds up investments with live prices, cash, homes, vehicles, pensions and debts into one net-worth total, in any of 41 currencies, and records it every month.": "Holdings suma inversiones con precios en directo, efectivo, inmuebles, vehículos, pensiones y deudas en un único patrimonio neto, en cualquiera de las 41 monedas, y lo registra cada mes.",
   "<a1>Download on the App Store</a1> <a2>How it works<span3>→</span3></a2>": "<a1>Descargar en el App Store</a1> <a2>Cómo funciona<span3>→</span3></a2>",
   "<strong>Free</strong> to download": "Descarga <strong>gratuita</strong>",
-  "Pro <strong1>$19.99</strong1> one-time": "Pro <strong1>22,99 €</strong1>, pago único",
+  "Pro {pro} one-time": "Pro {pro}, pago único",
   "AI analysis, <strong>first one free</strong>": "Análisis IA, <strong>el primero gratis</strong>",
   "iOS/iPadOS 18.6+ · macOS 15.6+": "iOS/iPadOS 18.6+ · macOS 15.6+",
   "Your portfolio is stored on your device and in your own iCloud, synced by Apple CloudKit. Holdings never asks for your bank login.": "Tu cartera se guarda en tu dispositivo y en tu propio iCloud, sincronizada por Apple CloudKit. Holdings nunca te pide las claves del banco.",

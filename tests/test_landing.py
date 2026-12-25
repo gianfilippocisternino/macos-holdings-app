@@ -334,9 +334,9 @@ class CountryPriceTests(unittest.TestCase):
             self.assertEqual(set(p), {"pro", "c1", "c3", "c5", "c10", "monthly", "yearly"}, cc)
             self.assertRegex(entry["cur"], r"^[A-Z]{3}$", cc)
             self.assertTrue(p["c1"] < p["c3"] < p["c5"] < p["c10"] and p["monthly"] < p["yearly"], cc)
-        # Euro area outside Italy is not the Italian price list (Pro is 22.99 there).
+        # The euro area is not one price list: other countries do not all pay the Italian price.
         self.assertEqual(self.data["countries"]["DE"]["cur"], "EUR")
-        self.assertNotEqual(self.data["countries"]["DE"]["p"]["pro"], 19.99)
+        self.assertGreater(len({c["p"]["pro"] for c in self.data["countries"].values() if c["cur"] == "EUR"}), 1)
 
     def test_time_zones_map_to_known_countries(self):
         zones, countries, aliases = self.data["zones"], self.data["countries"], self.data["aliases"]
@@ -1577,11 +1577,12 @@ class L10nGeneratorTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.translator({"Read <a1>this</a1> now": "Lies das jetzt"}).body(source)
         with self.assertRaises(SystemExit):
-            self.translator({"Only {pro} once": "Nur einmal"}).body('<p>Only <span data-price="pro">$19.99</span> once</p>')
+            self.translator({"Only {pro} once": "Nur einmal"}).body('<p>Only <span data-price="pro">$0.00</span> once</p>')
 
     def test_jsonld_string_with_a_price_uses_the_storefront_and_is_marked_used(self):
         t = self.translator({"Pro costs {pro}, once.": "Pro kostet einmalig {pro}."})
-        self.assertEqual(gen.norm(t.ld_string("Pro costs $19.99, once.")), "Pro kostet einmalig 22,99 €.")
+        us = next(amount for amount, key in gen.US_PRICES.items() if key == "pro")
+        self.assertEqual(gen.norm(t.ld_string(f"Pro costs {us}, once.")), gen.norm(f"Pro kostet einmalig {t.prices['pro']}."))
         self.assertEqual(t.used, set(t.table))
         self.assertEqual(t.missing, [])
 
