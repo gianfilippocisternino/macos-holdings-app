@@ -32,7 +32,7 @@ Holdings is a net worth tracker and portfolio tracker for Apple devices. You ent
 
 ## AI analysis and privacy
 
-- Data leaves the device only when you start an analysis, after accepting a disclaimer.
+- The summary for the analysis leaves the device only when you start an analysis, after accepting a disclaimer.
 - Holdings sends an anonymous summary built on the device: amounts and percentages per asset class and per holding under anonymous codes, currency exposure, debts, geographic and sector breakdowns, monthly net-worth history, display currency, region and profile answers. Names, tickers, institutions, notes and addresses are never sent.
 - Requests are verified with Apple App Attest; no sign-up is needed.
 - The Holdings server passes the summary to Anthropic, which runs the AI model and by default does not retain it. The result is stored encrypted with the device's key and deleted within 24 hours. Reports stay on the device and can be exported as PDF.

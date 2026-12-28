@@ -32,7 +32,7 @@ Holdings è un'app per il patrimonio netto e il portafoglio sui dispositivi Appl
 
 ## Analisi IA e privacy
 
-- I dati lasciano il dispositivo solo quando avvii un'analisi, dopo aver accettato un avviso.
+- Il riepilogo per l'analisi lascia il dispositivo solo quando avvii un'analisi, dopo aver accettato un avviso.
 - Holdings invia un riepilogo anonimo preparato sul dispositivo: importi e percentuali per classe di asset e per posizione con codici anonimi, esposizione valutaria, debiti, ripartizioni geografiche e settoriali, storico mensile del patrimonio, valuta di visualizzazione, area geografica e risposte del profilo. Nomi, ticker, istituti, note e indirizzi non vengono mai inviati.
 - Le richieste sono verificate con Apple App Attest; non serve registrarsi.
 - Il server di Holdings passa il riepilogo ad Anthropic, che esegue il modello di IA e per impostazione predefinita non lo conserva. Il risultato è salvato cifrato con la chiave del dispositivo e cancellato entro 24 ore. I report restano sul dispositivo e si possono esportare in PDF.
