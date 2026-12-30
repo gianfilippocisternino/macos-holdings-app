@@ -1085,6 +1085,15 @@ class DataDeletionTests(unittest.TestCase):
             with self.subTest(lang):
                 self.assertIn(said[lang], self.rights(lang))
 
+    def test_policy_says_that_the_export_needs_holdings_pro(self):
+        # Regression: "export a copy first" didn't say that without Pro the app opens the paywall instead.
+        said = {"en": "CSV export is part of Holdings Pro", "it": "l'esportazione CSV fa parte di Holdings Pro",
+                "es": "la exportación en CSV forma parte de Holdings Pro", "fr": "l’exportation CSV fait partie de Holdings Pro",
+                "de": "der CSV-Export gehört zu Holdings Pro"}
+        for lang in SITE_LANGS:
+            with self.subTest(lang):
+                self.assertIn(said[lang], self.rights(lang).split("<ol>")[0])
+
     def test_steps_name_the_mac_folders_and_the_icloud_panels(self):
         said = {"en": ("Go › Library", "Manage Account Storage", "System Settings"),
                 "it": ("Vai › Libreria", "Gestisci spazio account", "Impostazioni di Sistema"),
