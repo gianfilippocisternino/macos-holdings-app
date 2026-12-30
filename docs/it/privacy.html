@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16.png?v=20261216">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/favicon-180.png?v=20261216">
     <link rel="manifest" href="../site.webmanifest?v=20261216">
-    <meta name="description" content="Informativa sulla privacy di Holdings: i dati finanziari restano sul dispositivo e nel tuo iCloud privato. Statistiche d'uso anonime e, solo se la avvii tu, un'analisi con IA facoltativa che invia un riepilogo anonimo. Niente IDFA.">
+    <meta name="description" content="Informativa sulla privacy di Holdings: i dati finanziari restano sul dispositivo e nel tuo iCloud privato. Statistiche d'uso pseudonime e, solo se la avvii tu, un'analisi con IA facoltativa che invia un riepilogo anonimo. Niente IDFA.">
     <link rel="canonical" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html">
     <link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html">
     <link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html">
@@ -21,7 +21,7 @@
     <link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html">
     <meta name="author" content="Gianfilippo Cisternino">
     <meta property="og:title" content="Holdings — Informativa sulla privacy">
-    <meta property="og:description" content="Quali dati conserva Holdings, cosa raccogliamo e quali sono i tuoi diritti. I dati restano sul dispositivo e nel tuo iCloud; l'analisi con IA facoltativa invia un riepilogo anonimo solo quando la avvii; statistiche anonime senza IDFA.">
+    <meta property="og:description" content="Quali dati conserva Holdings, cosa raccogliamo e quali sono i tuoi diritti. I dati restano sul dispositivo e nel tuo iCloud; l'analisi con IA facoltativa invia un riepilogo anonimo solo quando la avvii; statistiche d'uso pseudonime senza IDFA.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html">
     <meta property="og:locale" content="it_IT">
@@ -37,7 +37,7 @@
       "name": "Informativa sulla privacy di Holdings",
       "url": "https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html",
       "inLanguage": "it",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-30",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Holdings",
@@ -98,7 +98,7 @@
             color: #424245;
             margin-bottom: 12px;
         }
-        ul {
+        ul, ol {
             margin: 8px 0 16px 20px;
             color: #424245;
             font-size: 16px;
@@ -127,7 +127,7 @@
     .header { background: linear-gradient(180deg, #1c1c1e 0%, #000 100%); }
     .header p { color: #98989d; }
     p { color: #d2d2d7; }
-    ul { color: #d2d2d7; }
+    ul, ol { color: #d2d2d7; }
     code { background: #1c1c1e; }
     footer { color: #a1a1a6; border-top: 1px solid #38383a; }
     footer a { color: #2997ff; }
@@ -158,7 +158,7 @@
     <div class="header">
         <img src="../assets/logo/logo-160.webp" alt="Icona dell'app Holdings" width="64" height="64" style="border-radius: 14px; margin-bottom: 16px;">
         <h1>Informativa sulla privacy</h1>
-        <p>Ultimo aggiornamento: 28 dicembre 2026</p>
+        <p>Ultimo aggiornamento: 30 dicembre 2026</p>
     </div>
 
     <section>
@@ -168,18 +168,18 @@
         <ul>
             <li>Tutti i tuoi dati finanziari (asset, valori mensili, dettagli degli immobili, mutui) sono salvati in locale sul tuo dispositivo tramite Core Data di Apple.</li>
             <li>Se hai effettuato l'accesso a iCloud, i dati si sincronizzano tra i tuoi dispositivi tramite il contenitore CloudKit privato dell'App (<code>iCloud.it.cisternino.Holdings</code>). Viaggiano tra i tuoi dispositivi attraverso l'infrastruttura cifrata di Apple e non vengono mai inviati ai nostri server. Unica eccezione: l'analisi con IA facoltativa, che invia un riepilogo anonimo solo quando la avvii (vedi <a href="#ai-analysis">Analisi con IA</a> più sotto).</li>
-            <li>Anche la valuta di visualizzazione che scegli viene salvata nell'archivio chiave-valore di iCloud, così ti segue su tutti i dispositivi.</li>
+            <li>Anche i tuoi obiettivi, le risposte del profilo per l'analisi con IA, l'identificativo casuale dei tuoi acquisti di analisi con IA e alcune impostazioni, come la valuta di visualizzazione, vengono salvati nell'archivio chiave-valore del tuo iCloud, così ti seguono su tutti i dispositivi.</li>
         </ul>
 
         <h2>Cosa raccogliamo</h2>
-        <p>L'App usa Firebase Analytics (un servizio di Google) per raccogliere dati d'uso anonimi e aggregati, che ci aiutano a capire come viene usata Holdings e a migliorarla:</p>
+        <p>L'App usa Firebase Analytics (un servizio di Google) per raccogliere statistiche d'uso pseudonime, che ci aiutano a capire come viene usata Holdings e a migliorarla. Pseudonime vuol dire che sono collegate a codici casuali dell'App e del dispositivo, non al tuo nome, alla tua email o al tuo ID Apple, e che non cerchiamo di scoprire chi sei. Non sono del tutto anonime: per questo l'App Store le indica tra i dati collegati a te. Comprendono:</p>
         <ul>
-            <li><strong>Identificativo del dispositivo</strong>: un ID di installazione generato da Firebase, legato all'installazione dell'app e non al tuo ID Apple. Non usiamo l'identificativo pubblicitario di Apple (IDFA), quindi non compare la richiesta di App Tracking Transparency.</li>
-            <li><strong>Interazione con il prodotto</strong>: le schermate che visiti ed eventi come l'aggiunta di un asset, l'apertura della schermata di Holdings Pro o il cambio della valuta di visualizzazione. Non registriamo quali asset possiedi, il loro valore né alcun contenuto del tuo portafoglio.</li>
-            <li><strong>Diagnostica</strong>: versione dell'app, versione del sistema operativo, durata della sessione e dati tecnici simili, non personali.</li>
-            <li><strong>Posizione approssimativa</strong>: Firebase ricava dal tuo indirizzo IP il Paese in cui ti trovi, per statistiche regionali aggregate. Non conserviamo il tuo indirizzo IP.</li>
+            <li><strong>Identificativi del dispositivo</strong>: un ID di installazione generato da Firebase e, dove disponibile, l'identificativo che Apple assegna alle nostre app sul tuo dispositivo (IDFV). Nessuno dei due è il tuo ID Apple. Non usiamo l'identificativo pubblicitario di Apple (IDFA), quindi non compare la richiesta di App Tracking Transparency.</li>
+            <li><strong>Interazione con il prodotto</strong>: le schermate che visiti ed eventi come l'aggiunta di un asset (solo la categoria e se ha un prezzo di mercato), il cambio della valuta di visualizzazione (da quale a quale), la creazione di un obiettivo (il tipo, se ha una scadenza e su cosa si misura, per esempio tutto il patrimonio o alcune categorie), l'avvio di un'analisi con IA, l'apertura della schermata di Holdings Pro o un acquisto (quale prodotto e il suo prezzo). Non registriamo nomi, ticker, quantità o valori dei tuoi asset, né gli importi dei tuoi obiettivi.</li>
+            <li><strong>Diagnostica</strong>: versione dell'app, versione del sistema operativo, modello del dispositivo, durata della sessione e dati tecnici simili.</li>
+            <li><strong>Posizione approssimativa</strong>: Google ricava dal tuo indirizzo IP la zona in cui ti trovi (Paese, regione e al massimo la città), per statistiche regionali. L'App non chiede la tua posizione e noi non conserviamo il tuo indirizzo IP.</li>
         </ul>
-        <p>Questi dati sono legati a un identificativo Firebase per singola installazione, ma non vengono usati per tracciarti su altre app o siti web.</p>
+        <p>Questi dati sono collegati agli identificativi del dispositivo indicati sopra, ma non vengono usati per tracciarti su app o siti web di altre aziende.</p>
 
         <h2>Questo sito</h2>
         <p>Questo sito (le pagine di presentazione e di supporto che stai leggendo) usa Google Analytics 4 per misurare il traffico in forma anonima e aggregata: quali pagine vengono visitate e da quale Paese. Non registra dati personali, identificativi pubblicitari né nulla del tuo portafoglio.</p>
@@ -240,11 +240,19 @@
         <p><strong>Sul tuo dispositivo.</strong> Le tue analisi sono salvate sul dispositivo (le ultime 100) per poterle rileggere; puoi eliminarle una a una o tutte insieme dalla cronologia dell'Advisor. Le risposte al questionario sono salvate sul dispositivo e sincronizzate tramite iCloud, come il resto dei tuoi dati.</p>
         <p><strong>Base giuridica e finalità (GDPR).</strong> I dati sono usati solo per fornire l'analisi che richiedi (tua azione esplicita di avviarla). Non sono usati per pubblicità, tracciamento o profilazione e non sono venduti. La base giuridica è il tuo consenso esplicito, che dai accettando l'avviso dell'analisi con IA e avviandola, e che puoi revocare in qualsiasi momento smettendo di usare la funzione o chiedendoci di cancellare i dati (art. 6(1)(a) GDPR) e, per gli acquisti, il contratto con te (art. 6(1)(b)). Cloudflare e Anthropic possono trattare dati fuori dallo Spazio economico europeo, anche negli Stati Uniti; i trasferimenti si basano sulle Clausole contrattuali standard o su altre garanzie previste dai loro termini di trattamento dei dati. Hai diritto di accesso, rettifica, cancellazione, limitazione e portabilità dei dati e di reclamo all'autorità di controllo (in Italia, il Garante per la protezione dei dati personali).</p>
         <p><strong>Non è una consulenza.</strong> L'analisi è generata da un'intelligenza artificiale, può contenere errori e ha solo scopo informativo ed educativo. Non è una consulenza finanziaria, fiscale o legale personalizzata.</p>
-        <p><strong>Le tue scelte.</strong> Puoi usare Holdings senza mai eseguire un'analisi. Sul nostro server non resta nessun dato del portafoglio né analisi leggibile, e il risultato cifrato si cancella da solo come descritto sopra. Per rimuovere l'analisi salvata sul dispositivo, eliminala dalla cronologia dell'Advisor o elimina i dati dell'app. Per far cancellare il saldo dei tuoi acquisti (l'identificativo casuale e i suoi dati; in Impostazioni › Analisi IA: cancellazione dati trovi l'identificativo e una scorciatoia email), o per qualsiasi domanda o richiesta: gianfilippo.cisternino@gmail.com.</p>
+        <p><strong>Le tue scelte.</strong> Puoi usare Holdings senza mai eseguire un'analisi. Sul nostro server non resta nessun dato del portafoglio né analisi leggibile, e il risultato cifrato si cancella da solo come descritto sopra. Per rimuovere l'analisi salvata sul dispositivo, eliminala dalla cronologia dell'Advisor o elimina i dati dell'App come spiegato in <a href="#your-rights">I tuoi diritti</a>. Per far cancellare il saldo dei tuoi acquisti (l'identificativo casuale e i suoi dati; in Impostazioni › Analisi IA: cancellazione dati trovi l'identificativo e una scorciatoia email), o per qualsiasi domanda o richiesta: gianfilippo.cisternino@gmail.com.</p>
 
-        <h2>I tuoi diritti</h2>
-        <p>Puoi eliminare i tuoi dati in qualsiasi momento rimuovendo l'App dai tuoi dispositivi e cancellando i dati dal tuo account iCloud in Impostazioni di iOS &gt; [il tuo nome] &gt; iCloud &gt; Gestisci spazio. Nello stesso pannello puoi anche disattivare la sincronizzazione iCloud per l'App.</p>
-        <p>Se ti trovi nell'UE o in un'altra giurisdizione con leggi sulla privacy applicabili (GDPR, CCPA e simili), hai il diritto di chiedere informazioni sui dati che potremmo avere su di te, di correggerli o di farli cancellare. Poiché gli unici dati in nostro possesso sono quelli anonimi di Firebase Analytics descritti sopra e, se usi l'analisi con IA facoltativa, i dati descritti in <a href="#ai-analysis">Analisi con IA</a> (che troviamo da un identificativo casuale, non dal tuo nome), la portata pratica di queste richieste è limitata, ma puoi comunque contattarci.</p>
+        <h2 id="your-rights">I tuoi diritti</h2>
+        <p>Puoi eliminare i tuoi dati da solo, in qualsiasi momento. Rimuovere l'App non basta: la copia nel tuo iCloud resta lì e di solito il Mac conserva i file di un'app spostata nel Cestino. Per eliminare tutto, segui questi passi nell'ordine. I dati eliminati non si possono recuperare: se ne vuoi una copia, esportala prima.</p>
+        <ol>
+            <li><strong>Nell'App, prima di rimuoverla.</strong> Se hai usato l'analisi con IA, chiedici di cancellare il saldo dei tuoi acquisti: in Impostazioni › Analisi IA: cancellazione dati trovi l'identificativo che ci serve (vedi <a href="#ai-analysis">Analisi con IA</a>). Poi elimina i tuoi obiettivi e cancella le risposte del profilo per l'analisi con IA. Aspetta qualche minuto, così iCloud si aggiorna.</li>
+            <li><strong>iPhone e iPad.</strong> Tieni premuta l'icona dell'App, tocca “Rimuovi app” e poi “Elimina app”. Così vengono eliminati anche i dati dell'App su quel dispositivo. Se togli l'App solo dalla schermata Home, o la rimuovi per liberare spazio senza eliminarla, i dati restano.</li>
+            <li><strong>Mac.</strong> Esci dall'App e spostala nel Cestino. Poi, nel Finder, tieni premuto il tasto Opzione e scegli Vai › Libreria. Sposta nel Cestino questa cartella, se la trovi: <code>it.cisternino.Holdings</code> in Containers. Il Finder può mostrarla con il nome dell'App. Non toccare le altre cartelle. Infine svuota il Cestino.</li>
+            <li><strong>iCloud.</strong> Su iPhone o iPad apri Impostazioni › [il tuo nome] › iCloud › Spazio (o Gestisci spazio account) › Holdings ed elimina i dati. Su Mac apri Impostazioni di Sistema › [il tuo nome] › iCloud › Gestisci › Holdings e scegli “Elimina da iCloud”. I dati vengono rimossi da iCloud e da tutti i dispositivi che si sincronizzano. Non possiamo farlo noi al posto tuo, perché non abbiamo accesso al tuo iCloud.</li>
+        </ol>
+        <p><strong>Cosa può restare.</strong> I backup dei tuoi dispositivi conservano la copia che contengono finché non vengono sostituiti o eliminati da te. Possono restare anche l'identificativo casuale dei tuoi acquisti di analisi con IA e alcune impostazioni nell'archivio chiave-valore di iCloud, e identificativi tecnici casuali nel Portachiavi del dispositivo: dopo il passo 1 non contengono importi né nomi di asset. Fanno eccezione gli obiettivi creati con Holdings Pro, se non ce l'hai più: l'App non li mostra, quindi non puoi eliminarli da lì, e possono restare nello stesso archivio con nomi e importi. Eliminare l'App non cancella i dati degli acquisti sul nostro server, che seguono i tempi descritti in <a href="#ai-analysis">Analisi con IA</a>, né le statistiche d'uso già inviate a Google.</p>
+        <p>Per interrompere la sincronizzazione senza eliminare la copia in iCloud, disattiva Holdings nella sezione iCloud delle stesse impostazioni. I dati possono allora sparire da quel dispositivo; la copia in iCloud resta.</p>
+        <p>Se ti trovi nell'UE o in un'altra giurisdizione con leggi sulla privacy applicabili (GDPR, CCPA e simili), hai il diritto di chiedere informazioni sui dati che potremmo avere su di te, di correggerli o di farli cancellare. Abbiamo solo le statistiche d'uso pseudonime descritte sopra e, se usi l'analisi con IA facoltativa, i dati descritti in <a href="#ai-analysis">Analisi con IA</a>. Questi li troviamo da un identificativo casuale. L'App non mostra gli identificativi delle statistiche d'uso, quindi oggi di solito non possiamo sapere quali sono le tue. Scrivici comunque: rispondiamo a ogni richiesta.</p>
 
         <h2>Modifiche a questa informativa</h2>
         <p>Potremmo aggiornare questa informativa di tanto in tanto. Le modifiche saranno pubblicate in questa pagina con la data aggiornata.</p>

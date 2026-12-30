@@ -41,7 +41,7 @@ Holdings is a net worth tracker and portfolio tracker for Apple devices. You ent
 
 ## Analytics
 
-Anonymous usage analytics through Firebase (screens opened, assets added or removed, display currency changed). No advertising identifier, no amounts, no tickers, no tracking across apps.
+Pseudonymous usage statistics through Firebase, linked to random codes of the app and the device and never to the user's name (for example screens opened, category of an added asset, display currency changed, product purchased). No advertising identifier, no amounts, no tickers, no tracking across apps.
 
 ## Pricing
 

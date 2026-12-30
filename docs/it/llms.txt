@@ -41,7 +41,7 @@ Holdings è un'app per il patrimonio netto e il portafoglio sui dispositivi Appl
 
 ## Statistiche d'uso
 
-Statistiche d'uso anonime tramite Firebase (schermate aperte, asset aggiunti o rimossi, cambio della valuta di visualizzazione). Nessun identificatore pubblicitario, nessun importo, nessun ticker, nessun tracciamento tra app.
+Statistiche d'uso pseudonime tramite Firebase, collegate a codici casuali dell'app e del dispositivo e mai al nome dell'utente (per esempio schermate aperte, categoria di un asset aggiunto, cambio della valuta di visualizzazione, prodotto acquistato). Nessun identificatore pubblicitario, nessun importo, nessun ticker, nessun tracciamento tra app.
 
 ## Prezzi
 

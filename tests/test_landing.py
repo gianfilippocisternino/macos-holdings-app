@@ -910,7 +910,9 @@ class TranslatedPageTests(unittest.TestCase):
             # The guides: product names, file names and the CSV columns the app reads.
             "Empower (Personal Capital)", "Monarch Money", "Kubera", "Web", "Holdings Pro", "holdings-import-example.csv", ".csv",
             "YYYY-MM-DD", "Quantity, Unit Price", "OMI", "Excel / Google Sheets", "Excel/Sheets", "App",
-            "Holdings Pro.", "Mac:", "Punto: 1,234.56"}
+            "Holdings Pro.", "Mac:", "Punto: 1,234.56",
+            # The policy: how to delete the data (T-1040).
+            "Mac.", "iCloud.", "it.cisternino.Holdings"}
     SAME_IN = {"es": {"Gratis", "Gratis; Holdings Pro", "Manual"}, "fr": {"FAQ", "Guides", "Menu", "Questions", "Contact", "Diagnostics"},
                "de": {"FAQ", "Support", "Support & FAQ"}}
 
@@ -1064,6 +1066,154 @@ class TranslatedPageTests(unittest.TestCase):
             s = gen.out_path(lang, "privacy").read_text(encoding="utf-8")
             point = next(li for li in re.findall(r"<li>.*?</li>", s, re.S) if "Cloudflare" in li and "Anthropic" in li and "Firebase" in li)
             self.assertEqual(re.findall(r'href="#([\w-]+)"', point), ["data-sources", "ai-analysis"], lang)
+
+
+class DataDeletionTests(unittest.TestCase):
+    """How to delete the data (T-1040): removing the app is not enough, on a Mac and in iCloud."""
+
+    SECTION = re.compile(r'<h2 id="your-rights">.*?(?=<h2)', re.S)
+
+    def rights(self, lang):
+        s = gen.out_path(lang, "privacy").read_text(encoding="utf-8")
+        return " ".join(html.unescape(self.SECTION.search(s).group(0)).split())
+
+    def test_policy_says_that_removing_the_app_is_not_enough(self):
+        # Regression: the policy said that removing the App and one iCloud panel were enough.
+        said = {"en": "Removing the App is not enough", "it": "Rimuovere l'App non basta", "es": "Quitar la App no basta",
+                "fr": "Supprimer l’App ne suffit pas", "de": "Die App zu entfernen reicht nicht"}
+        for lang in SITE_LANGS:
+            with self.subTest(lang):
+                self.assertIn(said[lang], self.rights(lang))
+
+    def test_steps_name_the_mac_folders_and_the_icloud_panels(self):
+        said = {"en": ("Go › Library", "Manage Account Storage", "System Settings"),
+                "it": ("Vai › Libreria", "Gestisci spazio account", "Impostazioni di Sistema"),
+                "es": ("Ir › Biblioteca", "Gestionar Almacenamiento de la Cuenta", "Ajustes del Sistema"),
+                "fr": ("Aller › Bibliothèque", "Gérer l’espace de stockage du compte", "Réglages Système"),
+                "de": ("„Gehe zu“ › „Library“", "Accountspeicher verwalten", "Systemeinstellungen")}
+        for lang in SITE_LANGS:
+            with self.subTest(lang):
+                steps = re.findall(r"<li>(.*?)</li>", re.search(r"<ol>.*?</ol>", self.rights(lang)).group(0))
+                self.assertEqual(len(steps), 4)
+                library, storage, mac = said[lang]
+                for words in (library, "<code>it.cisternino.Holdings</code>", "Containers"):
+                    self.assertIn(words, steps[2])
+                self.assertIn(storage, steps[3])
+                self.assertIn(mac, steps[3])
+
+    def test_support_answer_does_not_promise_that_everything_is_gone(self):
+        # Regression: "This removes everything permanently" left out the files on the Mac and the purchase balance.
+        old = r"removes everything permanently|cancelli tutto in modo definitivo|lo borra todo de forma permanente|supprimé définitivement|alles endgültig entfernt"
+        library = {"en": "Library", "it": "Libreria", "es": "Biblioteca", "fr": "Bibliothèque", "de": "Library"}
+        for lang in SITE_LANGS:
+            with self.subTest(lang):
+                s = html.unescape(gen.out_path(lang, "support").read_text(encoding="utf-8"))
+                self.assertNotRegex(s, old)
+                shown = re.search(r'<p>((?:(?!</p>).)*href="([^"]*)#your-rights"(?:(?!</p>).)*)</p>', s)
+                self.assertEqual(shown.group(2), PRIVACY_PAGE[lang])
+                self.assertIn(library[lang], shown.group(1))
+                if lang == "it":  # the only support page that lists this question in its JSON-LD
+                    self.assertIn('"text": "' + re.sub(r"<[^>]+>", "", shown.group(1)) + '"', s)
+
+    def test_policy_names_what_stays_in_the_icloud_key_value_store(self):
+        # Regression: "a few settings" left out the purchase identifier, which no step deletes.
+        said = {"en": "random identifier of your AI analysis purchases",
+                "it": "identificativo casuale dei tuoi acquisti",
+                "es": "identificador aleatorio de tus compras",
+                "fr": "identifiant aléatoire de vos achats",
+                "de": "zufällige Kennung deiner KI-Analyse-Käufe"}
+        for lang in SITE_LANGS:
+            remains = re.search(r"</ol>\s*<p>(.*?)</p>", self.rights(lang)).group(1)
+            with self.subTest(lang):
+                self.assertIn(said[lang], remains)
+
+    def test_policy_says_goals_stay_without_holdings_pro(self):
+        # Regression: without Pro the app hides the goals, so step 1 can't delete them, and nothing said so.
+        said = {"en": "goals created with Holdings Pro if you no longer have it", "it": "obiettivi creati con Holdings Pro, se non ce l'hai più",
+                "es": "objetivos creados con Holdings Pro si ya no lo tienes", "fr": "objectifs créés avec Holdings Pro, si vous ne l’avez plus",
+                "de": "Ziele, die du mit Holdings Pro angelegt hast, wenn du es nicht mehr hast"}
+        for lang in SITE_LANGS:
+            with self.subTest(lang):
+                self.assertIn(said[lang], re.search(r"</ol>\s*<p>(.*?)</p>", self.rights(lang)).group(1))
+
+    def test_support_answer_starts_with_what_only_the_app_can_delete(self):
+        # Regression: goals and profile answers were missing: they stay in iCloud if the app is removed first.
+        said = {"en": ("your goals", "AI analysis profile", "purchase balance", "Then delete Holdings from every device"),
+                "it": ("tuoi obiettivi", "profilo per l'analisi con IA", "saldo dei tuoi acquisti", "elimina Holdings da ogni dispositivo"),
+                "es": ("tus objetivos", "perfil del análisis IA", "saldo de tus compras", "elimina Holdings de todos tus dispositivos"),
+                "fr": ("vos objectifs", "profil pour l’analyse IA", "solde de vos achats", "Supprimez ensuite Holdings de chaque appareil"),
+                "de": ("deine Ziele", "Profil für die KI-Analyse", "Kaufguthaben", "Lösche danach Holdings von jedem Gerät")}
+        for lang in SITE_LANGS:
+            with self.subTest(lang):
+                s = html.unescape(gen.out_path(lang, "support").read_text(encoding="utf-8"))
+                shown = re.search(r'<p>((?:(?!</p>).)*href="[^"]*#your-rights"(?:(?!</p>).)*)</p>', s).group(1).lower()
+                *before, removal = (words.lower() for words in said[lang])
+                for words in before:
+                    self.assertIn(words, shown[:shown.index(removal)])
+
+
+class FirebaseWordingTests(unittest.TestCase):
+    """The usage statistics are pseudonymous, as the app says, and "linked to you" on the App Store (T-1041)."""
+
+    TERM = {"en": "seudonymous", "it": "seudonim", "es": "seudónim", "fr": "seudonym", "de": "seudonym"}
+    ANONYMOUS = r"[Aa]n[oó]n[iy]m"
+
+    def test_statistics_are_never_called_anonymous(self):
+        # Regression: the site said "anonymous", the app "pseudonymous". The AI summary and the purchase codes are not checked.
+        for lang in SITE_LANGS:
+            s = html.unescape(gen.out_path(lang, "home").read_text(encoding="utf-8"))
+            answers = re.findall(r'<p>([^<]*Firebase[^<]*)</p>|"text": "([^"]*Firebase[^"]*)"', s)
+            card = re.search(r"<h3>([^<]*)</h3>\s*<p>([^<]*)</p>\s*</div>\s*</div>\s*</div>\s*</section>", s[s.index('id="privacy"'):])
+            self.assertEqual(len(answers), 2, lang)
+            for text in [a or b for a, b in answers] + [" ".join(card.groups())]:
+                with self.subTest(f"{lang}: {text[:40]}"):
+                    self.assertIn(self.TERM[lang], text)
+                    self.assertNotRegex(text, self.ANONYMOUS)
+        for path in LLMS:
+            with self.subTest(str(path.relative_to(DOCS))):
+                line = next(x for x in path.read_text(encoding="utf-8").splitlines() if "Firebase" in x)
+                self.assertRegex(line, "[Pp]seudon[iy]m")
+                self.assertNotRegex(line, self.ANONYMOUS)
+
+    def test_policy_lists_what_firebase_receives(self):
+        # Regression: IDFV, device model, category, currencies and purchases were missing, the area was "country-level",
+        # and a goal sent "only its type" (the app also sends whether it has a deadline and its scope).
+        said = {"en": ("only its category", "from which to which", "which product", "device model", "at most the city",
+                       "whether it has a deadline", "what it is measured on"),
+                "it": ("solo la categoria", "da quale a quale", "quale prodotto", "modello del dispositivo", "al massimo la città",
+                       "se ha una scadenza", "su cosa si misura"),
+                "es": ("solo su categoría", "de cuál a cuál", "qué producto", "modelo del dispositivo", "como máximo, la ciudad",
+                       "si tiene fecha límite", "sobre qué se mide"),
+                "fr": ("seulement sa catégorie", "de laquelle à laquelle", "quel produit", "modèle de l’appareil", "au plus précis, la ville",
+                       "s’il a une échéance", "ce sur quoi il est mesuré"),
+                "de": ("nur seine Kategorie", "von welcher zu welcher", "welches Produkt", "Gerätemodell", "höchstens die Stadt",
+                       "ob es eine Frist hat", "woran es gemessen wird")}
+        for lang in SITE_LANGS:
+            s = html.unescape(gen.out_path(lang, "privacy").read_text(encoding="utf-8"))
+            start = s.rindex("<h2>", 0, s.index("(IDFV)"))
+            section = s[start:s.index("<h2>", start + 4)]
+            for words in said[lang] + ("(IDFV)", "(IDFA)", self.TERM[lang]):
+                with self.subTest(f"{lang}: {words}"):
+                    self.assertIn(words, section)
+
+    def test_policy_descriptions_call_the_statistics_pseudonymous(self):
+        # The only thing they call anonymous is the summary of the AI analysis.
+        for lang in SITE_LANGS:
+            s = html.unescape(gen.out_path(lang, "privacy").read_text(encoding="utf-8"))
+            shown = [x for x in re.findall(r'<meta (?:name|property)="[^"]*description" content="([^"]*)"', s) if "IDFA" in x]
+            self.assertGreaterEqual(len(shown), 2, lang)
+            for text in shown:
+                with self.subTest(f"{lang}: {text[:40]}"):
+                    self.assertIn(self.TERM[lang], text)
+                    self.assertEqual(len(re.findall(self.ANONYMOUS, text)), 1)
+
+    def test_rights_do_not_call_the_statistics_anonymous(self):
+        for lang in SITE_LANGS:
+            with self.subTest(lang):
+                s = gen.out_path(lang, "privacy").read_text(encoding="utf-8")
+                rights = html.unescape(DataDeletionTests.SECTION.search(s).group(0))
+                self.assertIn(self.TERM[lang], rights)
+                self.assertNotRegex(rights, self.ANONYMOUS)
 
 
 if __name__ == "__main__":

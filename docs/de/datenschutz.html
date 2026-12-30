@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16.png?v=20261216">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/favicon-180.png?v=20261216">
     <link rel="manifest" href="../site.webmanifest?v=20261216">
-    <meta name="description" content="Datenschutzerklärung für Holdings, einen persönlichen Tracker fürs Nettovermögen für macOS und iOS. Deine Finanzdaten bleiben auf deinem Gerät und werden über dein privates iCloud synchronisiert. Anonyme Nutzungsstatistiken sowie eine optionale KI-Analyse, die nur dann eine anonyme Zusammenfassung sendet, wenn du sie startest. Keine IDFA.">
+    <meta name="description" content="Datenschutzerklärung für Holdings, einen persönlichen Tracker fürs Nettovermögen für macOS und iOS. Deine Finanzdaten bleiben auf deinem Gerät und werden über dein privates iCloud synchronisiert. Pseudonyme Nutzungsstatistiken sowie eine optionale KI-Analyse, die nur dann eine anonyme Zusammenfassung sendet, wenn du sie startest. Keine IDFA.">
     <link rel="canonical" href="https://gianfilippocisternino.github.io/macos-holdings-app/de/datenschutz.html">
     <link rel="alternate" hreflang="en" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html">
     <link rel="alternate" hreflang="it" href="https://gianfilippocisternino.github.io/macos-holdings-app/it/privacy.html">
@@ -21,7 +21,7 @@
     <link rel="alternate" hreflang="x-default" href="https://gianfilippocisternino.github.io/macos-holdings-app/privacy.html">
     <meta name="author" content="Gianfilippo Cisternino">
     <meta property="og:title" content="Holdings – Datenschutzerklärung">
-    <meta property="og:description" content="Welche Daten Holdings speichert, was wir erheben und welche Rechte du hast. Die Daten bleiben auf deinem Gerät und in deinem iCloud; die optionale KI-Analyse sendet nur dann eine anonyme Zusammenfassung, wenn du sie startest; anonyme Statistiken ohne IDFA.">
+    <meta property="og:description" content="Welche Daten Holdings speichert, was wir erheben und welche Rechte du hast. Die Daten bleiben auf deinem Gerät und in deinem iCloud; die optionale KI-Analyse sendet nur dann eine anonyme Zusammenfassung, wenn du sie startest; pseudonyme Nutzungsstatistiken ohne IDFA.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://gianfilippocisternino.github.io/macos-holdings-app/de/datenschutz.html">
     <meta property="og:image" content="https://gianfilippocisternino.github.io/macos-holdings-app/assets/logo/logo.png">
@@ -36,7 +36,7 @@
   "name": "Datenschutzerklärung von Holdings",
   "url": "https://gianfilippocisternino.github.io/macos-holdings-app/de/datenschutz.html",
   "inLanguage": "de",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-30",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Holdings",
@@ -97,7 +97,7 @@
             color: #424245;
             margin-bottom: 12px;
         }
-        ul {
+        ul, ol {
             margin: 8px 0 16px 20px;
             color: #424245;
             font-size: 16px;
@@ -126,7 +126,7 @@
     .header { background: linear-gradient(180deg, #1c1c1e 0%, #000 100%); }
     .header p { color: #98989d; }
     p { color: #d2d2d7; }
-    ul { color: #d2d2d7; }
+    ul, ol { color: #d2d2d7; }
     code { background: #1c1c1e; }
     footer { color: #a1a1a6; border-top: 1px solid #38383a; }
     footer a { color: #2997ff; }
@@ -157,7 +157,7 @@
     <div class="header">
         <img src="../assets/logo/logo-160.webp" alt="App-Symbol von Holdings" width="64" height="64" style="border-radius: 14px; margin-bottom: 16px;">
         <h1>Datenschutzerklärung</h1>
-        <p>Zuletzt aktualisiert: 28. Dezember 2026</p>
+        <p>Zuletzt aktualisiert: 30. Dezember 2026</p>
     </div>
 
     <section>
@@ -167,18 +167,18 @@
         <ul>
             <li>Alle deine Finanzdaten (Vermögenswerte, monatliche Werte, Immobiliendetails, Hypotheken) werden mit Core Data von Apple lokal auf deinem Gerät gespeichert.</li>
             <li>Wenn du bei iCloud angemeldet bist, werden deine Daten über den privaten CloudKit-Container der App (<code>iCloud.it.cisternino.Holdings</code>) zwischen deinen Geräten synchronisiert. Sie werden über die verschlüsselte Infrastruktur von Apple zwischen deinen Geräten übertragen und nie an unsere Server gesendet. Die einzige Ausnahme ist die optionale KI-Analyse, die nur dann eine anonyme Zusammenfassung sendet, wenn du sie startest (siehe <a href="#ai-analysis">KI-Analyse</a> weiter unten).</li>
-            <li>Deine bevorzugte Anzeigewährung wird außerdem in deinem iCloud-Schlüssel-Wert-Speicher abgelegt, damit sie auf allen deinen Geräten gilt.</li>
+            <li>Deine Ziele, die Antworten in deinem Profil für die KI-Analyse, die zufällige Kennung deiner KI-Analyse-Käufe und einige Einstellungen, etwa die Anzeigewährung, werden außerdem in deinem iCloud-Schlüssel-Wert-Speicher abgelegt, damit sie auf allen deinen Geräten verfügbar sind.</li>
         </ul>
 
         <h2>Was wir erheben</h2>
-        <p>Die App nutzt Firebase Analytics (einen Dienst von Google), um anonyme, aggregierte Nutzungsdaten zu erheben, die uns helfen zu verstehen, wie Holdings genutzt wird, und die App zu verbessern:</p>
+        <p>Die App nutzt Firebase Analytics (einen Dienst von Google), um pseudonyme Nutzungsstatistiken zu erheben, die uns helfen zu verstehen, wie Holdings genutzt wird, und die App zu verbessern. Pseudonym bedeutet, dass sie mit zufälligen Codes der App und des Geräts verknüpft sind, nicht mit deinem Namen, deiner E-Mail-Adresse oder deiner Apple-ID, und dass wir nicht versuchen herauszufinden, wer du bist. Sie sind nicht vollständig anonym: Deshalb führt der App Store sie als mit dir verknüpfte Daten auf. Dazu gehören:</p>
         <ul>
-            <li><strong>Gerätekennung</strong> – eine von Firebase erzeugte Installations-ID, die mit deiner App-Installation verknüpft ist, nicht mit deiner Apple-ID. Wir verwenden nicht die Werbe-ID von Apple (IDFA), daher erscheint keine Abfrage zur App-Tracking-Transparenz.</li>
-            <li><strong>Produktinteraktion</strong> – welche Bildschirme du aufrufst und Ereignisse wie das Hinzufügen eines Vermögenswerts, das Öffnen der Kaufseite oder das Ändern der Anzeigewährung. Wir erfassen nicht, welche Vermögenswerte du besitzt, welchen Wert sie haben oder welchen Inhalt dein Portfolio hat.</li>
-            <li><strong>Diagnose</strong> – App-Version, Betriebssystemversion, Sitzungsdauer und ähnliche nicht personenbezogene technische Daten.</li>
-            <li><strong>Ungefährer Standort</strong> – Firebase leitet aus deiner IP-Adresse einen Standort auf Länderebene ab, für aggregierte regionale Statistiken. Wir speichern deine IP-Adresse nicht.</li>
+            <li><strong>Gerätekennungen</strong> – eine von Firebase erzeugte Installations-ID und, sofern verfügbar, die Kennung, die Apple unseren Apps auf deinem Gerät zuweist (IDFV). Keine von beiden ist deine Apple-ID. Wir verwenden nicht die Werbe-ID von Apple (IDFA), daher erscheint keine Abfrage zur App-Tracking-Transparenz.</li>
+            <li><strong>Produktinteraktion</strong> – welche Bildschirme du aufrufst und Ereignisse wie das Hinzufügen eines Vermögenswerts (nur seine Kategorie und ob er einen Marktpreis hat), das Ändern der Anzeigewährung (von welcher zu welcher), das Anlegen eines Ziels (seine Art, ob es eine Frist hat und woran es gemessen wird, zum Beispiel am gesamten Vermögen oder an einigen Kategorien), den Start einer KI-Analyse, das Öffnen der Kaufseite oder einen Kauf (welches Produkt und sein Preis). Wir erfassen weder Namen, Ticker, Stückzahlen oder Werte deiner Vermögenswerte noch die Beträge deiner Ziele.</li>
+            <li><strong>Diagnose</strong> – App-Version, Betriebssystemversion, Gerätemodell, Sitzungsdauer und ähnliche technische Daten.</li>
+            <li><strong>Ungefährer Standort</strong> – Google leitet aus deiner IP-Adresse ab, in welchem Gebiet du dich befindest (Land, Region und höchstens die Stadt), für regionale Statistiken. Die App fragt nicht nach deinem Standort, und wir speichern deine IP-Adresse nicht.</li>
         </ul>
-        <p>Diese Daten sind mit einer Firebase-Kennung pro Installation verknüpft, werden aber nicht verwendet, um dich über andere Apps oder Websites hinweg zu verfolgen.</p>
+        <p>Diese Daten sind mit den oben genannten Gerätekennungen verknüpft, werden aber nicht verwendet, um dich über Apps oder Websites anderer Unternehmen hinweg zu verfolgen.</p>
 
         <h2>Diese Website</h2>
         <p>Diese Website (die Marketing- und Supportseiten, die du gerade liest) nutzt Google Analytics 4, um anonyme, aggregierte Zugriffe zu messen: welche Seiten besucht werden und aus welcher Region auf Länderebene. Sie erfasst keine personenbezogenen Daten, keine Werbe-IDs und nichts über dein Portfolio.</p>
@@ -239,11 +239,19 @@
         <p><strong>Auf deinem Gerät.</strong> Deine Analysen werden auf deinem Gerät gespeichert (die letzten 100), damit du sie erneut lesen kannst; du kannst sie im Verlauf der KI-Analyse einzeln oder alle zusammen löschen. Deine Antworten im Fragebogen werden auf deinem Gerät gespeichert und wie deine übrigen Daten über dein iCloud synchronisiert.</p>
         <p><strong>Rechtsgrundlage und Zweck (DSGVO).</strong> Die Daten werden nur verwendet, um die von dir angeforderte Analyse bereitzustellen (durch deine ausdrückliche Handlung, sie zu starten). Sie werden nicht für Werbung, Tracking oder Profiling verwendet und nicht verkauft. Rechtsgrundlage ist deine ausdrückliche Einwilligung, die du erteilst, indem du den Hinweis zur KI-Analyse akzeptierst und eine Analyse startest, und die du jederzeit widerrufen kannst, indem du die Funktion nicht mehr nutzt oder uns bittest, deine Daten zu löschen (Art. 6 Abs. 1 lit. a DSGVO), sowie bei Käufen der Vertrag mit dir (Art. 6 Abs. 1 lit. b). Cloudflare und Anthropic können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten, auch in den Vereinigten Staaten; die Übermittlungen stützen sich auf die Standardvertragsklauseln oder andere Garantien, die in ihren Bedingungen zur Datenverarbeitung vorgesehen sind. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Übertragbarkeit deiner Daten sowie das Recht auf Beschwerde bei deiner Datenschutzbehörde (in Italien der Garante per la protezione dei dati personali).</p>
         <p><strong>Keine Beratung.</strong> Die Analyse wird von künstlicher Intelligenz erstellt, kann Fehler enthalten und dient nur der Information und Bildung. Sie ist keine personalisierte Finanz-, Steuer- oder Rechtsberatung.</p>
-        <p><strong>Deine Wahlmöglichkeiten.</strong> Du kannst Holdings nutzen, ohne je eine Analyse zu starten. Wir bewahren auf unserem Server keine lesbaren Portfoliodaten oder Analysen auf, und das verschlüsselte Ergebnis löscht sich wie oben beschrieben von selbst. Um die zwischengespeicherte Analyse von deinem Gerät zu entfernen, lösche sie im Verlauf der KI-Analyse oder lösche die App-Daten. Um dein Kaufguthaben (die zufällige Kennung und ihre Einträge) löschen zu lassen (unter Einstellungen › KI-Analyse: Datenlöschung findest du die Kennung und eine E-Mail-Verknüpfung) oder bei Fragen und Anliegen jeder Art: gianfilippo.cisternino@gmail.com.</p>
+        <p><strong>Deine Wahlmöglichkeiten.</strong> Du kannst Holdings nutzen, ohne je eine Analyse zu starten. Wir bewahren auf unserem Server keine lesbaren Portfoliodaten oder Analysen auf, und das verschlüsselte Ergebnis löscht sich wie oben beschrieben von selbst. Um die zwischengespeicherte Analyse von deinem Gerät zu entfernen, lösche sie im Verlauf der KI-Analyse oder lösche die Daten der App wie unter <a href="#your-rights">Deine Rechte</a> beschrieben. Um dein Kaufguthaben (die zufällige Kennung und ihre Einträge) löschen zu lassen (unter Einstellungen › KI-Analyse: Datenlöschung findest du die Kennung und eine E-Mail-Verknüpfung) oder bei Fragen und Anliegen jeder Art: gianfilippo.cisternino@gmail.com.</p>
 
-        <h2>Deine Rechte</h2>
-        <p>Du kannst deine Daten jederzeit löschen, indem du die App von deinen Geräten entfernst und die Daten in deinem iCloud-Account über die iOS-Einstellungen &gt; [dein Name] &gt; iCloud &gt; Speicher verwalten löschst. Im selben Einstellungsbereich kannst du auch die iCloud-Synchronisierung für die App deaktivieren.</p>
-        <p>Wenn du dich in der EU oder einem anderen Rechtsraum mit geltenden Datenschutzgesetzen (DSGVO, CCPA usw.) befindest, hast du das Recht, Auskunft über alle Daten zu verlangen, die wir möglicherweise über dich gespeichert haben, sowie deren Berichtigung oder Löschung. Da wir nur die oben beschriebenen anonymen Daten von Firebase Analytics und, wenn du die optionale KI-Analyse nutzt, die unter <a href="#ai-analysis">KI-Analyse</a> beschriebenen Einträge haben (auffindbar über eine zufällige Kennung, nicht über deinen Namen), ist der praktische Umfang solcher Anfragen begrenzt, aber du kannst uns trotzdem kontaktieren.</p>
+        <h2 id="your-rights">Deine Rechte</h2>
+        <p>Du kannst deine Daten jederzeit selbst löschen. Die App zu entfernen reicht nicht: Die Kopie in deinem iCloud bleibt dort, und der Mac behält die Dateien einer App, die du in den Papierkorb legst, normalerweise. Um alles zu löschen, folge diesen Schritten der Reihe nach. Gelöschte Daten lassen sich nicht wiederherstellen: Wenn du eine Kopie möchtest, exportiere sie vorher.</p>
+        <ol>
+            <li><strong>In der App, bevor du sie entfernst.</strong> Wenn du die KI-Analyse genutzt hast, bitte uns, dein Kaufguthaben zu löschen: Unter Einstellungen › KI-Analyse: Datenlöschung findest du die Kennung, die wir dafür brauchen (siehe <a href="#ai-analysis">KI-Analyse</a>). Lösche dann deine Ziele und die Antworten in deinem Profil für die KI-Analyse. Warte ein paar Minuten, damit iCloud sich aktualisieren kann.</li>
+            <li><strong>iPhone und iPad.</strong> Lege den Finger auf das Symbol der App, tippe auf „App entfernen“ und dann auf „App löschen“. Damit werden auch die Daten der App auf diesem Gerät gelöscht. Wenn du sie nur vom Home-Bildschirm entfernst oder auslagerst, bleiben die Daten erhalten.</li>
+            <li><strong>Mac.</strong> Beende die App und lege sie in den Papierkorb. Halte dann im Finder die Wahltaste (Option) gedrückt und wähle „Gehe zu“ › „Library“. Lege diesen Ordner in den Papierkorb, falls du ihn findest: <code>it.cisternino.Holdings</code> in Containers. Der Finder zeigt ihn eventuell mit dem Namen der App an. Lass die anderen Ordner unberührt. Leere zum Schluss den Papierkorb.</li>
+            <li><strong>iCloud.</strong> Öffne auf dem iPhone oder iPad Einstellungen › [dein Name] › iCloud › Speicher (oder Accountspeicher verwalten) › Holdings und lösche die Daten. Öffne auf dem Mac Systemeinstellungen › [dein Name] › iCloud › Verwalten › Holdings und wähle „Von iCloud löschen“. Die Daten werden aus iCloud und von allen synchronisierten Geräten entfernt. Wir können das nicht für dich tun, weil wir keinen Zugriff auf dein iCloud haben.</li>
+        </ol>
+        <p><strong>Was übrig bleiben kann.</strong> Backups deiner Geräte behalten die darin enthaltene Kopie, bis sie ersetzt werden oder du sie löschst. Auch die zufällige Kennung deiner KI-Analyse-Käufe und einige Einstellungen im iCloud-Schlüssel-Wert-Speicher sowie zufällige technische Kennungen im Schlüsselbund des Geräts können übrig bleiben: Nach Schritt 1 enthalten sie keine Beträge und keine Namen von Vermögenswerten. Eine Ausnahme sind Ziele, die du mit Holdings Pro angelegt hast, wenn du es nicht mehr hast: Die App zeigt sie nicht an, du kannst sie dort also nicht löschen, und sie können mit Namen und Beträgen im selben Speicher bleiben. Das Löschen der App löscht weder die Kaufdaten auf unserem Server, für die die unter <a href="#ai-analysis">KI-Analyse</a> beschriebenen Fristen gelten, noch die bereits an Google gesendeten Nutzungsstatistiken.</p>
+        <p>Um die Synchronisierung zu beenden, ohne die Kopie in iCloud zu löschen, deaktiviere Holdings im iCloud-Bereich derselben Einstellungen. Die Daten können dann von diesem Gerät verschwinden; die Kopie in iCloud bleibt.</p>
+        <p>Wenn du dich in der EU oder einem anderen Rechtsraum mit geltenden Datenschutzgesetzen (DSGVO, CCPA usw.) befindest, hast du das Recht, Auskunft über alle Daten zu verlangen, die wir möglicherweise über dich gespeichert haben, sowie deren Berichtigung oder Löschung. Wir haben nur die oben beschriebenen pseudonymen Nutzungsstatistiken und, wenn du die optionale KI-Analyse nutzt, die unter <a href="#ai-analysis">KI-Analyse</a> beschriebenen Einträge. Diese Einträge finden wir über eine zufällige Kennung. Die App zeigt die Kennungen der Nutzungsstatistiken nicht an, daher können wir derzeit meist nicht erkennen, welche deine sind. Schreib uns trotzdem: Wir beantworten jede Anfrage.</p>
 
         <h2>Änderungen dieser Erklärung</h2>
         <p>Wir können diese Erklärung von Zeit zu Zeit aktualisieren. Änderungen werden auf dieser Seite mit aktualisiertem Datum veröffentlicht.</p>
