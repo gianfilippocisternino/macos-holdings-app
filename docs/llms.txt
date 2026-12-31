@@ -46,7 +46,7 @@ Pseudonymous usage statistics through Firebase, linked to random codes of the ap
 ## Pricing
 
 - **Free**: unlimited assets in every category, live prices, exchange rates, monthly history and iCloud sync.
-- **Holdings Pro**: $19.99 one-time purchase, Family Sharing supported, not a subscription. Adds goals (including FIRE), automatic home values, breakdowns by country, company and sector, the table view, PDF reports, CSV import and export, plus one AI analysis for the buyer.
+- **Holdings Pro**: $34.99 one-time purchase, Family Sharing supported, not a subscription. Adds goals (including FIRE), automatic home values, breakdowns by country, company and sector, the table view, PDF reports, CSV import and export, plus one AI analysis for the buyer.
 - **AI analysis**: first one free (one per iCloud account). Packs that never expire: 1 for $3.99, 3 for $7.99, 5 for $10.99, 10 for $18.99. Subscription: 5 analyses a month for $4.99/month or $45.99/year. US prices; the app shows the price in your country.
 
 ## Common questions

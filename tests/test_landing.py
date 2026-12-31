@@ -305,9 +305,9 @@ class DuoTests(unittest.TestCase):
 ASSETS = DOCS / "assets"
 PRICE_PAGES = [PAGES["en"], PAGES["it"], DOCS / "support.html", DOCS / "it" / "supporto.html"]
 OFFICIAL = {  # App Store Connect (APP_STORE_SUBMISSION.md §4/§4b), verified on the App Store pages
-    "IT": ("EUR", {"pro": 19.99, "c1": 2.99, "c3": 7.99, "c5": 11.99, "c10": 19.99, "monthly": 4.99, "yearly": 49.99}),
-    "US": ("USD", {"pro": 19.99, "c1": 3.99, "c3": 7.99, "c5": 10.99, "c10": 18.99, "monthly": 4.99, "yearly": 45.99}),
-    "CH": ("CHF", {"pro": 25.0, "c1": 4.0, "c3": 7.0, "c5": 10.0, "c10": 16.0, "monthly": 4.0, "yearly": 41.0}),
+    "IT": ("EUR", {"pro": 29.99, "c1": 2.99, "c3": 7.99, "c5": 11.99, "c10": 19.99, "monthly": 4.99, "yearly": 49.99}),
+    "US": ("USD", {"pro": 34.99, "c1": 3.99, "c3": 7.99, "c5": 10.99, "c10": 18.99, "monthly": 4.99, "yearly": 45.99}),
+    "CH": ("CHF", {"pro": 39.0, "c1": 4.0, "c3": 7.0, "c5": 10.0, "c10": 16.0, "monthly": 4.0, "yearly": 41.0}),
 }
 
 
@@ -1740,7 +1740,8 @@ class L10nGeneratorTests(unittest.TestCase):
 
     def test_jsonld_string_with_a_price_uses_the_storefront_and_is_marked_used(self):
         t = self.translator({"Pro costs {pro}, once.": "Pro kostet einmalig {pro}."})
-        self.assertEqual(gen.norm(t.ld_string("Pro costs $19.99, once.")), "Pro kostet einmalig 22,99 €.")
+        us = next(amount for amount, key in gen.US_PRICES.items() if key == "pro")
+        self.assertEqual(gen.norm(t.ld_string(f"Pro costs {us}, once.")), gen.norm(f"Pro kostet einmalig {t.prices['pro']}."))
         self.assertEqual(t.used, set(t.table))
         self.assertEqual(t.missing, [])
 

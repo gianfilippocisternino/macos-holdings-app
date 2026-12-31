@@ -46,7 +46,7 @@ Statistiche d'uso pseudonime tramite Firebase, collegate a codici casuali dell'a
 ## Prezzi
 
 - **Gratis**: asset illimitati in ogni categoria, prezzi aggiornati, cambi, storico mensile e sincronizzazione iCloud.
-- **Holdings Pro**: acquisto una tantum da 19,99 €, con condivisione in famiglia, non un abbonamento. Aggiunge obiettivi (incluso FIRE), valutazioni automatiche degli immobili, ripartizioni per paese, società e settore, vista tabella, report PDF, importazione ed esportazione CSV, più un'analisi IA per chi lo acquista.
+- **Holdings Pro**: acquisto una tantum da 29,99 €, con condivisione in famiglia, non un abbonamento. Aggiunge obiettivi (incluso FIRE), valutazioni automatiche degli immobili, ripartizioni per paese, società e settore, vista tabella, report PDF, importazione ed esportazione CSV, più un'analisi IA per chi lo acquista.
 - **Analisi IA**: la prima è gratuita (una per account iCloud). Pacchetti che non scadono: 1 a 2,99 €, 3 a 7,99 €, 5 a 11,99 €, 10 a 19,99 €. Abbonamento: 5 analisi al mese a 4,99 € al mese o 49,99 € all'anno. Prezzi in Italia; l'app mostra il prezzo del tuo paese.
 
 ## Domande frequenti

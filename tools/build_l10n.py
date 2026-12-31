@@ -50,7 +50,11 @@ PAGES = {
                     "de": "nettovermoegen-aus-excel-importieren.html"},
 }
 PENDING = set()
-US_PRICES = {"$19.99": "pro", "$3.99": "c1", "$7.99": "c3", "$10.99": "c5", "$18.99": "c10", "$4.99": "monthly", "$45.99": "yearly"}
+# English amounts, by product: what the App Store charges in the US.
+_US = json.loads((DOCS / "assets" / "prices.json").read_text(encoding="utf-8"))["countries"]["US"]["p"]
+US_PRICES = {f"${v:.2f}": k for k, v in _US.items()}
+if len(US_PRICES) != len(_US):
+    raise SystemExit(f"two US products cost the same in prices.json, the English amounts cannot be told apart: {_US}")
 # Screenshots that exist only in English: the iPad ones in landscape, the iPhone Duo ones and the AI report.
 ENGLISH_ONLY_SHOTS = re.compile(r"(ipad-landscape-|duo-|advisor-)")
 
