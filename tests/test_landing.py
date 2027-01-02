@@ -569,7 +569,9 @@ class DeveloperAvatarTests(unittest.TestCase):
     def test_every_page_header_uses_the_logo_as_a_decorative_image(self):
         # Regression: alt="Gianfilippo Cisternino" next to the visible name made screen readers
         # announce the link as "Gianfilippo Cisternino Gianfilippo Cisternino".
-        pages = [p for d in ("", "it", "es", "fr", "de") for p in (DOCS / d).glob("*.html")]
+        pages = [p for d in ("", "it", "es", "fr", "de") for p in (DOCS / d).glob("*.html")
+                 # the unlisted preview pages (noindex) are not part of the site and have no header
+                 if 'content="noindex' not in p.read_text(encoding="utf-8")]
         self.assertGreaterEqual(len(pages), 21)
         for path in pages:
             html = path.read_text(encoding="utf-8")
@@ -1223,6 +1225,76 @@ class FirebaseWordingTests(unittest.TestCase):
                 rights = html.unescape(DataDeletionTests.SECTION.search(s).group(0))
                 self.assertIn(self.TERM[lang], rights)
                 self.assertNotRegex(rights, self.ANONYMOUS)
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class AdCampaignLinkTests(unittest.TestCase):
+    """T-1072: ?ct=<known code> turns the App Store links of a landing into Apple campaign links."""
+
+    # Runs the real landing.js against the <a href> of a page; everything else of the page is absent.
+    HARNESS = r"""
+    const fs = require('fs'), vm = require('vm');
+    const [file, search, hrefs] = process.argv.slice(1);
+    const links = JSON.parse(hrefs).map((href) => ({ href, setAttribute(k, v) { this[k] = v; } }));
+    const matches = (selector, href) => {
+      const parts = [...selector.matchAll(/\[href([$^*]?)="([^"]*)"\]/g)];
+      return parts.length > 0 && parts.every(([, op, v]) =>
+        op === '^' ? href.startsWith(v) : op === '$' ? href.endsWith(v) : op === '*' ? href.includes(v) : href === v);
+    };
+    const sandbox = { location: { search }, navigator: { userAgent: '' }, screen: { width: 390, height: 844 },
+      setTimeout() {}, document: { documentElement: { lang: 'en', classList: { add() {} } },
+        querySelector: () => null, getElementById: () => null, addEventListener() {},
+        querySelectorAll: (s) => s.startsWith('a[') ? links.filter((a) => matches(s, a.href)) : [] } };
+    sandbox.window = sandbox; sandbox.matchMedia = () => ({ matches: true });
+    vm.createContext(sandbox);
+    vm.runInContext(fs.readFileSync(file, 'utf8'), sandbox);
+    console.log(JSON.stringify(links.map((a) => a.href)));
+    """
+
+    CODES = ("igads-reel60", "igads-etf", "igads-calc")
+    # every home page loads landing.js, the generated ones too
+    HOMES = {**PAGES, **{lang: DOCS / lang / "index.html" for lang in ("es", "fr", "de")}}
+
+    def hrefs(self, lang="en"):
+        return [html.unescape(h) for h in re.findall(r'<a\b[^>]*?\shref="([^"]*)"', self.HOMES[lang].read_text(encoding="utf-8"))]
+
+    def rewrite(self, search, hrefs):
+        out = subprocess.run(["node", "-e", self.HARNESS, str(ASSETS / "landing.js"), search, json.dumps(hrefs)],
+                             capture_output=True, text=True, check=True).stdout
+        return json.loads(out)
+
+    def campaign(self, code):
+        return f"https://apps.apple.com/app/apple-store/id6771145916?pt=128648065&ct={code}&mt=8"
+
+    def test_every_store_link_gets_the_code_and_the_other_links_stay(self):
+        for lang in self.HOMES:
+            before = self.hrefs(lang)
+            store = [h for h in before if "apps.apple.com" in h]
+            self.assertEqual(len(store), 3, lang)  # menu, hero, bottom
+            for code in self.CODES:
+                after = self.rewrite(f"?ct={code}", before)
+                self.assertEqual(after, [self.campaign(code) if h in store else h for h in before], (lang, code))
+
+    def test_extra_parameters_from_meta_do_not_matter(self):
+        before = self.hrefs()
+        for search in ("?ct=igads-etf&fbclid=x", "?fbclid=x&ct=igads-etf&utm_source=ig", "?utm_medium=paid&ct=igads-etf"):
+            self.assertIn(self.campaign("igads-etf"), self.rewrite(search, before), search)
+
+    def test_unknown_or_missing_code_changes_nothing(self):
+        before = self.hrefs()
+        for search in ("", "?fbclid=x", "?ct=", "?ct=other", "?ct=igads-reel60x", "?ct=xigads-reel60",
+                       "?ct=igads-reel60%22", "?ct=IGADS-REEL60", "?act=igads-reel60", "?utm=ct=igads-reel60"):
+            self.assertEqual(self.rewrite(search, before), before, search)
+
+    def test_other_apps_and_hosts_are_left_alone(self):
+        others = ["https://apps.apple.com/us/app/other/id123", "https://apps.apple.com/us/app/x/id16771145916",
+                  "https://example.com/id6771145916", "#pricing"]
+        self.assertEqual(self.rewrite("?ct=igads-calc", others), others)
+
+    def test_campaign_code_stores_and_requests_nothing(self):
+        js = (ASSETS / "landing.js").read_text(encoding="utf-8")
+        for name in ("document.cookie", "localStorage", "sessionStorage", "fetch(", "XMLHttpRequest", "sendBeacon"):
+            self.assertNotIn(name, js)
 
 
 if __name__ == "__main__":

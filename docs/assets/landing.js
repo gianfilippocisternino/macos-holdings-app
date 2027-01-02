@@ -1,5 +1,6 @@
 /* Holdings product page — motion (T-889). Vanilla, no dependencies, loaded with `defer`.
    - scroll reveals ([data-reveal] → .is-visible) with IntersectionObserver
+   - opened from an ad (?ct=<known code>), the App Store links become Apple campaign links
    - on an iPhone Duo, the Duo device replaces the iPhone (hero and device row)
    - rotating screenshots in each device (.screen[data-rotate]) with crossfade, dots, pause off-screen
    - light tilt of the hero iPhone (fine pointers only) and scroll parallax of the iPad/iPhone stage
@@ -10,6 +11,19 @@
     var reduce = !!(mq && mq.matches);
     var hasIO = 'IntersectionObserver' in window;
     var lang = (root.lang || 'en').slice(0, 2);
+
+    // ---- ad campaigns: App Store links carry the ad's code ----------------------
+    // Each Instagram ad opens the page with ?ct=<code>; App Store Connect counts the downloads per code.
+    // Only the codes listed here are accepted, and the link is built from these constants: nothing else
+    // is copied from the address. No cookie, no storage, no request. The link names no country, so the
+    // App Store isn't pinned to the US one for the ads shown elsewhere.
+    var campaign = (/[?&]ct=(igads-reel60|igads-etf|igads-calc)(?=&|$)/.exec(location.search) || [])[1];
+    if (campaign) {
+        var storeLinks = document.querySelectorAll('a[href^="https://apps.apple.com/"][href$="/id6771145916"]');
+        Array.prototype.forEach.call(storeLinks, function (a) {
+            a.setAttribute('href', 'https://apps.apple.com/app/apple-store/id6771145916?pt=128648065&ct=' + campaign + '&mt=8');
+        });
+    }
 
     // ---- iPhone Duo: show the Duo device instead of the iPhone ------------------
     // No browser API names the model, so the Duo is told by its screen: an iPhone user agent, @3x, and
