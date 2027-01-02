@@ -1297,8 +1297,93 @@ class AdCampaignLinkTests(unittest.TestCase):
             self.assertNotIn(name, js)
 
 
-if __name__ == "__main__":
-    unittest.main()
+@unittest.skipUnless(shutil.which("node"), "node not installed")
+class ClickIdTests(unittest.TestCase):
+    """T-1072: advertising click identifiers (fbclid from the Instagram ads, …) never reach Google Analytics."""
+
+    # Runs the real analytics.js; replaceState moves the fake address, and `events` keeps the order
+    # of the address change and of the gtag.js load.
+    HARNESS = r"""
+    const fs = require('fs'), vm = require('vm');
+    const [file, href, referrer, mode] = process.argv.slice(1);
+    const events = [];
+    const location = {};
+    const move = (url) => { const u = new URL(url);
+      Object.assign(location, { href: url, pathname: u.pathname, search: u.search, hash: u.hash }); };
+    move(href);
+    const el = () => ({ setAttribute() {}, addEventListener() {}, appendChild(c) { return c; } });
+    const head = { appendChild(c) { if (c.src) events.push('load'); return c; } };
+    const sandbox = { location, localStorage: { getItem: () => 'denied', setItem() {} },
+      history: { state: null, replaceState(state, title, url) {
+        if (mode === 'throws') throw new Error('SecurityError');
+        events.push('replace'); move(url); } },
+      document: { referrer, documentElement: { lang: 'en' }, readyState: 'complete', head, body: el(),
+                  createElement: el, createTextNode: (text) => ({ text }) } };
+    sandbox.window = sandbox; vm.createContext(sandbox);
+    vm.runInContext(fs.readFileSync(file, 'utf8'), sandbox);
+    const layer = sandbox.dataLayer.map((args) => Array.from(args));
+    const config = layer.find((a) => a[0] === 'config')[2];
+    console.log(JSON.stringify({ href: location.href, search: location.search, config, events,
+                                 layer: JSON.stringify(layer) }));
+    """
+
+    PAGE = BASE
+
+    def run_analytics(self, href, referrer="", mode=""):
+        out = subprocess.run(["node", "-e", self.HARNESS, str(ASSETS / "analytics.js"), href, referrer, mode],
+                             capture_output=True, text=True, check=True).stdout
+        return json.loads(out)
+
+    def assert_cleaned(self, query, expected):
+        r = self.run_analytics(self.PAGE + query)
+        self.assertEqual(r["config"]["page_location"], self.PAGE + expected, query)
+        self.assertEqual(r["href"], self.PAGE + expected, query)
+        # the address is cleaned before gtag.js exists: no history event, no second page view
+        self.assertEqual(r["events"], ["replace", "load"], query)
+        self.assertNotIn("clid", r["layer"], query)
+
+    def test_click_id_alone_is_removed(self):
+        self.assert_cleaned("?fbclid=IwAR0abc", "")
+
+    def test_campaign_parameters_stay(self):
+        self.assert_cleaned("?ct=igads-reel60&fbclid=x&utm_source=ig&utm_medium=paid%20social",
+                            "?ct=igads-reel60&utm_source=ig&utm_medium=paid%20social")
+
+    def test_anchor_stays(self):
+        self.assert_cleaned("?fbclid=x#pricing", "#pricing")
+        self.assert_cleaned("?ct=igads-etf&fbclid=x#pricing", "?ct=igads-etf#pricing")
+
+    def test_every_click_id_is_removed(self):
+        for name in ("fbclid", "gclid", "gbraid", "wbraid", "dclid", "msclkid", "ttclid", "twclid",
+                     "li_fat_id", "yclid", "epik", "rdt_cid", "ScCid", "igshid", "igsh"):
+            self.assert_cleaned(f"?{name}=x&ct=igads-calc", "?ct=igads-calc")
+
+    def test_no_stray_question_mark_is_left(self):
+        # Regression: a stray "&" next to the only click id left the address ending in "?".
+        for query in ("?fbclid=x&", "?&fbclid=x", "?fbclid=x&&gclid=y"):
+            self.assert_cleaned(query, "")
+
+    def test_address_without_click_ids_is_left_alone(self):
+        for query in ("", "?ct=igads-etf&utm_source=ig", "?myfbclid=1&igshx=2#a", "#pricing"):
+            r = self.run_analytics(self.PAGE + query)
+            self.assertEqual(r["config"]["page_location"], self.PAGE + query, query)
+            self.assertEqual(r["events"], ["load"], query)
+            self.assertNotIn("page_referrer", r["config"], query)
+
+    def test_referrer_is_cleaned(self):
+        r = self.run_analytics(self.PAGE, self.PAGE + "?fbclid=x&ct=igads-etf")
+        self.assertEqual(r["config"]["page_referrer"], self.PAGE + "?ct=igads-etf")
+
+    def test_analytics_still_starts_if_the_address_cannot_change(self):
+        r = self.run_analytics(self.PAGE + "?fbclid=x", mode="throws")
+        self.assertEqual(r["config"]["page_location"], self.PAGE)
+        self.assertEqual(r["events"], ["load"])
+
+    def test_the_cleaned_address_still_gives_the_campaign_links(self):
+        # landing.js runs first today; this is the other order
+        r = self.run_analytics(self.PAGE + "?fbclid=x&ct=igads-reel60#pricing")
+        links = AdCampaignLinkTests()
+        self.assertIn(links.campaign("igads-reel60"), links.rewrite(r["search"], links.hrefs()))
 
 
 class ItalianScreenshotTests(unittest.TestCase):
@@ -1697,7 +1782,7 @@ class CookieBannerTests(unittest.TestCase):
     const made = [];
     const el = () => { const n = { children: [], setAttribute(k, v) { this[k] = v; }, addEventListener() {},
                                    appendChild(c) { this.children.push(c); return c; } }; made.push(n); return n; };
-    const sandbox = { location: { pathname: path }, localStorage: { getItem: () => null, setItem() {} },
+    const sandbox = { location: { pathname: path, href: 'https://example.com' + path }, localStorage: { getItem: () => null, setItem() {} },
       document: { documentElement: { lang }, readyState: 'complete', head: el(), body: el(),
                   createElement: (tag) => Object.assign(el(), { tag }), createTextNode: (text) => ({ text }) } };
     sandbox.window = sandbox; vm.createContext(sandbox);
@@ -2010,3 +2095,14 @@ class AnalysisWordingTests(unittest.TestCase):
         for path in self.HOMES + LLMS:
             with self.subTest(str(path.relative_to(DOCS))):
                 self.assertNotRegex(html.unescape(path.read_text(encoding="utf-8")), tailored)
+
+
+class RunAsScriptTests(unittest.TestCase):
+    def test_main_block_is_last(self):
+        # Regression: classes after unittest.main() did not run, and some before it failed, with `python3 tests/test_landing.py`.
+        source = Path(__file__).read_text(encoding="utf-8")
+        self.assertTrue(source.endswith('\nif __name__ == "__main__":\n    unittest.main()\n'))
+
+
+if __name__ == "__main__":
+    unittest.main()

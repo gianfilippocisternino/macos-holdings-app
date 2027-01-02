@@ -7,6 +7,9 @@
  * remembered and keeps analytics cookieless. The choice is stored locally
  * (localStorage), never on a server.
  *
+ * Advertising click identifiers (fbclid, gclid, …) are removed from the page
+ * address before GA loads, so they never reach Google.
+ *
  * Shared across every page so the consent logic lives in one place — each
  * page only needs:  <script src="assets/analytics.js" defer></script>
  * (use the correct relative path: "../assets/analytics.js" under /it/).
@@ -31,16 +34,42 @@
     wait_for_update: 500
   });
 
-  // 2. Boot GA. With analytics_storage denied this runs cookieless.
+  // 2. Drop the advertising click identifiers that ad networks append to links.
+  //    The other parameters (ct, utm_*) and the anchor stay as they are.
+  var CLICK_ID = /^(fbclid|gclid|gbraid|wbraid|dclid|msclkid|ttclid|twclid|li_fat_id|yclid|epik|rdt_cid|sccid|igshid|igsh)(=|$)/i;
+  function withoutClickIds(url) {
+    var hashAt = url.indexOf('#');
+    var hash = hashAt < 0 ? '' : url.slice(hashAt);
+    var base = hashAt < 0 ? url : url.slice(0, hashAt);
+    var queryAt = base.indexOf('?');
+    if (queryAt < 0) return url;
+    var params = base.slice(queryAt + 1).split('&');
+    var kept = params.filter(function (p) { return !CLICK_ID.test(p); });
+    if (kept.length === params.length) return url;
+    var query = kept.join('&'); // empty too when only a stray "&" is left
+    return base.slice(0, queryAt) + (query ? '?' + query : '') + hash;
+  }
+
+  var pageLocation = withoutClickIds(location.href);
+  var config = { anonymize_ip: true, page_location: pageLocation };
+  if (document.referrer) config.page_referrer = withoutClickIds(document.referrer);
+
+  // The address bar too: GA reads the page URL again for later events. This
+  // runs before gtag.js is loaded, so GA never sees it as a history change.
+  if (pageLocation !== location.href) {
+    try { history.replaceState(history.state, '', pageLocation); } catch (e) { /* keep the address */ }
+  }
+
+  // 3. Boot GA. With analytics_storage denied this runs cookieless.
   gtag('js', new Date());
-  gtag('config', GA_ID, { anonymize_ip: true });
+  gtag('config', GA_ID, config);
 
   var lib = document.createElement('script');
   lib.async = true;
   lib.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   document.head.appendChild(lib);
 
-  // 3. Apply a previously stored decision; only show the banner if none.
+  // 4. Apply a previously stored decision; only show the banner if none.
   var stored = null;
   try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { /* private mode */ }
 
@@ -52,7 +81,7 @@
     return; // honor prior decline, stay cookieless, no banner
   }
 
-  // 4. Show a minimal consent banner once the DOM is ready.
+  // 5. Show a minimal consent banner once the DOM is ready.
   function persist(value) {
     try { localStorage.setItem(STORAGE_KEY, value); } catch (e) { /* ignore */ }
   }
